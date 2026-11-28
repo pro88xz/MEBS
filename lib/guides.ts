@@ -663,6 +663,66 @@ export const guides: Guide[] = [
       ]}
     ]
   }
+  ,
+  {
+    slug: "use-phone-as-presentation-clicker-and-mouse",
+    title: "How to Use Your Android Phone as a Presentation Clicker and Mouse",
+    description: "Use an Android phone as a Bluetooth keyboard and trackpad for a compatible laptop or computer connected to a projector. Learn the pairing steps, slide controls and limitations.",
+    excerpt: "When a laptop is connected to a projector, a Bluetooth keyboard can send presentation navigation keys and a mouse can control the pointer. BeamPad provides both from an Android phone, provided the computer supports Bluetooth keyboard and mouse input.",
+    publishedAt: "2026-11-28",
+    updatedAt: "2026-11-28",
+    readingMinutes: 6,
+    app: "beampad",
+    references: [
+      { label: "Microsoft Support: Connect a Bluetooth device in Windows", url: "https://support.microsoft.com/en-us/windows/pair-a-bluetooth-device-in-windows-2be7b51f-6ae9-b757-a3b9-95ee40c3e242" },
+      { label: "Apple Support: Connect a Bluetooth device with your Mac", url: "https://support.apple.com/guide/mac-help/connect-a-bluetooth-device-blth1004/mac" },
+      { label: "Google Slides keyboard shortcuts", url: "https://support.google.com/docs/answer/1696717?hl=en" }
+    ],
+    sections: [
+      { heading: "What this setup does", paragraphs: [
+        "If your laptop is connected to a projector or external display, you can use a Bluetooth keyboard to navigate slides and a mouse to move the pointer without standing beside the laptop. BeamPad turns an Android phone into a Bluetooth keyboard and trackpad, so the computer receives standard input from the phone.",
+        "This is not a dedicated presentation-control protocol or a replacement for every presentation remote feature. It sends keyboard and pointer input. The presentation application decides which keys advance or reverse slides, and pointer behaviour depends on the computer and application."
+      ]},
+      { heading: "What you need", bullets: [
+        "An Android phone with BeamPad installed and Bluetooth enabled.",
+        "A laptop or computer with Bluetooth keyboard and mouse input support.",
+        "A projector or external display connected to that computer, using the connection method supported by the equipment.",
+        "A presentation open in software such as PowerPoint or Google Slides."
+      ]},
+      { heading: "Pair your phone with the laptop", steps: [
+        "On the laptop, open its Bluetooth settings and choose the option to add or pair a Bluetooth device. Keep the computer discoverable while pairing.",
+        "Open BeamPad on the Android phone and start its Bluetooth connection or pairing flow.",
+        "Select the phone's BeamPad keyboard device from the laptop's available Bluetooth devices, if it appears.",
+        "Complete any pairing confirmation shown on the phone or computer.",
+        "Once connected, use BeamPad's keyboard and trackpad controls. If the computer does not discover or accept the device, confirm that its Bluetooth adapter and operating system support Bluetooth keyboard and mouse peripherals."
+      ]},
+      { heading: "Advance and control slides", paragraphs: [
+        "Open the presentation and start the slideshow using the laptop as usual. Use the keyboard controls exposed by BeamPad to send the navigation keys supported by your presentation software.",
+        "In many desktop presentation applications, the Right Arrow, Space or Page Down key advances, while Left Arrow or Page Up moves back. Escape commonly exits the slideshow. Shortcuts vary by application, operating system and presentation mode, so check the software's current shortcut reference before presenting.",
+        "Use the trackpad to move the computer's pointer where the presentation application permits it. Pointer movement is useful for selecting on-screen controls or pointing at content, but it is not the same as a laser pointer and may not be visible in every full-screen presentation mode."
+      ]},
+      { heading: "If pairing or presentation control does not work", bullets: [
+        "If the laptop cannot find BeamPad, confirm Bluetooth is enabled, the laptop is in add-device mode and BeamPad is actively advertising its keyboard connection.",
+        "If the phone is already connected to another host, disconnect that session before attempting to pair with the laptop.",
+        "If the laptop pairs but no keys register, test typing in a text editor before opening the slideshow. This separates a Bluetooth input problem from a presentation-software shortcut issue.",
+        "If typing works but slides do not advance, check the presentation application's keyboard shortcuts and make sure the slideshow has focus.",
+        "If the pointer moves on the desktop but not during the slideshow, the presentation mode or application may restrict pointer visibility or interaction.",
+        "Keep the phone charged and close enough for a stable Bluetooth connection. Have the laptop's own keyboard or another input device available as a fallback for an important presentation."
+      ]},
+      { heading: "Does it work with every laptop and projector?", paragraphs: [
+        "The laptop or computer is the Bluetooth host in this setup; the projector normally just displays the computer's video output. Compatibility therefore depends primarily on whether the computer supports Bluetooth keyboard and mouse input, not whether the projector has Bluetooth.",
+        "A projector with its own operating system is a different case. It would need to support Bluetooth keyboard and mouse peripherals itself. Check the projector's exact model documentation.",
+        "BeamPad is an Android Bluetooth keyboard and trackpad, not a universal remote, a Wi-Fi presentation app or a dedicated slide-deck integration. Test the complete setup before relying on it for a live event."
+      ]},
+      { heading: "Frequently asked questions", bullets: [
+        "Do the phone and laptop need to be on the same Wi-Fi network? No. The keyboard and trackpad connection uses Bluetooth; it does not require a shared Wi-Fi network.",
+        "Does the projector need Bluetooth? Not when it is simply displaying the laptop's output. The laptop receives BeamPad input and sends the picture to the projector.",
+        "Can I use the phone as a laser pointer? BeamPad provides trackpad pointer input, not a dedicated laser-pointer feature. Pointer visibility depends on the presentation software.",
+        "Can I control PowerPoint or Google Slides? You can send standard keyboard navigation keys to a compatible computer. The presentation application must support those keys in its current mode.",
+        "Can I pair directly with a smart projector? Only if that projector supports Bluetooth keyboard and mouse input. Check its exact model documentation."
+      ]}
+    ]
+  }
 ];
 
 export function guideBySlug(slug: string): Guide | undefined {

@@ -19,6 +19,61 @@ export type Guide = {
 
 export const guides: Guide[] = [
   {
+    slug: "type-wifi-password-on-smart-tv",
+    title: "How to Type a Wi-Fi Password on a Smart TV From Your Phone",
+    description: "Enter a long Wi-Fi password on a compatible smart TV using your Android phone as a Bluetooth keyboard. Learn what you need, how pairing works and when a TV remote is still required.",
+    excerpt: "Skip the TV's on-screen letter-by-letter keyboard. On a TV that accepts Bluetooth keyboard input, BeamPad lets you type the Wi-Fi password from your Android phone without a shared Wi-Fi connection.",
+    publishedAt: "2026-11-28",
+    updatedAt: "2026-11-28",
+    readingMinutes: 6,
+    app: "beampad",
+    sections: [
+      { heading: "Why this works before the TV is online", paragraphs: [
+        "A smart TV normally asks for its Wi-Fi password before it can connect to your home network. That creates an awkward first step: you need to enter the password on the TV, often by moving a remote across an on-screen keyboard.",
+        "BeamPad uses Bluetooth Human Interface Device (HID) input. Your Android phone presents itself as a Bluetooth keyboard and trackpad, so a compatible TV receives ordinary keyboard input directly. Bluetooth pairing does not depend on the TV already having an internet connection or sharing your Wi-Fi network.",
+        "The important condition is TV support for Bluetooth keyboards. Bluetooth audio support by itself is not enough, and compatibility varies by model."
+      ]},
+      { heading: "What you need", bullets: [
+        "An Android phone with Bluetooth enabled and BeamPad installed.",
+        "A smart TV or streaming device that accepts Bluetooth keyboard input, not just Bluetooth headphones or speakers.",
+        "Access to the TV's Bluetooth pairing or external-device settings.",
+        "The TV remote may be needed once to open those settings and start pairing. BeamPad does not remove that initial menu-navigation requirement."
+      ]},
+      { heading: "Connect BeamPad and enter the password", steps: [
+        "Install and open BeamPad on your Android phone. Keep the phone close to the TV while pairing.",
+        "Using the TV's own remote, open its settings and find the Bluetooth, accessories, external devices or input-device pairing screen. The exact menu name and location depend on the TV.",
+        "Start the TV's search for a new Bluetooth device. On the phone, put BeamPad into its Bluetooth connection or pairing flow.",
+        "When BeamPad appears in the TV's available-device list, select it. Complete any pairing confirmation or PIN prompt shown on either screen. Follow the TV's displayed instructions if it asks you to type a code and confirm it.",
+        "Return to the TV's network or Wi-Fi setup and highlight the password field. Use BeamPad's keyboard on the phone to enter the password, checking upper-case letters, symbols and numbers carefully.",
+        "Submit the password using the keyboard's appropriate Enter action or the TV's on-screen confirmation control. Wait for the TV to report whether it connected, then disconnect or close BeamPad when you are finished."
+      ]},
+      { heading: "Save time with a carefully checked password", paragraphs: [
+        "Wi-Fi passwords are case-sensitive. Before submitting, check that you have not confused similar characters such as zero and the letter O, or upper-case I and lower-case l. If the TV offers a show-password control, use it to verify the entry before connecting.",
+        "If you use BeamPad's snippet feature, you can prepare frequently entered text on the phone and send it as keyboard input. Treat a saved Wi-Fi password as a credential: only store it on a phone you control, protect that phone with its screen lock, and remove the snippet when it is no longer needed."
+      ]},
+      { heading: "Which TVs can use this method?", paragraphs: [
+        "This method is for TVs and streaming devices that accept a standard Bluetooth keyboard as an input device. The presence of Bluetooth in a product specification does not prove keyboard support; some devices support Bluetooth audio accessories only, while others restrict which input devices can pair.",
+        "Check the manual or the manufacturer's support information for your exact model and software version. Look specifically for Bluetooth keyboard or HID input support. Do not assume that every model from a brand supports it, and do not rely on this method if the device only offers Bluetooth audio pairing.",
+        "If your TV does not support Bluetooth keyboard input, BeamPad cannot make it accept keyboard input. Use the manufacturer's supported remote or input method instead."
+      ]},
+      { heading: "If pairing or typing does not work", bullets: [
+        "Confirm that the TV is searching for input devices and not only audio devices.",
+        "Keep the phone near the TV and make sure BeamPad remains in its active pairing or connected state.",
+        "If the TV shows a pairing code, follow the exact on-screen confirmation sequence.",
+        "Remove an obsolete BeamPad pairing from the TV and try pairing again if the connection appears stuck.",
+        "Check the TV manual for restrictions on Bluetooth keyboards, supported layouts or external input devices.",
+        "If pairing succeeds but text does not appear, test in another TV text field and check whether the TV accepts external keyboard input in that screen."
+      ]},
+      { heading: "Frequently asked questions", bullets: [
+        "Does the TV need Wi-Fi first? No. Bluetooth pairing works independently of the TV's internet connection.",
+        "Do the phone and TV need to be on the same Wi-Fi network? No. BeamPad communicates with the TV over Bluetooth.",
+        "Do I need to install an app on the TV? No. BeamPad runs on the Android phone; the TV must already support Bluetooth keyboard input.",
+        "Can I pair without the TV remote? Usually you need the TV's own remote or another existing control method to open Bluetooth settings and start pairing. The exact process depends on the TV.",
+        "Will it work with every smart TV? No. Support for Bluetooth keyboard input varies by model. Confirm that exact capability before relying on BeamPad."
+      ]}
+    ]
+  },
+  {
     slug: "use-android-phone-as-tv-keyboard",
     title: "How to use an Android phone as a keyboard for your TV",
     description: "Understand how Bluetooth keyboard input works on smart TVs, what your TV needs, and how to connect a phone-based keyboard such as BeamPad.",

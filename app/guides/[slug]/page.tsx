@@ -29,6 +29,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
       url,
       publishedTime: new Date(guide.publishedAt).toISOString(),
       modifiedTime: new Date(guide.updatedAt).toISOString(),
+      authors: ["https://mebs.app/about"],
       images: [{ url: "/mebs-og.png", width: 1200, height: 630, alt: guide.title }]
     },
     twitter: { card: "summary_large_image", title: guide.title, description: guide.description, images: ["/mebs-og.png"] }
@@ -42,6 +43,8 @@ export default async function GuidePage({ params }: Params) {
 
   const url = `${site.url}/guides/${guide.slug}`;
   const appName = guide.app === "beampad" ? "BeamPad" : guide.app === "morpho" ? "Morpho" : "Via";
+  const relatedGuides = guides.filter((item) => item.slug !== guide.slug).slice(0, 2);
+  const authorUrl = `${site.url}/about`;
   const articleSchema = {
     "@context": "https://schema.org",
     "@type": "Article",
@@ -50,7 +53,7 @@ export default async function GuidePage({ params }: Params) {
     datePublished: guide.publishedAt,
     dateModified: guide.updatedAt,
     mainEntityOfPage: { "@type": "WebPage", "@id": url },
-    author: { "@type": "Organization", name: site.legalName, url: site.url },
+    author: { "@type": "Person", name: "Mohamed Bangura", url: authorUrl },
     publisher: { "@type": "Organization", name: site.legalName, url: site.url }
   };
   const breadcrumbSchema = {
@@ -75,6 +78,7 @@ export default async function GuidePage({ params }: Params) {
             <span>{guide.readingMinutes} min read</span>
             <time dateTime={guide.publishedAt}>Published {new Date(guide.publishedAt).toLocaleDateString("en", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })}</time>
             <time dateTime={guide.updatedAt}>Updated {new Date(guide.updatedAt).toLocaleDateString("en", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })}</time>
+            <span>By <Link href="/about" className="font-semibold underline underline-offset-2">Mohamed Bangura</Link></span>
           </div>
           <div className="prose-mebs mt-10 space-y-12">
             {guide.sections.map((section) => (
@@ -92,6 +96,17 @@ export default async function GuidePage({ params }: Params) {
             <p className="mt-3 max-w-[60ch] text-sm leading-relaxed text-graphite">Explore the product page for its features, requirements and official Google Play listing.</p>
             <Link href={`/apps/${guide.app}`} className="mt-5 inline-flex rounded-full bg-ink px-5 py-3 text-sm font-semibold text-paper hover:opacity-85">View {appName}</Link>
           </div>
+          <section className="mt-16 border-t border-ink/15 pt-8">
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-graphite">More from MEBS</p>
+            <div className="mt-5 grid gap-6 sm:grid-cols-2">
+              {relatedGuides.map((item) => (
+                <Link key={item.slug} href={`/guides/${item.slug}`} className="border-t border-ink/20 py-5">
+                  <span className="font-semibold leading-snug hover:underline">{item.title}</span>
+                  <p className="mt-2 text-sm leading-relaxed text-graphite">{item.excerpt}</p>
+                </Link>
+              ))}
+            </div>
+          </section>
           <p className="mt-12 border-t border-ink/15 pt-6 text-sm text-graphite"><Link href="/guides" className="underline underline-offset-4">← All guides</Link></p>
         </article>
       </main>

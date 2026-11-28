@@ -5,6 +5,7 @@ import { PageHeader } from "@/components/PageHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { guideBySlug, guides } from "@/lib/guides";
+import { appBySlug, playUrl } from "@/lib/apps";
 import { site } from "@/lib/site";
 
 type Params = { params: Promise<{ slug: string }> };
@@ -48,6 +49,8 @@ export default async function GuidePage({ params }: Params) {
     ...guides.filter((item) => item.slug !== guide.slug && item.app !== guide.app)
   ].slice(0, 2);
   const authorUrl = `${site.url}/about`;
+  const product = appBySlug(guide.app);
+  const storeUrl = product?.packageId ? playUrl(product.packageId, `guide_${guide.slug.replaceAll("-", "_")}`) : null;
   const articleSchema = {
     "@context": "https://schema.org",
     "@type": "Article",
@@ -97,7 +100,10 @@ export default async function GuidePage({ params }: Params) {
             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-graphite">Related product</p>
             <h2 className="mt-3 font-display text-2xl font-bold">{appName}</h2>
             <p className="mt-3 max-w-[60ch] text-sm leading-relaxed text-graphite">Explore the product page for its features, requirements and official Google Play listing.</p>
-            <Link href={`/apps/${guide.app}`} className="mt-5 inline-flex rounded-full bg-ink px-5 py-3 text-sm font-semibold text-paper hover:opacity-85">View {appName}</Link>
+            <div className="mt-5 flex flex-wrap gap-3">
+              <Link href={`/apps/${guide.app}`} className="inline-flex rounded-full border border-ink/20 px-5 py-3 text-sm font-semibold hover:bg-ink/5">View {appName}</Link>
+              {storeUrl ? <a href={storeUrl} target="_blank" rel="noopener noreferrer" className="inline-flex rounded-full bg-ink px-5 py-3 text-sm font-semibold text-paper hover:opacity-85">Get {appName} on Google Play</a> : null}
+            </div>
           </div>
           <section className="mt-16 border-t border-ink/15 pt-8">
             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-graphite">More from MEBS</p>

@@ -1,10 +1,10 @@
 import type { PolicySection } from "./privacy";
 import { onedevsLegal } from "./onedevs-legal";
+import { appTerms } from "./app-terms";
 
 /**
- * Hand-written legal documents, for apps whose practices the generated
- * policies in lib/privacy.ts cannot describe -- an app with accounts and a
- * server of its own. Each document is served at /<kind>/<slug>.
+ * Hand-written legal documents, for apps whose practices need app-specific
+ * terms or privacy disclosures. Each document is served at /<kind>/<slug>.
  */
 export type LegalKind = "privacy" | "terms" | "refund" | "delete";
 
@@ -17,6 +17,9 @@ export type LegalDoc = {
 
 const documents: Record<string, Partial<Record<LegalKind, LegalDoc>>> = {
   onedevs: onedevsLegal,
+  ...Object.fromEntries(
+    Object.entries(appTerms).map(([slug, doc]) => [slug, { terms: doc }]),
+  ),
 };
 
 export const legalDoc = (kind: LegalKind, slug: string): LegalDoc | undefined =>

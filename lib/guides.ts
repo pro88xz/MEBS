@@ -33,6 +33,11 @@ export type Guide = {
   /** The direct answer, shown first, before any background. */
   keyPoints?: string[];
   figures?: GuideFigure[];
+  /**
+   * Real test results only — devices you have personally tested. Renders a
+   * "Tested devices" table on the guide when present. Never fill with guesses.
+   */
+  testedOn?: { device: string; software?: string; date: string; result: "Works" | "Partly" | "Fails"; notes?: string }[];
   sections: GuideSection[];
   references?: { label: string; url: string }[];
 };
@@ -54,6 +59,30 @@ export const guides: Guide[] = [
     updatedAt: "2026-11-28",
     readingMinutes: 6,
     app: "beampad",
+    keyPoints: [
+      "On Fire TV devices that accept Bluetooth keyboards, pair BeamPad under Settings › Controllers & Bluetooth Devices › Other Bluetooth Devices.",
+      "Keyboard support varies by Fire TV generation, so check your exact model under Settings › My Fire TV › About before you start.",
+      "BeamPad connects over Bluetooth, so the Fire TV does not need to be on Wi-Fi. Amazon's own Fire TV app does need the same Wi-Fi network.",
+      "You need the Fire TV remote once, to open the pairing menu."
+    ],
+    figures: [
+      {
+            "after": 2,
+            "src": "/images/guides/fire-tv-bluetooth-keyboard-pairing-path.webp",
+            "width": 1600,
+            "height": 614,
+            "alt": "Fire TV menu path for pairing a Bluetooth keyboard: Settings, Controllers & Bluetooth Devices, Other Bluetooth Devices, Add Bluetooth Devices",
+            "caption": "On Fire TV, keyboards are added under Other Bluetooth Devices — not the Alexa remote or game-controller menus."
+      },
+      {
+            "after": 2,
+            "src": "/images/apps/beampad/beampad-keyboard.webp",
+            "width": 720,
+            "height": 1280,
+            "alt": "BeamPad keyboard screen on Android with a text box and Ctrl, Alt, Esc, Tab and arrow keys",
+            "caption": "Once paired, type in BeamPad's text box with your phone's own keyboard; the Fire TV receives ordinary keystrokes."
+      }
+    ],
     references: [
       { label: "Amazon: Which Fire TV Device Do I Have? (Bluetooth compatibility by model)", url: "https://www.amazon.com/gp/help/customer/display.html?nodeId=201640900" },
       { label: "Amazon: Use Your Mobile Device like a Fire TV Remote", url: "https://www.amazon.com/gp/help/customer/display.html?nodeId=GGKS6F6YNYGHK6YG" }
@@ -109,6 +138,30 @@ export const guides: Guide[] = [
     updatedAt: "2026-11-28",
     readingMinutes: 6,
     app: "beampad",
+    keyPoints: [
+      "Pair BeamPad with the TV over Bluetooth, highlight the TV's Wi-Fi password box, and type the password on your phone.",
+      "It works before the TV is online: Bluetooth pairing does not use Wi-Fi, and nothing is installed on the TV.",
+      "The TV must accept Bluetooth keyboards — Google TV, Android TV and Fire TV devices generally do; Roku does not. You need the TV remote once to open the pairing menu.",
+      "Save the password as an encrypted BeamPad snippet and you can send it again in one tap."
+    ],
+    figures: [
+      {
+            "after": 1,
+            "src": "/images/guides/type-wifi-password-from-phone-steps.webp",
+            "width": 1600,
+            "height": 687,
+            "alt": "Three steps to type a Wi-Fi password on a smart TV from a phone: pair once with the TV remote, highlight the password field, type or send a saved snippet",
+            "caption": "The whole method in three steps. The TV remote is needed only for the first pairing step."
+      },
+      {
+            "after": 3,
+            "src": "/images/apps/beampad/beampad-snippets.webp",
+            "width": 720,
+            "height": 1280,
+            "alt": "BeamPad snippets list with a saved home Wi-Fi password, a streaming login, links and an address, each with a Send button",
+            "caption": "Snippets keep a Wi-Fi password or login on the phone, encrypted, and send it to the TV in one tap."
+      }
+    ],
     sections: [
       { heading: "Why this works before the TV is online", paragraphs: [
         "A smart TV normally asks for its Wi-Fi password before it can connect to your home network. That creates an awkward first step: you need to enter the password on the TV, often by moving a remote across an on-screen keyboard.",
@@ -156,239 +209,597 @@ export const guides: Guide[] = [
     ]
   },
   {
-    slug: "use-android-phone-as-tv-keyboard",
-    title: "How to use an Android phone as a keyboard for your TV",
-    description: "Understand how Bluetooth keyboard input works on smart TVs, what your TV needs, and how to connect a phone-based keyboard such as BeamPad.",
-    excerpt: "A practical guide to Bluetooth keyboard input on smart TVs, including the requirements to check before connecting your Android phone.",
-    publishedAt: "2026-11-28",
-    updatedAt: "2026-11-28",
-    readingMinutes: 5,
-    app: "beampad",
-    sections: [
-      { heading: "The important requirement: Bluetooth keyboard support", paragraphs: [
-        "A phone can act as a TV keyboard only when the phone can present itself as a Bluetooth Human Interface Device (HID) and the TV or streaming device accepts Bluetooth keyboard input. Bluetooth audio support alone does not establish keyboard compatibility.",
-        "TV manufacturers implement input support differently. Check the TV manual or settings for Bluetooth keyboards, external input devices, or paired devices before relying on a phone-based keyboard. Compatibility can vary between models from the same manufacturer."
-      ]},
-      { heading: "What to check before you start", bullets: [
-        "Your phone is an Android device with Bluetooth enabled.",
-        "The TV or streaming device explicitly supports Bluetooth keyboard input.",
-        "The TV's Bluetooth pairing screen is available and can accept a new input device.",
-        "The TV is not restricted to pairing audio accessories only."
-      ]},
-      { heading: "Connect a phone keyboard", steps: [
-        "Open the phone keyboard app and enable its Bluetooth connection or pairing mode.",
-        "On the TV, open the Bluetooth device or accessory pairing screen.",
-        "Look for the phone keyboard device in the TV's available-device list and select it.",
-        "Complete any pairing confirmation shown by the TV or phone.",
-        "Open a text field on the TV and check that typing and navigation input are received."
-      ]},
-      { heading: "If the TV does not find the phone", bullets: [
-        "Confirm that the phone keyboard app is in its active pairing state, not merely open in the background.",
-        "Check that the TV supports keyboards rather than only Bluetooth headphones or speakers.",
-        "Remove an old pairing on both sides if the device is stuck in a previous connection state, then try pairing again.",
-        "Restart Bluetooth on the phone and repeat the TV's pairing flow.",
-        "Consult the TV manufacturer's instructions for the exact menu names and supported input devices."
-      ]},
-      { heading: "Does this require Wi-Fi or a TV app?", paragraphs: [
-        "A Bluetooth HID keyboard connection does not require the phone and TV to share a Wi-Fi network. A phone-side keyboard such as BeamPad runs on the Android phone; a compatible TV receives standard keyboard and pointer input over Bluetooth and does not need a companion app installed.",
-        "This does not mean every smart TV is compatible. The decisive requirement is support for Bluetooth keyboard input on the particular TV or streaming device."
-      ]}
+    "slug": "use-android-phone-as-tv-keyboard",
+    "title": "How to Use Your Android Phone as a Keyboard for Your TV",
+    "seoTitle": "Use Your Android Phone as a TV Keyboard (Bluetooth)",
+    "description": "Turn your Android phone into a Bluetooth keyboard and trackpad for your TV. Which TVs accept it, where each brand's pairing menu is, and how to type with your phone's own keyboard.",
+    "excerpt": "Your phone can become a real Bluetooth keyboard for your TV — no Wi-Fi, no TV app. Here is which TVs accept it, where to pair it on each brand, and how to type comfortably once it is connected.",
+    "publishedAt": "2026-11-28",
+    "updatedAt": "2026-11-28",
+    "readingMinutes": 7,
+    "app": "beampad",
+    "keyPoints": [
+      "Install BeamPad on your Android phone, open the TV's Bluetooth or accessories menu, and pair the phone like a wireless keyboard.",
+      "The TV sees a standard Bluetooth keyboard and mouse, so nothing is installed on the TV and no Wi-Fi network is involved.",
+      "Google TV, Android TV and Fire TV devices generally accept it; Samsung and LG depend on the model; Roku does not support Bluetooth keyboards.",
+      "Type with your phone's own keyboard — autocorrect, swipe and voice typing all work — and use the trackpad to point and click."
+    ],
+    "figures": [
+      {
+        "after": 0,
+        "src": "/images/guides/how-beampad-connects-phone-to-tv.webp",
+        "width": 1600,
+        "height": 934,
+        "alt": "Diagram: an Android phone running BeamPad sends keystrokes, pointer movement and media keys over Bluetooth HID to a TV, box or computer, with no Wi-Fi, TV app or account",
+        "caption": "How BeamPad works: the phone presents itself as a Bluetooth keyboard and mouse, so the TV needs no app and no Wi-Fi."
+      },
+      {
+        "after": 1,
+        "src": "/images/guides/bluetooth-audio-vs-keyboard-profiles.webp",
+        "width": 1600,
+        "height": 853,
+        "alt": "Diagram comparing Bluetooth audio profiles for headphones and speakers with the HID profile used by keyboards, mice, gamepads and BeamPad",
+        "caption": "A TV that pairs with headphones has audio support. Keyboards need the separate HID (input) profile."
+      },
+      {
+        "after": 3,
+        "src": "/images/apps/beampad/beampad-keyboard.webp",
+        "width": 720,
+        "height": 1280,
+        "alt": "BeamPad keyboard screen on Android with a text box and Ctrl, Alt, Esc, Tab and arrow keys",
+        "caption": "BeamPad's keyboard screen: type in the box with your usual phone keyboard, with Ctrl, Alt, Esc, Tab and arrows below."
+      }
+    ],
+    "references": [
+      {
+        "label": "Google TV Help: Connect Bluetooth devices to Google TV",
+        "url": "https://support.google.com/googletv/answer/10049908?hl=en"
+      },
+      {
+        "label": "Amazon: Which Fire TV Device Do I Have? (Bluetooth compatibility by model)",
+        "url": "https://www.amazon.com/gp/help/customer/display.html?nodeId=201640900"
+      },
+      {
+        "label": "Samsung Support: model-specific manuals",
+        "url": "https://www.samsung.com/us/support/"
+      },
+      {
+        "label": "LG Support: model-specific manuals",
+        "url": "https://www.lg.com/support/"
+      }
+    ],
+    "sections": [
+      {
+        "heading": "How a phone becomes a TV keyboard",
+        "paragraphs": [
+          "Wireless keyboards and mice talk to a TV using Bluetooth's Human Interface Device (HID) profile. Android lets an app use the same profile in reverse, so the phone presents itself to the TV as a keyboard and mouse. That is what BeamPad does.",
+          "Because the TV sees an ordinary Bluetooth keyboard, there is nothing to install on the TV, no account to create and no Wi-Fi network to share. The keystrokes travel directly from the phone to the TV over the Bluetooth link.",
+          "The same pairing also works with computers and TV boxes that accept Bluetooth keyboards, which is why BeamPad doubles as a keyboard and trackpad for a laptop or a projector setup."
+        ]
+      },
+      {
+        "heading": "Check that your TV accepts Bluetooth keyboards",
+        "paragraphs": [
+          "This is the one requirement that decides everything. Bluetooth audio (headphones, soundbars) and Bluetooth input (keyboards, mice) are different profiles, and a TV can support one without the other. If the TV's Bluetooth menu only ever offers speakers and headphones, it is not looking for keyboards."
+        ],
+        "bullets": [
+          "Google TV and Android TV — including Chromecast with Google TV, NVIDIA Shield, and Google TV models from Sony, TCL, Hisense and Philips: generally accept Bluetooth keyboards.",
+          "Amazon Fire TV and Fire TV Stick: accepted under Other Bluetooth Devices; support varies by generation.",
+          "Samsung Tizen TVs: depends on the model and year; look for Input Device Manager in the settings.",
+          "LG webOS TVs: depends on the model; some accept keyboards over USB only.",
+          "Apple TV: accepts keyboard typing and arrow keys.",
+          "Roku: does not accept Bluetooth keyboards."
+        ]
+      },
+      {
+        "heading": "Pair your phone with the TV",
+        "steps": [
+          "Install BeamPad from Google Play, open it and turn on Bluetooth on the phone.",
+          "With the TV's own remote, open the Bluetooth, accessories or input-device menu. On Google TV it is profile picture › Settings › Remote & Accessories › Pair remote or accessory; on Fire TV, Settings › Controllers & Bluetooth Devices › Other Bluetooth Devices; on Samsung, Settings › General or Connection › External Device Manager › Input Device Manager.",
+          "Start BeamPad's pairing flow and keep the phone near the TV.",
+          "When your phone appears in the TV's list, select it and confirm any pairing prompt on both screens.",
+          "Open a search box on the TV and type a test word in BeamPad to confirm it works."
+        ],
+        "note": "You usually need the TV remote once, for this first pairing. Most TVs only accept a new input device from their own menu."
+      },
+      {
+        "heading": "Type, point and navigate",
+        "paragraphs": [
+          "BeamPad's keyboard screen has a text box at the top. Tap it and your normal phone keyboard opens — so autocorrect, swipe typing, voice typing and your own language layout all work. What you type is sent to whichever text field is focused on the TV.",
+          "Below the text box are Ctrl, Alt, Esc, Tab, Enter and arrow keys for moving between fields and confirming. The trackpad screen moves a pointer in TV browsers and apps that support one: drag to move, tap to click and use two fingers to scroll. Some streaming apps are designed purely for the D-pad and ignore the pointer, which is why BeamPad also has a remote screen with D-pad, OK, Back and Home."
+        ]
+      },
+      {
+        "heading": "Phone keyboard vs the TV maker's remote app",
+        "paragraphs": [
+          "Google, Amazon, Samsung and LG all publish remote apps that can type on their own TVs. They work over the home Wi-Fi network, so the phone and the TV must be connected to the same network first — which rules them out for the moment you most need a keyboard: entering the Wi-Fi password on a TV that is not online yet.",
+          "A Bluetooth keyboard app works regardless of Wi-Fi and across brands, as long as the TV accepts Bluetooth keyboards. If your TV is already on Wi-Fi and you only need basic navigation, the maker's app is a fine choice; for typing, setup screens and offline TVs, Bluetooth is the more reliable route."
+        ]
+      },
+      {
+        "heading": "If the TV does not find the phone",
+        "bullets": [
+          "Make sure BeamPad is in its active pairing state, not just open in the background.",
+          "Check you are in the TV's input-device or accessories menu, not the audio output menu.",
+          "Remove any old pairing of your phone on both the TV and the phone, restart Bluetooth, and try again.",
+          "Confirm the TV model accepts Bluetooth keyboards in its manual. If it does not, no phone app can add that support."
+        ]
+      },
+      {
+        "heading": "Frequently asked questions",
+        "bullets": [
+          "Do I need to install an app on the TV? No. BeamPad runs on the phone and the TV treats it as a standard Bluetooth keyboard.",
+          "Do the phone and TV need the same Wi-Fi? No. The connection is Bluetooth, so it works even if the TV has never been online.",
+          "Will it work with an iPhone? BeamPad is an Android app; it needs an Android phone.",
+          "Can I use voice typing? Yes. BeamPad's text box uses your phone keyboard, so its voice typing works too.",
+          "Does it work with Roku? No. Roku players and Roku TVs do not accept Bluetooth keyboards."
+        ]
+      }
     ]
   },
   {
-    slug: "compress-pdf-on-android",
-    title: "How to compress a PDF on Android",
-    description: "A practical walkthrough of reducing PDF file size on an Android phone, checking the result, and understanding when a file tool processes locally or in the cloud.",
-    excerpt: "Reduce a PDF's size on your phone and understand the difference between on-device processing and cloud conversion.",
-    publishedAt: "2026-11-28",
-    updatedAt: "2026-11-28",
-    readingMinutes: 4,
-    app: "morpho",
-    sections: [
-      { heading: "Start with the file you need to send", paragraphs: [
-        "Find the PDF in your Android file picker and check its current size. If the document contains scanned pages or large images, those images may account for much of the file size. A text-only PDF can behave differently from a scan."
-      ]},
-      { heading: "Compress the document", steps: [
-        "Open the PDF in a trusted file utility on your Android device.",
-        "Choose the PDF compression tool and select the document.",
-        "Choose an available compression setting that preserves the legibility required for the document.",
-        "Run the operation and save the compressed copy as a new file so the original remains available.",
-        "Open the result and inspect every page before sharing it."
-      ]},
-      { heading: "Check the output before sending", bullets: [
-        "Compare the original and compressed file sizes.",
-        "Zoom in on small text, signatures, stamps and tables.",
-        "Check that page order, orientation and page count have not changed.",
-        "Keep the original if the compressed copy is too blurry or incomplete."
-      ]},
-      { heading: "Local processing and cloud processing are different", paragraphs: [
-        "A tool that processes a file on the device does not need to upload that file for the operation. Cloud conversion is different: the selected file is sent to a remote service for processing and requires an internet connection.",
-        "Morpho provides on-device tools as well as cloud conversion and AI features. Its on-device tools work offline; cloud conversions and AI features require connectivity. Check the selected tool's processing method before choosing it for sensitive documents."
-      ]}
+    "slug": "compress-pdf-on-android",
+    "title": "How to Compress a PDF on Android Without Uploading It",
+    "description": "Shrink a PDF on your Android phone with Morpho's offline PDF compressor — no upload and no account — and check the result before you email or upload it.",
+    "excerpt": "Most free PDF compressors upload your document to a website. Morpho compresses PDFs on the phone itself, offline, and saves a new copy so the original stays untouched.",
+    "publishedAt": "2026-11-28",
+    "updatedAt": "2026-11-28",
+    "readingMinutes": 5,
+    "app": "morpho",
+    "keyPoints": [
+      "Open Morpho, choose Compress PDF — or tap the middle button and type “this PDF is too big” — pick the file and save the smaller copy.",
+      "Compression runs on your phone: the PDF is not uploaded, it works offline and there is no account.",
+      "Scanned pages and photos shrink the most; a text-only PDF is often already small.",
+      "Open the result and zoom in on small print and signatures before you send it."
+    ],
+    "figures": [
+      {
+        "after": 1,
+        "src": "/images/apps/morpho/morpho-popular-offline-tools.webp",
+        "width": 720,
+        "height": 1082,
+        "alt": "Morpho popular tools list including PDF to Word, PDF compressor, merge PDF, image compressor and background remover",
+        "caption": "Compress PDF sits among Morpho's offline tools."
+      },
+      {
+        "after": 4,
+        "src": "/images/guides/morpho-offline-vs-online-tools.webp",
+        "width": 1600,
+        "height": 807,
+        "alt": "Diagram of Morpho's 118 offline tools, which run on the device, and 15 online tools, which send the file to Morpho's converter",
+        "caption": "PDF compression is one of the 118 tools that never leave your phone."
+      }
+    ],
+    "sections": [
+      {
+        "heading": "Why PDFs get too big",
+        "paragraphs": [
+          "Almost all of a large PDF's size comes from images: scanned pages, photos taken at full camera resolution and screenshots. Text and vector graphics take very little space. Compression works mainly by re-encoding those images at a sensible resolution, so a twenty-page scan can shrink dramatically while a text-only contract barely changes.",
+          "That matters when you hit an attachment limit — Gmail caps attachments at 25 MB, and many upload portals for job, visa and bank applications set far lower limits."
+        ]
+      },
+      {
+        "heading": "Compress a PDF with Morpho",
+        "steps": [
+          "Install Morpho from Google Play and open it. There is no sign-in.",
+          "Tap the button in the middle of the bottom bar and type what you need — “this PDF is too big” — or open the PDF tools and choose Compress PDF.",
+          "Pick the PDF from your phone's file picker. Morpho opens the tool with the file already loaded.",
+          "Run the compression. It happens on the phone, so it works in airplane mode too.",
+          "Save the compressed copy. Keep the original until you have checked the result."
+        ]
+      },
+      {
+        "heading": "Check the result before you send it",
+        "bullets": [
+          "Compare the original and compressed file sizes.",
+          "Zoom in on the smallest text, signatures, stamps and tables.",
+          "Check the page count, page order and orientation.",
+          "If a scan has become hard to read, use the original or compress fewer pages."
+        ]
+      },
+      {
+        "heading": "Merge, then compress, then protect",
+        "paragraphs": [
+          "When one task finishes, Morpho suggests the natural next step and passes the file straight through without re-selecting it. A common sequence for applications is to merge several scans into one PDF, compress it under the upload limit, then add a password or page numbers."
+        ]
+      },
+      {
+        "heading": "On the phone or online?",
+        "paragraphs": [
+          "Morpho has 133 tools. 118 run entirely on the device, including PDF compression, merging, splitting, signing and scanning: the file is read, processed and saved on your phone and is never uploaded.",
+          "The other 15 — Office conversions such as PDF to Word, video compression, MP3 conversion, audio transcription and the AI writing tools — need a server and are part of Morpho Plus. Every tool tells you which kind it is before you pick a file."
+        ]
+      },
+      {
+        "heading": "Frequently asked questions",
+        "bullets": [
+          "Can I compress a PDF offline? Yes. Morpho's PDF compressor runs on the phone with no connection.",
+          "Is my PDF uploaded? No. Compression is an on-device tool; the file stays on your phone.",
+          "Is it free? Yes. The offline tools, including PDF compression, are free; Morpho shows ads unless you have Plus.",
+          "Will compression reduce quality? It reduces image resolution, so check scans and photos. Text stays sharp."
+        ]
+      }
     ]
   },
   {
-    slug: "play-audio-video-files-offline-android",
-    title: "How to play music and videos offline on Android",
-    description: "Learn how local media playback differs from streaming, where Android media files come from, and what to check when a player cannot find a file.",
-    excerpt: "Play audio and video already stored on your Android device without depending on a streaming catalogue or network connection.",
-    publishedAt: "2026-11-28",
-    updatedAt: "2026-11-28",
-    readingMinutes: 4,
-    app: "via",
-    sections: [
-      { heading: "Local playback is not streaming", paragraphs: [
-        "An offline media player plays files that are already available on the phone or an accessible storage location. It does not provide a catalogue of songs or fetch tracks from a streaming service. The media must be downloaded, transferred or otherwise stored on the device first."
-      ]},
-      { heading: "Find and play a local file", steps: [
-        "Make sure the audio or video file is stored on the phone or an accessible storage location.",
-        "Open a media player and grant the media access permission it needs to list your files.",
-        "Browse the available folders or library and select the file.",
-        "Use the playback controls to pause, seek, adjust volume or change playback speed where supported."
-      ]},
-      { heading: "When a file does not appear", bullets: [
-        "Confirm that the file is actually stored on the device and is not only a cloud placeholder.",
-        "Check that the player has the required media permission.",
-        "Verify that the file is not in a folder excluded from media scanning.",
-        "Try opening the file from the Android file manager to check whether the format is readable.",
-        "Check available device storage if downloads or copied files are incomplete."
-      ]},
-      { heading: "Keep playback available offline", paragraphs: [
-        "Once a supported file is stored locally, playback itself does not need a network connection. Some free apps may still use the internet for advertising, licensing checks or optional online features; this is separate from the media playback path.",
-        "Via is a local audio and video player for media already on your Android device. It is not a streaming music catalogue. Playback does not require a network connection."
-      ]}
+    "slug": "play-audio-video-files-offline-android",
+    "title": "How to Play Music and Videos Offline on Android",
+    "description": "Play the music, videos, podcasts and audiobooks already on your Android phone with no connection and no account, using Via — supported formats, resume points and casting.",
+    "excerpt": "Streaming apps' downloads only play inside those apps. To play files you own — MP3, FLAC, MP4, MKV — offline, you need a local player. Here is how to set one up properly.",
+    "publishedAt": "2026-11-28",
+    "updatedAt": "2026-11-28",
+    "readingMinutes": 6,
+    "app": "via",
+    "keyPoints": [
+      "Copy the files to your phone, open Via, allow access to your music and videos, and play — no connection or account needed.",
+      "Via plays MP3, FLAC, AAC/M4A, Ogg, Opus and WAV audio, and MP4, MKV, WebM and other video your phone can decode.",
+      "It remembers where you stopped in every file, so long videos and audiobooks resume exactly.",
+      "Via Share can send local music and video to DLNA TVs and speakers on the same Wi-Fi, with no internet needed."
+    ],
+    "figures": [
+      {
+        "after": 2,
+        "src": "/images/apps/via/via-music-library.webp",
+        "width": 720,
+        "height": 1080,
+        "alt": "Via music library listing local tracks with favourites and shuffle",
+        "caption": "Via lists the music already stored on your phone, with favourites and shuffle."
+      },
+      {
+        "after": 3,
+        "src": "/images/apps/via/via-now-playing.webp",
+        "width": 720,
+        "height": 1080,
+        "alt": "Via now playing screen with album art, seek bar, shuffle, repeat, playback speed and sleep timer",
+        "caption": "The player keeps your position, speed and sleep timer per file."
+      }
+    ],
+    "sections": [
+      {
+        "heading": "Offline files vs streaming downloads",
+        "paragraphs": [
+          "Spotify, YouTube and Netflix let you download for offline viewing, but those downloads are locked to their apps and expire if your subscription lapses. A local media player is different: it plays files you own outright — music you bought or ripped, recordings, podcasts and audiobooks you downloaded, home videos — straight from your phone's storage."
+        ]
+      },
+      {
+        "heading": "Get the files onto your phone",
+        "bullets": [
+          "From a computer: connect the phone by USB and copy files into the Music, Movies or Download folder.",
+          "From a memory card: Via can play from storage your phone can read.",
+          "From downloads: save files you own from a browser or cloud drive to the phone's storage, not just a cloud placeholder."
+        ]
+      },
+      {
+        "heading": "Play local music and video with Via",
+        "steps": [
+          "Install Via from Google Play and open it. There is no sign-in.",
+          "Allow access to music and audio, and to videos, when Android asks. Via uses this only to find and play your media.",
+          "Use the Music and Video tabs to browse your library, or search by title or artist.",
+          "Tap a track or video to play. Music keeps playing in the background with lock-screen controls; videos can go picture-in-picture."
+        ]
+      },
+      {
+        "heading": "Formats Via plays",
+        "bullets": [
+          "Audio: MP3, FLAC, AAC/M4A, Ogg, Opus and WAV, with format, bit depth and sample rate shown where available.",
+          "Video: MP4, MKV, WebM and other formats your phone's hardware can decode.",
+          "Lyrics: synced lyrics stored in the file or in a separate .lrc file."
+        ]
+      },
+      {
+        "heading": "When a file does not appear",
+        "bullets": [
+          "Check the file is really on the phone, not only in a cloud folder.",
+          "Make sure Via has permission to read music and videos in Android's app settings.",
+          "Use Rescan device in Via's settings after copying new files.",
+          "Folders containing a .nomedia file are hidden from media apps by Android."
+        ]
+      },
+      {
+        "heading": "Watch on the TV without the internet",
+        "paragraphs": [
+          "Via Share sends compatible local music and video to DLNA smart TVs, AV receivers and network speakers on the same Wi-Fi network, and your phone becomes the remote. It uses your local network, so it works even when the internet connection is down."
+        ]
+      },
+      {
+        "heading": "Frequently asked questions",
+        "bullets": [
+          "Does Via need the internet? No for playback. Optional artwork and lyric lookups use it only if you turn them on.",
+          "Does Via have a music catalogue? No. It plays files you already have.",
+          "Can it remember where I stopped? Yes, for every file."
+        ]
+      }
     ]
   }
   ,
   {
-    slug: "merge-pdf-files-on-android",
-    title: "How to merge PDF files on Android without uploading them",
-    description: "Combine PDF documents on an Android phone, preserve the originals, and check the merged file before sharing it.",
-    excerpt: "A practical workflow for combining PDF documents on Android while keeping local files on your device.",
-    publishedAt: "2026-11-28",
-    updatedAt: "2026-11-28",
-    readingMinutes: 4,
-    app: "morpho",
-    sections: [
-      { heading: "When merging PDFs makes sense", paragraphs: [
-        "Merging is useful when related pages are spread across separate files: for example, an application form, supporting documents and receipts. Check that you are allowed to combine and share each document before creating a single file.",
-        "Keep the original PDFs. A merged copy is easier to send, while the source files let you correct the order or create a different version later."
-      ]},
-      { heading: "Merge the documents on your phone", steps: [
-        "Save each PDF to a location you can access from the Android file picker.",
-        "Open a PDF utility that provides an on-device merge operation, then choose the merge tool.",
-        "Select the source PDFs and arrange them in the order the recipient should read them.",
-        "Start the merge and save the result as a new PDF with a clear filename.",
-        "Open the merged file before sharing it."
-      ]},
-      { heading: "Check the merged PDF", bullets: [
-        "Confirm that every expected source document is present.",
-        "Check page order, page orientation and the total page count.",
-        "Open pages containing signatures, stamps, tables or small print and confirm they remain legible.",
-        "Make sure the output filename does not overwrite an original document."
-      ]},
-      { heading: "Can you merge PDFs offline?", paragraphs: [
-        "Yes, when the selected tool performs the operation locally on the phone. Morpho's on-device file tools work offline; cloud conversions and AI features require an internet connection. Choose an on-device operation when the document should not be sent to a remote conversion service.",
-        "The distinction matters: not every feature in a file utility necessarily uses the same processing path. Check that the operation you selected is an on-device tool before working with sensitive files."
-      ]}
+    "slug": "merge-pdf-files-on-android",
+    "title": "How to Merge PDF Files on Android Offline",
+    "description": "Combine several PDFs into one on your Android phone with Morpho — choose, arrange and save, entirely offline with no upload — then compress or watermark the result.",
+    "excerpt": "Merging PDFs on a phone usually means an upload to a website. Morpho merges them on the device in three steps — Choose, Adjust, Save — and works with no connection.",
+    "publishedAt": "2026-11-28",
+    "updatedAt": "2026-11-28",
+    "readingMinutes": 5,
+    "app": "morpho",
+    "keyPoints": [
+      "In Morpho, open Merge PDF, choose your files, put them in order and save — three steps: Choose, Adjust, Save.",
+      "Merging runs offline on your phone; the PDFs are never uploaded and there is no account.",
+      "After saving, Morpho offers to compress or watermark the merged file without re-selecting it."
+    ],
+    "figures": [
+      {
+        "after": 1,
+        "src": "/images/apps/morpho/morpho-merge-pdf-offline.webp",
+        "width": 720,
+        "height": 1080,
+        "alt": "Morpho Merge PDF tool marked Works offline, with Choose, Adjust and Save steps",
+        "caption": "Merge PDF is marked “Works offline” and walks you through Choose, Adjust and Save."
+      },
+      {
+        "after": 3,
+        "src": "/images/apps/morpho/morpho-merge-pdf-save.webp",
+        "width": 720,
+        "height": 960,
+        "alt": "Morpho Merge PDF with files selected, Save PDF and Share buttons and suggestions to compress or watermark next",
+        "caption": "After merging: save or share, then compress or watermark in one tap."
+      }
+    ],
+    "sections": [
+      {
+        "heading": "When merging PDFs makes sense",
+        "paragraphs": [
+          "Applications often ask for one file: a scanned ID, payslips and a cover letter as a single PDF. Merging also keeps related documents together — a contract and its annexes, or a month of receipts — so nothing gets lost when you share them."
+        ]
+      },
+      {
+        "heading": "Merge PDFs with Morpho",
+        "steps": [
+          "Open Morpho and choose Merge PDF, or tap the middle button and type “combine PDFs”.",
+          "Choose: tap to select the PDF files you want to combine.",
+          "Adjust: put the files in the order they should appear in the merged document.",
+          "Save: tap Save PDF to store the merged file on your phone, or Share to send it straight away."
+        ],
+        "note": "Merge PDF is an on-device tool, so it works in airplane mode and your documents never leave the phone."
+      },
+      {
+        "heading": "Check the merged PDF",
+        "bullets": [
+          "Scroll through every page and confirm the order is right.",
+          "Check that the page count equals the total of the original files.",
+          "Look for pages with the wrong orientation; Morpho's page tools can rotate or reorder them.",
+          "Keep the original files until you have checked the merged one."
+        ]
+      },
+      {
+        "heading": "Next: compress, watermark or protect",
+        "paragraphs": [
+          "Merged scans can be large. Morpho's “What's next” suggestions after saving include Compress PDF and Add Watermark, and pass the merged file straight through. You can also add page numbers, headers and footers, or password-protect the PDF — all offline."
+        ]
+      },
+      {
+        "heading": "Frequently asked questions",
+        "bullets": [
+          "Can I merge PDFs without the internet? Yes. Merging runs entirely on the phone.",
+          "Are my files uploaded? No. Merge PDF is one of Morpho's offline tools.",
+          "Can I change the page order after merging? Yes, with Morpho's reorder pages tool.",
+          "Is there a sign-up? No. Morpho has no account."
+        ]
+      }
     ]
   },
   {
-    slug: "resize-multiple-photos-on-android",
-    title: "How to resize multiple photos on Android",
-    description: "Reduce image dimensions on an Android phone, keep the originals, and check the resized files before uploading or sharing them.",
-    excerpt: "A reliable way to prepare a batch of Android photos for forms, websites and messaging without losing the original images.",
-    publishedAt: "2026-11-28",
-    updatedAt: "2026-11-28",
-    readingMinutes: 4,
-    app: "morpho",
-    sections: [
-      { heading: "Resize dimensions, not just file size", paragraphs: [
-        "Image dimensions and file size are related but different. Resizing changes the pixel width and height; compression changes how image data is encoded. If a website specifies a maximum width or height, resizing is the relevant first step.",
-        "Start by checking the site's upload requirements. Do not reduce an image more than necessary, especially when it contains text, a document, a product detail or other information that must remain readable."
-      ]},
-      { heading: "Prepare a batch of photos", steps: [
-        "Keep an untouched copy of the original photos.",
-        "Open a trusted Android image utility and choose its image resize tool.",
-        "Select the photos you need to prepare.",
-        "Enter dimensions that meet the destination's requirements, preserving the aspect ratio when possible.",
-        "Run the resize operation and save the results separately from the originals."
-      ]},
-      { heading: "Inspect the results", bullets: [
-        "Open each resized image and confirm the subject has not been cropped unexpectedly.",
-        "Check that text, edges and fine details remain clear at the intended display size.",
-        "Confirm that the output dimensions meet the upload limit.",
-        "Compare file sizes if the destination also has a file-size limit."
-      ]},
-      { heading: "Keep processing on the device", paragraphs: [
-        "Morpho includes on-device image tools, including batch photo resizing. Its on-device tools work offline. Cloud conversions and AI features are separate and require an internet connection.",
-        "For private images, choose the local tool rather than assuming every conversion feature in an app is performed on the phone."
-      ]}
+    "slug": "resize-multiple-photos-on-android",
+    "title": "How to Resize Multiple Photos on Android at Once",
+    "description": "Resize a batch of photos to exact dimensions on your Android phone with Morpho, offline, and learn the difference between resizing and compressing before you upload or email them.",
+    "excerpt": "Upload forms and email limits often reject phone photos. Resize a whole batch to exact dimensions on the phone — offline, with no upload — and strip location data before you share.",
+    "publishedAt": "2026-11-28",
+    "updatedAt": "2026-11-28",
+    "readingMinutes": 5,
+    "app": "morpho",
+    "keyPoints": [
+      "Use Morpho's image resize tool, select all the photos, set the dimensions you need and save the resized copies.",
+      "Resizing changes pixel dimensions; compressing changes file size. For uploads with a size limit, do both.",
+      "Morpho's image tools run offline on the phone; nothing is uploaded.",
+      "Remove location and camera metadata before posting photos publicly."
+    ],
+    "figures": [
+      {
+        "after": 2,
+        "src": "/images/apps/morpho/morpho-tool-categories.webp",
+        "width": 720,
+        "height": 1082,
+        "alt": "Morpho All tools screen grouped into PDF, image, convert, video, audio and text categories",
+        "caption": "Image tools sit in their own group: compress, resize, crop, convert and metadata."
+      }
+    ],
+    "sections": [
+      {
+        "heading": "Resizing and compressing are different",
+        "paragraphs": [
+          "A modern phone photo is often 4000 pixels wide or more. Resizing reduces those pixel dimensions — for example to 1920 pixels on the long edge — which also makes the file much smaller. Compressing keeps the dimensions but stores the image more efficiently.",
+          "Forms usually ask for one or the other: “maximum 1200 × 1200 pixels” is a resize; “maximum 2 MB” is a file-size limit, which resizing and compression together meet most easily."
+        ]
+      },
+      {
+        "heading": "Choose the right size",
+        "bullets": [
+          "Email and messaging: about 1600–2000 pixels on the long edge keeps photos sharp on any screen.",
+          "Web forms and portals: use the exact dimensions the form asks for.",
+          "Printing: keep the original; resizing removes detail you need for print.",
+          "Keep the aspect ratio locked unless the form needs an exact shape, so photos are not stretched."
+        ]
+      },
+      {
+        "heading": "Resize a batch with Morpho",
+        "steps": [
+          "Open Morpho and go to the image tools, or tap the middle button and type “resize photos”.",
+          "Choose the resize tool and select all the photos you want to change.",
+          "Enter the width and height you need, keeping the aspect ratio unless you need an exact shape.",
+          "Run the tool. It works on the phone, with no connection.",
+          "Save the resized copies and keep your originals for printing and backups."
+        ]
+      },
+      {
+        "heading": "Remove location data before sharing",
+        "paragraphs": [
+          "Photos taken on a phone often carry metadata: the camera model, date and time, and sometimes the GPS location where the photo was taken. Morpho can read and strip image metadata, which is worth doing before you post photos of your home or children publicly."
+        ]
+      },
+      {
+        "heading": "Frequently asked questions",
+        "bullets": [
+          "Does resizing reduce quality? It reduces detail, which is invisible at screen sizes but matters for large prints.",
+          "Are my photos uploaded? No. Resizing, compressing and metadata removal run on the phone.",
+          "Can I convert HEIC photos to JPG? Yes, Morpho converts between JPG, PNG, WebP and HEIC."
+        ]
+      }
     ]
   },
   {
-    slug: "read-saved-web-pages-offline-android",
-    title: "How to read saved web pages offline on Android",
-    description: "Save useful web content before you lose connectivity, find it later, and understand what offline page saving can and cannot preserve.",
-    excerpt: "Save pages while online so you can return to the readable content when a connection is unavailable.",
-    publishedAt: "2026-11-28",
-    updatedAt: "2026-11-28",
-    readingMinutes: 4,
-    app: "search",
-    sections: [
-      { heading: "Save the page while you are online", paragraphs: [
-        "Offline reading starts before you disconnect. Open the page while you have a working connection and use the browser's save-for-offline feature. Wait for the save operation to finish before leaving the page.",
-        "A saved page is a local copy for reading, not a live connection to the website. Content that changes later will not automatically update in the saved copy."
-      ]},
-      { heading: "Open saved pages without a connection", steps: [
-        "Open the browser on your Android phone.",
-        "Go to its saved or offline pages area.",
-        "Choose the page you saved earlier.",
-        "Read the stored content. If a link points to a page that was not saved, opening it may still require internet access."
-      ]},
-      { heading: "What offline copies may not include", bullets: [
-        "A saved page may not behave like the original live website.",
-        "Interactive forms, sign-in sessions, video streams and content loaded later may not be available offline.",
-        "Links to other pages do not guarantee those destination pages have also been saved.",
-        "A page saved before an update may contain older information."
-      ]},
-      { heading: "Using Search for offline reading", paragraphs: [
-        "Search includes readable offline pages for content you have saved. Browsing new websites still requires an internet connection; the offline feature is for returning to stored pages, not browsing the entire web without connectivity.",
-        "Saved pages, history, bookmarks and settings are stored on the device. Search does not require a MEBS account or a sync service."
-      ]}
+    "slug": "read-saved-web-pages-offline-android",
+    "title": "How to Save Web Pages for Offline Reading on Android",
+    "description": "Save web pages with their pictures on your Android phone and read them later with no connection, using the Search browser — plus when to save a PDF instead.",
+    "excerpt": "Save an article while you have signal and read it on a flight, the underground or abroad. Search keeps the text and pictures on your phone — no account, no cloud.",
+    "publishedAt": "2026-11-28",
+    "updatedAt": "2026-11-28",
+    "readingMinutes": 5,
+    "app": "search",
+    "keyPoints": [
+      "In Search, open the page, let it load fully, then save it for offline reading from the menu (under Share & save).",
+      "Saved pages keep their text and pictures on your phone and open later with no connection.",
+      "For a permanent copy you can send to someone, save the page as a PDF instead.",
+      "Videos, live feeds and pages behind a login may not work offline."
+    ],
+    "figures": [
+      {
+        "after": 1,
+        "src": "/images/apps/search/search-menu-tools.webp",
+        "width": 720,
+        "height": 1280,
+        "alt": "Search browser menu with tabs, Night Owl, page tools, history and downloads, and share and save options",
+        "caption": "Everything — saving, reader mode and downloads — is in one short menu."
+      }
+    ],
+    "sections": [
+      {
+        "heading": "Save a page while you are online",
+        "steps": [
+          "Open the article in Search and scroll to the end so every image has loaded.",
+          "Open the menu and go to Share & save.",
+          "Choose to save the page for offline reading.",
+          "Repeat for anything else you want to read later, before you lose signal."
+        ]
+      },
+      {
+        "heading": "Read without a connection",
+        "paragraphs": [
+          "Open Search with no signal and go to your saved pages: the text and pictures load from your phone's storage. Reader mode strips the page back to the article, text size can be adjusted, and Search can read the article aloud — useful on a commute.",
+          "When you are back online, pages reload by themselves, so links and live content work again."
+        ]
+      },
+      {
+        "heading": "Offline page or PDF?",
+        "bullets": [
+          "Offline page: best for reading later on your own phone; it opens in the browser with reader mode and read aloud.",
+          "PDF: best for a fixed copy you want to keep or send — receipts, tickets and confirmations. Search can save any page as a PDF or print it."
+        ]
+      },
+      {
+        "heading": "What offline copies may not include",
+        "bullets": [
+          "Videos and embedded players usually need a connection.",
+          "Live content — comments, prices, feeds — shows as it was when you saved it.",
+          "Pages behind a login or paywall may save only what was visible."
+        ]
+      },
+      {
+        "heading": "Save mobile data while you browse",
+        "paragraphs": [
+          "Search's data saver can skip images on mobile data or always, and the built-in ad blocker cuts the ads and trackers that make up much of a page's weight. Your history, bookmarks and saved pages stay on the phone; there is no account and no sync."
+        ]
+      },
+      {
+        "heading": "Frequently asked questions",
+        "bullets": [
+          "Do saved pages include pictures? Yes. Search saves pages with their pictures.",
+          "Are saved pages uploaded anywhere? No. They are stored on your phone.",
+          "Can I listen to a saved article? Yes, with read aloud."
+        ]
+      }
     ]
   },
   {
-    slug: "use-a-sleep-timer-for-audiobooks-on-android",
-    title: "How to use a sleep timer for audiobooks on Android",
-    description: "Use a playback sleep timer for long listening sessions, avoid leaving audio running all night, and resume where you stopped.",
-    excerpt: "A practical guide to timed playback for audiobooks, podcasts and other long-form audio stored on your phone.",
-    publishedAt: "2026-11-28",
-    updatedAt: "2026-11-28",
-    readingMinutes: 4,
-    app: "via",
-    sections: [
-      { heading: "Why use a playback sleep timer?", paragraphs: [
-        "A sleep timer stops playback after a chosen period. It is useful when listening in bed, during a rest break or while following a long recording, because audio does not need to continue after you have stopped listening.",
-        "A timer controls playback in the player. It does not delete the audio file or change the original recording."
-      ]},
-      { heading: "Set up a timed listening session", steps: [
-        "Make sure the audiobook, podcast or other audio file is available on your Android device.",
-        "Open it in a media player that includes a sleep timer.",
-        "Choose a timer duration that suits the listening session.",
-        "Start playback and confirm that the timer is active.",
-        "When playback stops, reopen the item later and use the player's resume position if available."
-      ]},
-      { heading: "Make long listening sessions easier", bullets: [
-        "Use a comfortable playback speed and avoid changing it so much that you lose track of the narration.",
-        "Keep the device charged for long sessions.",
-        "If the file is stored on removable or external storage, make sure that storage remains available.",
-        "Check that the player has retained the correct resume position before continuing."
-      ]},
-      { heading: "Sleep timer and resume playback in Via", paragraphs: [
-        "Via is a local audio and video player for files already available on your Android device. It includes a sleep timer and remembers playback position and playback speed for long listening sessions.",
-        "Via does not provide an audiobook or music catalogue. The audio file must already be stored on the phone or another accessible storage location. Playback of local files does not require a network connection."
-      ]}
+    "slug": "use-a-sleep-timer-for-audiobooks-on-android",
+    "title": "How to Use a Sleep Timer for Audiobooks and Podcasts on Android",
+    "description": "Fall asleep to an audiobook or podcast without losing your place: set a sleep timer that fades out or stops at the end of a track in Via, and resume exactly where you stopped.",
+    "excerpt": "The worst part of listening in bed is waking up three chapters later. A sleep timer plus a remembered position fixes both — here is how to set it up in Via.",
+    "publishedAt": "2026-11-28",
+    "updatedAt": "2026-11-28",
+    "readingMinutes": 5,
+    "app": "via",
+    "keyPoints": [
+      "In Via, start the audiobook or podcast, tap the moon (sleep timer) button on the Now playing screen and choose when playback should stop.",
+      "The timer can fade out gently or stop at the end of the current track.",
+      "Via remembers the exact position in every file, so the next day you resume where you stopped.",
+      "Set your preferred speed once (up to 2×); Via keeps it for spoken-word content."
+    ],
+    "figures": [
+      {
+        "after": 1,
+        "src": "/images/apps/via/via-now-playing.webp",
+        "width": 720,
+        "height": 1080,
+        "alt": "Via now playing screen with album art, seek bar, shuffle, repeat, playback speed and the moon sleep-timer button",
+        "caption": "The sleep timer (moon) and speed (1×) controls sit on the Now playing screen."
+      }
+    ],
+    "sections": [
+      {
+        "heading": "Why a sleep timer matters for long listening",
+        "paragraphs": [
+          "Without a timer, an audiobook keeps playing after you fall asleep, drains the battery and leaves you hunting for the last thing you remember. A timer stops playback at a set point; a remembered position means you never have to search for your place again."
+        ]
+      },
+      {
+        "heading": "Set a sleep timer in Via",
+        "steps": [
+          "Open the audiobook or podcast episode in Via and start playing.",
+          "On the Now playing screen, tap the moon button.",
+          "Choose how long to keep playing, or choose to stop at the end of the current track.",
+          "Put the phone down. Via fades out or stops when the timer ends."
+        ]
+      },
+      {
+        "heading": "Fade out or end of track?",
+        "bullets": [
+          "Fade out: best for music and for audiobooks split into long files — the volume drops gradually instead of cutting off mid-sentence.",
+          "End of track: best for podcasts and audiobooks split into chapters, so you stop at a natural break.",
+          "If you fell asleep before the timer ended, skip back a few minutes tomorrow to the last thing you remember."
+        ]
+      },
+      {
+        "heading": "Resume exactly where you stopped",
+        "paragraphs": [
+          "Via remembers the playback position for every file separately, so switching from an audiobook to music and back does not lose your place. Your preferred speed for podcasts and audiobooks is kept too, up to 2×.",
+          "Podcasts and audiobooks can live in their own tabs, separate from your music, and you can reorder items by hand. Via plays files you already have; it does not include a podcast directory or download episodes."
+        ]
+      },
+      {
+        "heading": "Battery and screen tips",
+        "bullets": [
+          "Playback continues with the screen off, with controls on the lock screen.",
+          "Lower the screen brightness or turn the screen off once the timer is set.",
+          "Keep the phone charging overnight if you listen for hours."
+        ]
+      },
+      {
+        "heading": "Frequently asked questions",
+        "bullets": [
+          "Does the sleep timer need the internet? No. Via plays local files and needs no connection.",
+          "Will I lose my place? No. Via remembers the exact position in each file.",
+          "Can I change the speed? Yes, up to 2×, and Via remembers your preferred speed for spoken-word content."
+        ]
+      }
     ]
   }
   ,
@@ -401,6 +812,30 @@ export const guides: Guide[] = [
     updatedAt: "2026-11-28",
     readingMinutes: 6,
     app: "beampad",
+    keyPoints: [
+      "On Google TV: profile picture › Settings › Remote & Accessories › Pair remote or accessory, then select BeamPad.",
+      "On older Android TV devices such as NVIDIA Shield, the menu is usually Settings › Remotes & Accessories › Add accessory.",
+      "Typing works anywhere a text box is focused. The trackpad moves a pointer in browsers and many apps, but some streaming apps only respond to the D-pad.",
+      "No Wi-Fi is needed between the phone and the TV — the connection is Bluetooth."
+    ],
+    figures: [
+      {
+            "after": 1,
+            "src": "/images/guides/google-tv-bluetooth-pairing-path.webp",
+            "width": 1600,
+            "height": 641,
+            "alt": "Menu paths for pairing a Bluetooth keyboard: on Google TV, Profile picture, Settings, Remote & Accessories, Pair remote or accessory; on older Android TV, Settings, Remotes & Accessories, Add accessory",
+            "caption": "Where the pairing menu lives on Google TV and on older Android TV devices."
+      },
+      {
+            "after": 4,
+            "src": "/images/apps/beampad/beampad-trackpad.webp",
+            "width": 720,
+            "height": 1280,
+            "alt": "BeamPad trackpad screen with left-click and right-click buttons",
+            "caption": "BeamPad's trackpad: drag to move the pointer, tap to click, two fingers to scroll."
+      }
+    ],
     references: [
       { label: "Google TV Help: Connect Bluetooth devices to Google TV", url: "https://support.google.com/googletv/answer/10049908?hl=en" }
     ],
@@ -461,6 +896,30 @@ export const guides: Guide[] = [
     updatedAt: "2026-11-28",
     readingMinutes: 6,
     app: "beampad",
+    keyPoints: [
+      "Samsung keeps Bluetooth keyboards under Input Device Manager: Settings › General (or Connection) › External Device Manager › Input Device Manager › Bluetooth Device List.",
+      "Support depends on the model and year. If there is no Bluetooth Device List, that TV may not accept Bluetooth keyboards.",
+      "Pair from the input-device list, not the sound output or Bluetooth speaker menu.",
+      "Once paired, BeamPad types with your phone keyboard; you need the Samsung remote for the first pairing."
+    ],
+    figures: [
+      {
+            "after": 1,
+            "src": "/images/guides/samsung-tv-input-device-manager-path.webp",
+            "width": 1600,
+            "height": 614,
+            "alt": "Samsung Smart TV menu path for Bluetooth keyboards: Settings, General or Connection, External Device Manager, Input Device Manager, Bluetooth Device List",
+            "caption": "The Samsung path. The second step is General on some model years and Connection on others."
+      },
+      {
+            "after": 3,
+            "src": "/images/apps/beampad/beampad-keyboard.webp",
+            "width": 720,
+            "height": 1280,
+            "alt": "BeamPad keyboard screen on Android with a text box and Ctrl, Alt, Esc, Tab and arrow keys",
+            "caption": "After pairing, type in BeamPad's box; autocorrect, swipe and voice typing from your phone keyboard all work."
+      }
+    ],
     references: [
       { label: "Samsung Support: find model-specific support and user manuals", url: "https://www.samsung.com/us/support/" }
     ],
@@ -516,6 +975,22 @@ export const guides: Guide[] = [
     updatedAt: "2026-11-28",
     readingMinutes: 6,
     app: "beampad",
+    keyPoints: [
+      "Check your LG model's e-Manual first: some LG TVs accept Bluetooth keyboards, others accept keyboards only over USB.",
+      "If Bluetooth keyboards are listed, pair BeamPad from the input-device menu the manual names — not the sound output menu.",
+      "Menu names change between webOS versions, so follow the manual for your exact model.",
+      "If your TV is USB-only, BeamPad cannot connect; use a USB keyboard or LG's phone app on the same Wi-Fi."
+    ],
+    figures: [
+      {
+            "after": 0,
+            "src": "/images/guides/lg-tv-keyboard-bluetooth-or-usb.webp",
+            "width": 1600,
+            "height": 786,
+            "alt": "Decision diagram for LG webOS TVs: if the e-Manual lists Bluetooth keyboards, pair BeamPad over Bluetooth; if it lists USB keyboards only, Bluetooth keyboards will not pair",
+            "caption": "The one check that decides whether BeamPad can work with your LG TV."
+      }
+    ],
     references: [
       { label: "LG Support: model-specific manuals, help and software information", url: "https://www.lg.com/support/" }
     ],
@@ -566,11 +1041,35 @@ export const guides: Guide[] = [
     slug: "control-smart-tv-from-phone-without-remote",
     title: "How to Control a Smart TV from Your Phone When the Remote Is Lost",
     description: "Learn when a phone can replace a lost smart TV remote, how Google TV, Samsung and LG remote apps connect, and what to do when the TV is offline.",
-    excerpt: "A phone can control many smart TVs, but the right method depends on the TV brand, network setup and whether the TV is already connected. A Bluetooth keyboard is not a universal TV remote.",
+    excerpt: "A phone can control many smart TVs, but the right method depends on the TV brand, whether the TV is on Wi-Fi, and whether your phone was paired with it before the remote went missing.",
     publishedAt: "2026-11-28",
     updatedAt: "2026-11-28",
     readingMinutes: 7,
     app: "beampad",
+    keyPoints: [
+      "If the TV is on Wi-Fi, use the TV maker's phone app: Google TV, Fire TV, SmartThings (Samsung), LG ThinQ or Roku.",
+      "If BeamPad was paired before the remote went missing, its remote screen gives you D-pad, OK, Back, Home and volume over Bluetooth on compatible TVs.",
+      "If the TV is offline and nothing is paired, use the TV's own buttons or a replacement remote — no phone app can pair without a way into the TV's menu.",
+      "Check the remote's batteries first; dead batteries are the most common cause."
+    ],
+    figures: [
+      {
+            "after": 0,
+            "src": "/images/guides/lost-tv-remote-options.webp",
+            "width": 1600,
+            "height": 679,
+            "alt": "Options when a TV remote is lost: use the TV maker's phone app if the TV is on Wi-Fi, use BeamPad if it was paired before, otherwise use the TV's buttons or a USB keyboard, and check the remote batteries",
+            "caption": "Which option you have depends on what still works: Wi-Fi, an existing Bluetooth pairing, or neither."
+      },
+      {
+            "after": 4,
+            "src": "/images/apps/beampad/beampad-tv-remote.webp",
+            "width": 720,
+            "height": 1280,
+            "alt": "BeamPad TV remote screen with a D-pad, OK button, volume, channel, Back, Home and media buttons",
+            "caption": "BeamPad's remote screen, available once the phone is paired with the TV over Bluetooth."
+      }
+    ],
     references: [
       { label: "Google TV Help", url: "https://support.google.com/googletv/" },
       { label: "Samsung Support", url: "https://www.samsung.com/us/support/" },
@@ -602,9 +1101,9 @@ export const guides: Guide[] = [
         "A phone hotspot is not an automatic fix. A TV that is not yet configured for that hotspot still needs a way to select the network and enter its password. A hotspot can help only when the TV can already join it or can be configured through another working control method."
       ]},
       { heading: "Where BeamPad fits — and where it does not", paragraphs: [
-        "BeamPad is a Bluetooth keyboard and trackpad for compatible receiving devices. It is not an infrared remote and it does not discover or control every smart TV over Wi-Fi. It cannot universally replace a lost remote, power on an unsupported TV, change the TV's network settings or approve an on-screen pairing prompt before a Bluetooth connection exists.",
-        "If your TV already supports Bluetooth keyboard input and you can open its Bluetooth pairing settings, BeamPad may provide a convenient way to type from your Android phone after pairing. Keyboard input and trackpad pointer support are separate capabilities, and both depend on the TV model and interface.",
-        "For full TV navigation, use the TV manufacturer's supported remote app where available. Consider BeamPad for keyboard input only when the TV's own documentation confirms compatible Bluetooth keyboard support."
+        "BeamPad includes a TV remote screen — D-pad, OK, Back, Home, volume, channel and media keys — that it sends over Bluetooth once the phone is paired with the TV. If you paired BeamPad before the remote went missing, it can stand in for the remote on TVs that accept those keys.",
+        "What BeamPad cannot do is pair itself. Most TVs only accept a new Bluetooth device from their own pairing menu, so if nothing is paired yet you still need the TV's buttons or a working remote to open that menu once. BeamPad is also not an infrared remote and does not control TVs over Wi-Fi, and it cannot be relied on to switch on a TV that is fully off.",
+        "If the TV is on Wi-Fi, the manufacturer's own remote app is the quickest fix. BeamPad is the better tool when the TV is offline but already paired, or when you need to type — Wi-Fi passwords, searches and logins — which those apps handle less well."
       ]},
       { heading: "Troubleshoot when the phone cannot find the TV", bullets: [
         "Confirm that the TV is powered on and connected to the same local network as the phone.",
@@ -619,7 +1118,7 @@ export const guides: Guide[] = [
         "Can I control any smart TV from my Android phone? No. It depends on the TV brand, model, software, official app support and network setup.",
         "Do the phone and TV usually need the same Wi-Fi? Yes for the common network-based remote apps. Follow the TV manufacturer's setup instructions for exceptions.",
         "Can a phone remote app work if the TV is not connected to Wi-Fi? Usually not when the app relies on the local network. An IR-equipped phone with a compatible IR app is a separate possibility.",
-        "Can BeamPad replace my lost TV remote? No. BeamPad provides Bluetooth keyboard and trackpad input only on compatible devices; it is not a universal TV remote.",
+        "Can BeamPad replace my lost TV remote? Partly. If it was paired with the TV before, its remote screen sends D-pad, OK, Back, Home and volume over Bluetooth on compatible TVs. It cannot pair for the first time without a way into the TV's Bluetooth menu.",
         "Can I use my phone hotspot to connect a TV that has no remote? Only if you have another way to select the hotspot and enter its password on the TV, or the TV can already connect automatically.",
         "Will a USB keyboard replace every TV remote function? No. It may provide text input on supported TVs, but power, menus, pairing and app controls can remain unavailable."
       ]}
@@ -635,6 +1134,30 @@ export const guides: Guide[] = [
     updatedAt: "2026-11-28",
     readingMinutes: 7,
     app: "beampad",
+    keyPoints: [
+      "First confirm the TV accepts Bluetooth keyboards at all — headphone support does not count, and Roku never accepts them.",
+      "Pair from the TV's input-device or accessories menu, not the audio or sound-output menu.",
+      "Keep BeamPad open in its pairing mode near the TV, then forget old pairings on both devices and try again.",
+      "If it pairs but nothing types, test a different text field: some apps ignore keyboards or the pointer."
+    ],
+    figures: [
+      {
+            "after": 0,
+            "src": "/images/guides/tv-not-detecting-keyboard-checklist.webp",
+            "width": 1600,
+            "height": 927,
+            "alt": "Six-step troubleshooting checklist for a TV that cannot find a Bluetooth keyboard: keyboard support, input-device menu, pairing mode, clearing old pairings, testing another text field, updating the TV",
+            "caption": "Work through the checks in this order; most failures stop at step 1 or 2."
+      },
+      {
+            "after": 1,
+            "src": "/images/guides/bluetooth-audio-vs-keyboard-profiles.webp",
+            "width": 1600,
+            "height": 853,
+            "alt": "Diagram comparing Bluetooth audio profiles for headphones and speakers with the HID profile used by keyboards, mice, gamepads and BeamPad",
+            "caption": "A TV that pairs with headphones has audio support. Keyboards need the separate HID (input) profile."
+      }
+    ],
     references: [
       { label: "Google TV Help", url: "https://support.google.com/googletv/" },
       { label: "Samsung Support", url: "https://www.samsung.com/us/support/" },
@@ -699,6 +1222,30 @@ export const guides: Guide[] = [
     updatedAt: "2026-11-28",
     readingMinutes: 6,
     app: "beampad",
+    keyPoints: [
+      "Pair your phone with the laptop running the slides (Windows: Settings › Bluetooth & devices › Add device; Mac: System Settings › Bluetooth), not with the projector.",
+      "BeamPad's arrow keys and trackpad change slides and move the pointer in PowerPoint, Keynote and Google Slides.",
+      "BeamPad Pro adds a dedicated presentation remote: next and previous slide, a pointer, black screen and a timer.",
+      "No Wi-Fi is needed — the phone talks to the laptop over Bluetooth."
+    ],
+    figures: [
+      {
+            "after": 2,
+            "src": "/images/guides/present-slides-pair-phone-with-laptop.webp",
+            "width": 1600,
+            "height": 641,
+            "alt": "Pairing paths for presentations: on Windows 11, Settings, Bluetooth & devices, Add device, Bluetooth; on Mac, System Settings, Bluetooth",
+            "caption": "Pair with the computer that runs the presentation; the projector only shows its picture."
+      },
+      {
+            "after": 3,
+            "src": "/images/apps/beampad/beampad-presentation-remote.webp",
+            "width": 720,
+            "height": 1280,
+            "alt": "BeamPad Pro presentation remote with a timer, previous and next slide buttons, black screen and laser pointer",
+            "caption": "BeamPad Pro's presentation remote: next slide, previous slide, pointer, black screen and a timer."
+      }
+    ],
     references: [
       { label: "Microsoft Support: Connect a Bluetooth device in Windows", url: "https://support.microsoft.com/en-us/windows/pair-a-bluetooth-device-in-windows-2be7b51f-6ae9-b757-a3b9-95ee40c3e242" },
       { label: "Apple Support: Connect a Bluetooth device with your Mac", url: "https://support.apple.com/guide/mac-help/connect-a-bluetooth-device-blth1004/mac" },
@@ -707,7 +1254,7 @@ export const guides: Guide[] = [
     sections: [
       { heading: "What this setup does", paragraphs: [
         "If your laptop is connected to a projector or external display, you can use a Bluetooth keyboard to navigate slides and a mouse to move the pointer without standing beside the laptop. BeamPad turns an Android phone into a Bluetooth keyboard and trackpad, so the computer receives standard input from the phone.",
-        "This is not a dedicated presentation-control protocol or a replacement for every presentation remote feature. It sends keyboard and pointer input. The presentation application decides which keys advance or reverse slides, and pointer behaviour depends on the computer and application."
+        "Everything travels as standard keyboard and mouse input, so no software is installed on the laptop. The free version gives you arrow keys and the trackpad; BeamPad Pro adds a dedicated presentation remote with next and previous slide buttons, a pointer, a black-screen key and a timer. The presentation application decides which keys advance or reverse slides."
       ]},
       { heading: "What you need", bullets: [
         "An Android phone with BeamPad installed and Bluetooth enabled.",
@@ -725,7 +1272,7 @@ export const guides: Guide[] = [
       { heading: "Advance and control slides", paragraphs: [
         "Open the presentation and start the slideshow using the laptop as usual. Use the keyboard controls exposed by BeamPad to send the navigation keys supported by your presentation software.",
         "In many desktop presentation applications, the Right Arrow, Space or Page Down key advances, while Left Arrow or Page Up moves back. Escape commonly exits the slideshow. Shortcuts vary by application, operating system and presentation mode, so check the software's current shortcut reference before presenting.",
-        "Use the trackpad to move the computer's pointer where the presentation application permits it. Pointer movement is useful for selecting on-screen controls or pointing at content, but it is not the same as a laser pointer and may not be visible in every full-screen presentation mode."
+        "Use the trackpad to move the computer's pointer where the presentation application permits it, or the pointer control in BeamPad Pro's presentation remote. Some full-screen presentation modes hide the system pointer, so try it in your actual slideshow before the event."
       ]},
       { heading: "If pairing or presentation control does not work", bullets: [
         "If the laptop cannot find BeamPad, confirm Bluetooth is enabled, the laptop is in add-device mode and BeamPad is actively advertising its keyboard connection.",
@@ -738,12 +1285,12 @@ export const guides: Guide[] = [
       { heading: "Does it work with every laptop and projector?", paragraphs: [
         "The laptop or computer is the Bluetooth host in this setup; the projector normally just displays the computer's video output. Compatibility therefore depends primarily on whether the computer supports Bluetooth keyboard and mouse input, not whether the projector has Bluetooth.",
         "A projector with its own operating system is a different case. It would need to support Bluetooth keyboard and mouse peripherals itself. Check the projector's exact model documentation.",
-        "BeamPad is an Android Bluetooth keyboard and trackpad, not a universal remote, a Wi-Fi presentation app or a dedicated slide-deck integration. Test the complete setup before relying on it for a live event."
+        "BeamPad works over Bluetooth only; it is not a Wi-Fi presentation app and does not integrate with a particular slide-deck service. Test the complete setup in the room before relying on it for a live event."
       ]},
       { heading: "Frequently asked questions", bullets: [
         "Do the phone and laptop need to be on the same Wi-Fi network? No. The keyboard and trackpad connection uses Bluetooth; it does not require a shared Wi-Fi network.",
         "Does the projector need Bluetooth? Not when it is simply displaying the laptop's output. The laptop receives BeamPad input and sends the picture to the projector.",
-        "Can I use the phone as a laser pointer? BeamPad provides trackpad pointer input, not a dedicated laser-pointer feature. Pointer visibility depends on the presentation software.",
+        "Can I use the phone as a laser pointer? BeamPad Pro's presentation remote includes a pointer control alongside next slide, previous slide, black screen and a timer. In the free version, use the trackpad to move the system pointer. Whether the pointer shows depends on the presentation software.",
         "Can I control PowerPoint or Google Slides? You can send standard keyboard navigation keys to a compatible computer. The presentation application must support those keys in its current mode.",
         "Can I pair directly with a smart projector? Only if that projector supports Bluetooth keyboard and mouse input. Check its exact model documentation."
       ]}
@@ -759,6 +1306,29 @@ export const guides: Guide[] = [
     updatedAt: "2026-11-28",
     readingMinutes: 6,
     app: "beampad",
+    keyPoints: [
+      "Yes. BeamPad connects to the TV over Bluetooth, so you can type with the router off, before the TV has joined a network, or with no internet at all.",
+      "The TV must accept Bluetooth keyboards, and you need its remote once to open the pairing menu.",
+      "Without Wi-Fi you can type into setup screens, Wi-Fi password boxes and offline apps; streaming apps still need the internet to load content."
+    ],
+    figures: [
+      {
+            "after": 0,
+            "src": "/images/guides/how-beampad-connects-phone-to-tv.webp",
+            "width": 1600,
+            "height": 934,
+            "alt": "Diagram: an Android phone running BeamPad sends keystrokes, pointer movement and media keys over Bluetooth HID to a TV, box or computer, with no Wi-Fi, TV app or account",
+            "caption": "How BeamPad works: the phone presents itself as a Bluetooth keyboard and mouse, so the TV needs no app and no Wi-Fi."
+      },
+      {
+            "after": 2,
+            "src": "/images/apps/beampad/beampad-keyboard.webp",
+            "width": 720,
+            "height": 1280,
+            "alt": "BeamPad keyboard screen on Android with a text box and Ctrl, Alt, Esc, Tab and arrow keys",
+            "caption": "Typing from BeamPad needs only the Bluetooth link to the TV — no Wi-Fi or mobile data."
+      }
+    ],
     references: [
       { label: "Google TV Help", url: "https://support.google.com/googletv/" },
       { label: "Samsung Support", url: "https://www.samsung.com/us/support/" },
@@ -804,7 +1374,7 @@ export const guides: Guide[] = [
       { heading: "Important compatibility limits", paragraphs: [
         "Bluetooth support is model-specific. Manufacturers can change supported input devices between product ranges, model years and software versions. Check the full model code and its current manual before relying on a keyboard.",
         "A Bluetooth connection for headphones, speakers or game controllers does not establish support for a Bluetooth keyboard. Likewise, keyboard support does not guarantee mouse-pointer or trackpad support.",
-        "Some TVs require their own remote to enter the pairing menu. Bluetooth does not bypass that initial navigation requirement. BeamPad is a keyboard and trackpad, not a universal TV remote."
+        "Some TVs require their own remote to enter the pairing menu. Bluetooth does not bypass that initial navigation requirement. Once paired, BeamPad's remote screen can handle navigation and volume on TVs that accept those keys."
       ]},
       { heading: "Frequently asked questions", bullets: [
         "Can I type on my TV if my Wi-Fi is turned off? Yes, if the TV supports Bluetooth keyboard input and you can open its pairing and text-entry screens.",
@@ -822,11 +1392,20 @@ export function guideBySlug(slug: string): Guide | undefined {
   return guides.find((guide) => guide.slug === slug);
 }
 
-/** The image that represents a guide: its first figure, or the app's hero shot. */
-export const guideImage = (guide: Guide) => {
-  const figure = guide.figures?.[0];
-  if (figure) return figure;
-  const hero = appBySlug(guide.app)?.heroShot;
-  if (hero) return hero;
-  return { src: "/images/og/mebs.png", width: 1200, height: 630, alt: guide.title };
+/** The guide's own 1200×630 share card (rendered by scripts/render-og.mjs --guides). */
+export const guideImage = (guide: Guide) => ({
+  src: `/images/og/guide-${guide.slug}.jpg`,
+  width: 1200,
+  height: 630,
+  alt: `${guide.title} — a ${appBySlug(guide.app)?.shortName ?? "MEBS"} guide by Mohamed Bangura`,
+});
+
+/** Reading time from the words actually on the page, at ~220 words a minute. */
+export const readingMinutes = (guide: Guide) => {
+  const text = [
+    guide.excerpt,
+    ...(guide.keyPoints ?? []),
+    ...guide.sections.flatMap((section) => [section.heading, ...(section.paragraphs ?? []), ...(section.steps ?? []), ...(section.bullets ?? []), section.note ?? ""]),
+  ].join(" ");
+  return Math.max(3, Math.round(text.split(/\s+/).length / 220));
 };

@@ -10,7 +10,7 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { Container, ImageLicenses, JsonLd } from "@/components/ui";
 import { liveAppBySlug, playUrl } from "@/lib/apps";
-import { type GuideSection, guideBySlug, guideImage, guides, sectionId } from "@/lib/guides";
+import { type GuideSection, guideBySlug, guideImage, guides, readingMinutes, sectionId } from "@/lib/guides";
 import { founder, imageObject, site } from "@/lib/site";
 
 type Params = { params: Promise<{ slug: string }> };
@@ -128,7 +128,7 @@ export default async function GuidePage({ params }: Params) {
     "@id": `${url}#article`,
     headline: guide.title,
     description: guide.description,
-    image: [imageObject(image.src, image.alt)],
+    image: [imageObject(image.src, image.alt), ...(guide.figures ?? []).map((figure) => imageObject(figure.src, figure.alt))],
     datePublished: `${guide.publishedAt}T00:00:00Z`,
     dateModified: `${guide.updatedAt}T00:00:00Z`,
     mainEntityOfPage: { "@type": "WebPage", "@id": url },
@@ -183,7 +183,7 @@ export default async function GuidePage({ params }: Params) {
       >
         <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:gap-8">
           <AuthorByline>
-            Updated <time dateTime={guide.updatedAt}>{formatDate(guide.updatedAt)}</time> · {guide.readingMinutes} min read
+            Updated <time dateTime={guide.updatedAt}>{formatDate(guide.updatedAt)}</time> · {readingMinutes(guide)} min read
           </AuthorByline>
         </div>
       </PageHero>
@@ -214,7 +214,7 @@ export default async function GuidePage({ params }: Params) {
                 {guide.figures
                   ?.filter((figure) => figure.after === index)
                   .map((figure) => (
-                    <figure key={figure.src} className="not-prose my-8">
+                    <figure key={figure.src} className={`not-prose my-10 ${figure.height > figure.width ? "mx-auto max-w-[300px]" : ""}`}>
                       <img
                         src={figure.src}
                         alt={figure.alt}
@@ -230,6 +230,40 @@ export default async function GuidePage({ params }: Params) {
                 {index === ctaAfter ? appCta : null}
               </section>
             ))}
+
+            {guide.testedOn?.length ? (
+              <section aria-labelledby="tested-devices">
+                <h2 id="tested-devices">Tested devices</h2>
+                <p>Devices the author has tested this method on, with the date of the test.</p>
+                <div className="not-prose mt-6 overflow-x-auto rounded-2xl border border-line">
+                  <table className="w-full min-w-[560px] border-collapse text-left text-[0.9375rem]">
+                    <thead className="bg-canvas text-xs uppercase tracking-[0.1em] text-subtle">
+                      <tr>
+                        <th scope="col" className="px-5 py-3 font-semibold">Device</th>
+                        <th scope="col" className="px-5 py-3 font-semibold">Result</th>
+                        <th scope="col" className="px-5 py-3 font-semibold">Tested</th>
+                        <th scope="col" className="px-5 py-3 font-semibold">Notes</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-line">
+                      {guide.testedOn.map((row) => (
+                        <tr key={row.device + row.date}>
+                          <th scope="row" className="px-5 py-4 font-semibold">
+                            {row.device}
+                            {row.software ? <span className="block text-sm font-normal text-muted">{row.software}</span> : null}
+                          </th>
+                          <td className="px-5 py-4">
+                            <span className={`chip ${row.result === "Works" ? "bg-emerald-50 text-emerald-700" : row.result === "Partly" ? "bg-amber-50 text-amber-800" : "bg-rose-50 text-rose-700"}`}>{row.result}</span>
+                          </td>
+                          <td className="px-5 py-4 text-muted"><time dateTime={row.date}>{formatDate(row.date)}</time></td>
+                          <td className="px-5 py-4 text-muted">{row.notes ?? ""}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </section>
+            ) : null}
 
             {guide.references?.length ? (
               <section aria-labelledby="sources">
@@ -295,7 +329,7 @@ export default async function GuidePage({ params }: Params) {
               {related.map((item) => (
                 <Link key={item.slug} href={`/guides/${item.slug}`} className="card card-hover group flex flex-col p-6">
                   <p className="text-xs font-semibold uppercase tracking-[0.12em] text-brand">
-                    {liveAppBySlug(item.app)?.shortName} · {item.readingMinutes} min read
+                    {liveAppBySlug(item.app)?.shortName} · {readingMinutes(item)} min read
                   </p>
                   <h3 className="mt-3 text-lg font-bold leading-snug tracking-[-0.01em] group-hover:text-brand-strong">{item.title}</h3>
                   <p className="mt-3 line-clamp-3 text-sm leading-relaxed text-muted">{item.excerpt}</p>

@@ -480,6 +480,61 @@ export const guides: Guide[] = [
       ]}
     ]
   }
+  ,
+  {
+    slug: "pair-bluetooth-keyboard-lg-webos-tv",
+    title: "How to Pair a Bluetooth Keyboard with an LG webOS TV",
+    description: "Check LG webOS keyboard compatibility, locate the Bluetooth input settings for your exact TV, pair a keyboard or BeamPad, and troubleshoot connection issues.",
+    excerpt: "LG webOS menus and Bluetooth input support differ across TV generations. Confirm keyboard support for your exact model before attempting to pair a phone or keyboard.",
+    publishedAt: "2026-11-28",
+    updatedAt: "2026-11-28",
+    readingMinutes: 6,
+    app: "beampad",
+    references: [
+      { label: "LG Support: model-specific manuals, help and software information", url: "https://www.lg.com/support/" }
+    ],
+    sections: [
+      { heading: "Check whether your LG TV supports Bluetooth keyboards", paragraphs: [
+        "LG webOS TVs do not all expose the same Bluetooth devices or input features. Bluetooth audio support for headphones or speakers does not establish that a TV accepts Bluetooth keyboards. Support can depend on the full model number, model year, region and webOS version.",
+        "Find the complete model number from the TV's product information screen or its rear label. Search for that exact model on LG Support and consult its user guide or e-Manual. Look specifically for Bluetooth keyboard, external keyboard or supported input-device information. If the manual does not confirm keyboard input, do not assume that a generic Bluetooth pairing menu will accept a keyboard.",
+        "BeamPad sends keyboard and trackpad input from an Android phone over Bluetooth. It requires the LG TV itself to support the relevant Bluetooth keyboard input profile; the app cannot add a capability that the TV does not provide."
+      ]},
+      { heading: "Find the correct Bluetooth device settings", paragraphs: [
+        "Use the TV's existing remote to open Settings and consult the model's e-Manual for the Bluetooth keyboard or external input-device procedure. LG has changed webOS settings organisation across generations, so menu names and locations are not consistent across all LG TVs.",
+        "Look for a documented keyboard or input-device pairing option. Do not assume that a Bluetooth audio, sound output, speaker or remote-control menu is the correct place to pair a keyboard. If your model's manual does not describe Bluetooth keyboard input or the corresponding menu is absent, treat the feature as unsupported unless LG confirms otherwise."
+      ]},
+      { heading: "Pair a keyboard or BeamPad", steps: [
+        "Keep the LG remote available and open the Bluetooth keyboard or external input-device settings documented for your exact TV model.",
+        "Start device discovery or select the option to add a Bluetooth keyboard, if the TV provides it.",
+        "For a physical keyboard, switch it on and activate its Bluetooth pairing mode using the keyboard manufacturer's instructions. For BeamPad, open the app on your Android phone and start its Bluetooth connection flow.",
+        "Keep the phone or keyboard near the TV while it scans. Select the device only if it appears in the TV's available keyboard or input-device list.",
+        "Follow the pairing prompt displayed by the TV. If a PIN or confirmation is shown, complete the sequence exactly as instructed on screen.",
+        "Open a TV search box or another text-entry field and type a short test phrase. Confirm that the text appears before using the connection for longer input."
+      ]},
+      { heading: "Use BeamPad to type from your phone", paragraphs: [
+        "After the LG TV has accepted the Bluetooth keyboard connection, keep BeamPad connected, focus a text field on the TV and type from the phone. The phone and TV do not need to be connected to the same Wi-Fi network for this Bluetooth keyboard link.",
+        "Keyboard input and mouse-pointer support are separate. Even when typing works, the TV interface or an individual app may not display a pointer or respond to trackpad actions. Keep the LG remote available for navigating menus and controls that do not accept pointer input.",
+        "For the initial connection, you generally need an existing way to open the TV's settings and start device discovery. Do not assume BeamPad can replace the remote before Bluetooth pairing has been completed."
+      ]},
+      { heading: "Troubleshoot an LG TV that cannot find the keyboard", bullets: [
+        "Recheck the exact model's LG manual and confirm that it explicitly supports Bluetooth keyboards or external keyboard input.",
+        "Make sure the keyboard is in pairing mode and is not already connected to another phone, tablet or computer.",
+        "Keep the devices close during discovery and check the keyboard batteries or phone charge.",
+        "Confirm that you opened the documented keyboard or input-device pairing screen, not a Bluetooth audio or sound-output setting.",
+        "Remove an obsolete pairing from the TV or keyboard, if the relevant controls are available, and repeat the model-specific pairing procedure.",
+        "Restart the keyboard and toggle the phone's Bluetooth connection before starting a new scan.",
+        "If pairing succeeds but typing does not, test another text field and check the manual for input restrictions. Do not use trackpad pointer behaviour as proof that keyboard input is unsupported, or vice versa."
+      ]},
+      { heading: "Frequently asked questions", bullets: [
+        "Does every LG webOS TV support Bluetooth keyboards? No. Check the exact model's LG documentation; Bluetooth audio support alone is not proof of keyboard support.",
+        "Where is the Bluetooth keyboard menu on an LG TV? It varies by webOS generation and model. Follow the exact TV's e-Manual rather than relying on a menu path published for another model.",
+        "Can I use BeamPad if my LG TV connects to Bluetooth headphones? Not on that evidence alone. The TV must support Bluetooth keyboard input.",
+        "Will the BeamPad trackpad work throughout webOS? Not necessarily. Pointer support depends on the TV interface and the app.",
+        "Do the phone and LG TV need the same Wi-Fi network? No. BeamPad's keyboard connection uses Bluetooth.",
+        "Can BeamPad add Bluetooth keyboard support to an LG TV that lacks it? No. The TV must already support the relevant Bluetooth input capability."
+      ]}
+    ]
+  }
 ];
 
 export function guideBySlug(slug: string): Guide | undefined {

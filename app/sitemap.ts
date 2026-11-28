@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 import { liveApps } from "@/lib/apps";
-import { guideImage, guides } from "@/lib/guides";
+import { guides } from "@/lib/guides";
 import { type LegalKind, legalSlugs } from "@/lib/legal";
 import { founder, site } from "@/lib/site";
 
@@ -48,7 +48,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: new Date(`${guide.updatedAt}T00:00:00.000Z`),
       changeFrequency: "monthly" as const,
       priority: guide.app === "beampad" ? 0.85 : 0.7,
-      images: [guideImage(guide).src, ...(guide.figures ?? []).slice(1).map((figure) => figure.src)].map(abs),
+      images: (guide.figures ?? []).map((figure) => abs(figure.src)),
     })),
     { url: abs("/legal"), lastModified: SITE_UPDATED, changeFrequency: "yearly", priority: 0.3 },
     { url: abs("/image-use"), lastModified: SITE_UPDATED, changeFrequency: "yearly", priority: 0.3 },

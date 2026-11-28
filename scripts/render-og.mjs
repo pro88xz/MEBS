@@ -20,7 +20,7 @@ const apps = [
 ];
 
 const guidesSrc = readFileSync(resolve(root, "lib/guides.ts"), "utf8");
-const guides = [...guidesSrc.matchAll(/slug: "([^"]+)",\s*\n\s*title: "([^"]+)",[\s\S]*?app: "(\w+)"/g)].map((m) => ({ slug: m[1], title: m[2], app: m[3] }));
+const guides = [...guidesSrc.matchAll(/"?slug"?: "([^"]+)",\s*\n\s*"?title"?: "([^"]+)",[\s\S]*?"?app"?: "(\w+)"/g)].map((m) => ({ slug: m[1], title: m[2], app: m[3] }));
 
 const base = `
 @font-face { font-family: Inter; src: url(${file("app/fonts/inter-latin-wght-normal.woff2")}) format("woff2"); font-weight: 100 900; }
@@ -89,4 +89,5 @@ const shoot = async (html, name) => {
 await shoot(homeHtml(), "mebs.png");
 for (const a of apps) await shoot(appHtml(a), `${a.slug}.png`);
 if (process.argv.includes("--guides")) for (const g of guides) await shoot(guideHtml(g), `guide-${g.slug}.png`);
+console.log(`${guides.length} guides found`);
 await browser.close();

@@ -11,7 +11,7 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { Check, Container, ImageLicenses, JsonLd, SectionHeading } from "@/components/ui";
 import { type App, listingUrl, liveAppBySlug, liveApps, playUrl } from "@/lib/apps";
-import { guides } from "@/lib/guides";
+import { guides, readingMinutes } from "@/lib/guides";
 import { type LegalKind, legalDoc, legalLabels } from "@/lib/legal";
 import { imageObject, site } from "@/lib/site";
 
@@ -429,7 +429,7 @@ export default async function AppPage({ params }: Params) {
               <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
                 {relatedGuides.map((guide) => (
                   <Link key={guide.slug} href={`/guides/${guide.slug}`} className="card card-hover group flex flex-col p-6">
-                    <p className="text-xs font-semibold uppercase tracking-[0.12em] text-brand">{guide.readingMinutes} min read</p>
+                    <p className="text-xs font-semibold uppercase tracking-[0.12em] text-brand">{readingMinutes(guide)} min read</p>
                     <h3 className="mt-3 text-lg font-bold leading-snug tracking-[-0.01em] group-hover:text-brand-strong">{guide.title}</h3>
                     <p className="mt-3 line-clamp-3 text-sm leading-relaxed text-muted">{guide.excerpt}</p>
                   </Link>

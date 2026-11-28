@@ -8,7 +8,7 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { Container, JsonLd } from "@/components/ui";
 import { liveAppBySlug } from "@/lib/apps";
-import { guides } from "@/lib/guides";
+import { guides, readingMinutes } from "@/lib/guides";
 import { founder, site } from "@/lib/site";
 
 const title = "Guides: smart TV keyboards, PDFs, private browsing and offline media";
@@ -102,7 +102,7 @@ export default function GuidesIndex() {
                   {items.map((guide) => (
                     <Link key={guide.slug} href={`/guides/${guide.slug}`} className="card card-hover group flex flex-col p-6">
                       <p className="text-xs font-semibold uppercase tracking-[0.12em] text-brand">
-                        {app.shortName} · {guide.readingMinutes} min read
+                        {app.shortName} · {readingMinutes(guide)} min read
                       </p>
                       <h3 className="mt-3 text-lg font-bold leading-snug tracking-[-0.01em] group-hover:text-brand-strong">{guide.title}</h3>
                       <p className="mt-3 line-clamp-3 text-sm leading-relaxed text-muted">{guide.excerpt}</p>

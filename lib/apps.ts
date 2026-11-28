@@ -52,15 +52,15 @@ export type App = {
 export const apps: App[] = [
   {
     slug: "morpho",
-    name: "Morpho",
-    storeTitle: "Morpho: Files, transformed",
-    tagline: "132 file tools, one app.",
+    name: "Morpho: PDF Scan & Compress",
+    storeTitle: "Morpho: PDF Scan & Compress",
+    tagline: "133 file tools, one app.",
     summary:
-      "132 file tools in one app: convert, compress, merge, split, sign and extract. The offline tools are free; cloud conversions and the AI tools come with Plus.",
+      "133 file tools in one app: convert, compress, merge, split, sign and extract. The offline tools are free; cloud conversions and the AI tools come with Plus.",
     body: [
       "Most file tasks on a phone end with a web upload to a site you have never heard of. Morpho keeps the common ones on the device: compressing a PDF, merging pages, pulling text out of an image, signing a document, resizing a batch of photos. Those run locally, work with no signal, and nothing leaves your phone.",
       "The formats that genuinely need a server — the long tail of office and media conversions — go through Morpho Plus. Your file is passed straight through to the conversion service and comes back; nothing is kept in between.",
-      "The catalogue is 132 tools. That number is computed from the registry at runtime and shown in the app, so it is never a marketing figure that drifted out of date.",
+      "The catalogue is 133 tools. That number is computed from the registry at runtime and shown in the app, so it is never a marketing figure that drifted out of date.",
     ],
     highlights: [
       "Convert, compress, merge, split and sign documents",
@@ -81,8 +81,8 @@ export const apps: App[] = [
   },
   {
     slug: "search",
-    name: "Search",
-    storeTitle: "Search: Web Browser",
+    name: "Search: Private Web Browser",
+    storeTitle: "Search: Private Web Browser",
     tagline: "A browser that stays out of the way.",
     summary:
       "A light Android browser built around a collapsing home feed, fast suggestions and readable offline pages. Pick an accent and the whole app follows it.",
@@ -109,14 +109,14 @@ export const apps: App[] = [
     data: { ads: true, billing: false, cloudProcessing: false, aiProcessing: false, onDeviceOnly: false },
   },
   {
-    slug: "aura",
-    name: "Aura",
-    storeTitle: "Aura",
+    slug: "via",
+    name: "Via: Offline Music Player",
+    storeTitle: "Via: Offline Music Player",
     tagline: "For what is already on your phone.",
     summary:
       "A player for the video and audio already on your phone. Sleep timer, resume position for long listens, remembered playback speed and a mini player you can swipe away.",
     body: [
-      "Aura plays the media on your device. No library to sign into, no catalogue to browse, no recommendations — it opens what you already have.",
+      "Via plays the media on your device. No library to sign into, no catalogue to browse, no recommendations — it opens what you already have.",
       "The details are the point: it remembers where you stopped in a long audiobook or podcast, remembers the speed you listen at, has a sleep timer for playing yourself to sleep, and puts a mini player pill at the bottom with a progress ring you can swipe away.",
       "Everything about your media stays on the device — no account, no sync, nothing uploaded, and playback needs no connection. The free tier loads ads over the network; a one-time purchase removes them.",
     ],
@@ -140,8 +140,8 @@ export const apps: App[] = [
   },
   {
     slug: "beampad",
-    name: "BeamPad",
-    storeTitle: "BeamPad",
+    name: "BeamPad: TV Keyboard & Mouse",
+    storeTitle: "BeamPad: TV Keyboard & Mouse",
     tagline: "Your phone, as the TV's keyboard.",
     summary:
       "Turns the phone into a Bluetooth keyboard and trackpad for a TV. Nothing to install on the TV, no wifi, no account.",
@@ -162,7 +162,7 @@ export const apps: App[] = [
     ],
     platform: "Android",
     stack: "Kotlin, Bluetooth HID",
-    status: "building",
+    status: "live",
     data: { ads: true, billing: true, cloudProcessing: false, aiProcessing: false, onDeviceOnly: false },
   },
   {
@@ -240,8 +240,14 @@ export const apps: App[] = [
   },
 ];
 
-export const playUrl = (packageId: string) =>
-  `https://play.google.com/store/apps/details?id=${packageId}`;
+export const playUrl = (packageId: string, campaign = "app_page") => {
+  const referrer = new URLSearchParams({
+    utm_source: "mebs_site",
+    utm_medium: "website",
+    utm_campaign: campaign,
+  });
+  return `https://play.google.com/store/apps/details?id=${packageId}&referrer=${encodeURIComponent(referrer.toString())}`;
+};
 
 export const liveApps = apps.filter((app) => app.status === "live");
 export const buildingApps = apps.filter((app) => app.status === "building");

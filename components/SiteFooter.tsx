@@ -20,6 +20,9 @@ export function SiteFooter() {
         </div>
 
         <div className="flex flex-col gap-4">
+          <Link href="/about" className="text-paper transition-colors hover:text-ash">
+            About the studio
+          </Link>
           <Link
             href="/privacy"
             className="text-paper transition-colors hover:text-ash"

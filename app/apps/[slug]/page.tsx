@@ -21,13 +21,20 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   if (!app) return {};
 
   return {
-    title: app.name,
+    title: app.storeTitle ?? app.name,
     description: app.summary,
     alternates: { canonical: `${site.url}/apps/${app.slug}` },
     openGraph: {
-      title: `${app.name} — ${site.name}`,
+      title: app.storeTitle ?? app.name,
       description: app.summary,
       url: `${site.url}/apps/${app.slug}`,
+      images: [{ url: "/mebs-og.png", width: 1200, height: 630, alt: app.storeTitle ?? app.name }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: app.storeTitle ?? app.name,
+      description: app.summary,
+      images: ["/mebs-og.png"],
     },
   };
 }
@@ -42,7 +49,7 @@ export default async function AppPage({ params }: Params) {
 
   const schema = {
     "@context": "https://schema.org",
-    "@type": "MobileApplication",
+    "@type": "SoftwareApplication",
     name: app.storeTitle ?? app.name,
     description: app.summary,
     operatingSystem: "Android",

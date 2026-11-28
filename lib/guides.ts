@@ -723,6 +723,73 @@ export const guides: Guide[] = [
       ]}
     ]
   }
+  ,
+  {
+    slug: "type-on-smart-tv-without-wifi",
+    title: "How to Type on a Smart TV Without Wi-Fi",
+    description: "Use a compatible Android phone as a Bluetooth keyboard for a smart TV even when there is no internet or shared Wi-Fi. Understand pairing requirements and the limits of Bluetooth input.",
+    excerpt: "A Bluetooth keyboard connection works independently of your home Wi-Fi and internet connection. If your TV supports Bluetooth keyboard input, BeamPad can send text from an Android phone directly to the TV.",
+    publishedAt: "2026-11-28",
+    updatedAt: "2026-11-28",
+    readingMinutes: 6,
+    app: "beampad",
+    references: [
+      { label: "Google TV Help", url: "https://support.google.com/googletv/" },
+      { label: "Samsung Support", url: "https://www.samsung.com/us/support/" },
+      { label: "LG Support", url: "https://www.lg.com/support/" },
+      { label: "Amazon Fire TV Help", url: "https://www.amazon.com/gp/help/customer/display.html" }
+    ],
+    sections: [
+      { heading: "Yes — Bluetooth typing does not need Wi-Fi", paragraphs: [
+        "Your phone and TV do not need to be connected to the same Wi-Fi network for Bluetooth keyboard input. Bluetooth creates a direct, short-range wireless connection between the phone and the TV. It does not send your keystrokes through your router or an internet service.",
+        "This is useful when the TV has no internet connection, the router is switched off, the TV is not configured for Wi-Fi yet, or you need to enter text while troubleshooting a network problem. The TV must still support Bluetooth keyboard input; being a smart TV or having Bluetooth audio does not guarantee that it does.",
+        "BeamPad turns a compatible Android phone into a Bluetooth keyboard and trackpad. It cannot add keyboard support to a TV that does not accept Bluetooth input devices."
+      ]},
+      { heading: "What you need before starting", bullets: [
+        "An Android phone with BeamPad installed and Bluetooth available.",
+        "A TV whose exact model documentation confirms Bluetooth keyboard or external keyboard input support.",
+        "The TV's original remote or another working control method to open the TV's Bluetooth input-device settings for the initial pairing.",
+        "Enough battery on the phone and TV remote to complete pairing."
+      ]},
+      { heading: "Pair the phone with the TV while offline", steps: [
+        "On the TV, use its remote to open the settings area documented for Bluetooth keyboards or external input devices. The menu name and location vary by manufacturer, model and software version.",
+        "Choose the TV's option to add, pair or scan for a Bluetooth keyboard or input device. Do not use a Bluetooth audio pairing screen intended for headphones or speakers.",
+        "On the Android phone, turn on Bluetooth and open BeamPad. Start the app's Bluetooth keyboard connection flow so the phone makes its input device available for pairing.",
+        "Select the BeamPad keyboard device when it appears in the TV's input-device scan. Keep the phone close to the TV while pairing.",
+        "Complete any pairing confirmation or PIN sequence displayed by the TV and phone. Follow the on-screen instructions exactly.",
+        "Open a text field on the TV, such as its search field, and type a short test. Successful pairing should be confirmed by working text input, not just by seeing a saved device name."
+      ]},
+      { heading: "What works without Wi-Fi — and what does not", bullets: [
+        "Bluetooth keyboard input between the phone and a compatible TV does not require internet access, a Wi-Fi router or a shared wireless network.",
+        "Typing into TV menus and supported text fields can work offline if the TV exposes those fields and accepts Bluetooth keyboard input.",
+        "Opening streaming services, loading websites, downloading apps, signing in to online services or watching internet streams still requires the relevant network or internet access.",
+        "Some TVs require an internet connection for particular account, setup or service functions even though Bluetooth itself works offline.",
+        "Initial Bluetooth pairing still requires a way to navigate the TV settings. If the TV is not yet paired and its remote is unavailable, BeamPad cannot be selected from the TV until you can reach the pairing screen."
+      ]},
+      { heading: "If the TV will not pair", bullets: [
+        "Check the exact TV model manual for explicit Bluetooth keyboard support. Bluetooth headphones or speaker support is not proof of keyboard support.",
+        "Make sure the TV is scanning for keyboards or input devices, not audio accessories.",
+        "Keep the phone nearby and make sure BeamPad's Bluetooth connection flow is active.",
+        "Disconnect the phone's keyboard connection from another host if it is already in use, then restart the pairing flow.",
+        "Remove an obsolete keyboard entry from the TV's paired-device list if the manual provides that option, then scan again.",
+        "If the TV pairs but does not accept keystrokes, test another text field and check whether the TV or app limits external keyboard input.",
+        "If typing works but the pointer does not, treat that as a separate mouse/trackpad compatibility limitation."
+      ]},
+      { heading: "Important compatibility limits", paragraphs: [
+        "Bluetooth support is model-specific. Manufacturers can change supported input devices between product ranges, model years and software versions. Check the full model code and its current manual before relying on a keyboard.",
+        "A Bluetooth connection for headphones, speakers or game controllers does not establish support for a Bluetooth keyboard. Likewise, keyboard support does not guarantee mouse-pointer or trackpad support.",
+        "Some TVs require their own remote to enter the pairing menu. Bluetooth does not bypass that initial navigation requirement. BeamPad is a keyboard and trackpad, not a universal TV remote."
+      ]},
+      { heading: "Frequently asked questions", bullets: [
+        "Can I type on my TV if my Wi-Fi is turned off? Yes, if the TV supports Bluetooth keyboard input and you can open its pairing and text-entry screens.",
+        "Does my phone need mobile data? No. The Bluetooth keyboard connection does not require mobile data or internet access.",
+        "Does the TV need to be connected to the router? No. Bluetooth pairing and keystrokes travel directly between the phone and TV.",
+        "Can I enter my Wi-Fi password before connecting the TV to Wi-Fi? Yes, provided the TV supports Bluetooth keyboard input and you can open its network password field. The initial Bluetooth pairing menu may still require the TV remote.",
+        "Will this work on every Samsung, LG, Android TV or Fire TV? No. Support varies by exact model and software version. Check the manufacturer's documentation for the specific TV.",
+        "Does BeamPad make the TV's streaming apps work offline? No. It provides keyboard and trackpad input; it does not provide internet access or offline content."
+      ]}
+    ]
+  }
 ];
 
 export function guideBySlug(slug: string): Guide | undefined {

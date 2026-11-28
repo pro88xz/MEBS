@@ -231,6 +231,40 @@ export default async function GuidePage({ params }: Params) {
               </section>
             ))}
 
+            {guide.testedOn?.length ? (
+              <section aria-labelledby="tested-devices">
+                <h2 id="tested-devices">Tested devices</h2>
+                <p>Devices the author has tested this method on, with the date of the test.</p>
+                <div className="not-prose mt-6 overflow-x-auto rounded-2xl border border-line">
+                  <table className="w-full min-w-[560px] border-collapse text-left text-[0.9375rem]">
+                    <thead className="bg-canvas text-xs uppercase tracking-[0.1em] text-subtle">
+                      <tr>
+                        <th scope="col" className="px-5 py-3 font-semibold">Device</th>
+                        <th scope="col" className="px-5 py-3 font-semibold">Result</th>
+                        <th scope="col" className="px-5 py-3 font-semibold">Tested</th>
+                        <th scope="col" className="px-5 py-3 font-semibold">Notes</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-line">
+                      {guide.testedOn.map((row) => (
+                        <tr key={row.device + row.date}>
+                          <th scope="row" className="px-5 py-4 font-semibold">
+                            {row.device}
+                            {row.software ? <span className="block text-sm font-normal text-muted">{row.software}</span> : null}
+                          </th>
+                          <td className="px-5 py-4">
+                            <span className={`chip ${row.result === "Works" ? "bg-emerald-50 text-emerald-700" : row.result === "Partly" ? "bg-amber-50 text-amber-800" : "bg-rose-50 text-rose-700"}`}>{row.result}</span>
+                          </td>
+                          <td className="px-5 py-4 text-muted"><time dateTime={row.date}>{formatDate(row.date)}</time></td>
+                          <td className="px-5 py-4 text-muted">{row.notes ?? ""}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </section>
+            ) : null}
+
             {guide.references?.length ? (
               <section aria-labelledby="sources">
                 <h2 id="sources">Sources</h2>

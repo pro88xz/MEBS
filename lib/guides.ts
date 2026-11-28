@@ -33,6 +33,11 @@ export type Guide = {
   /** The direct answer, shown first, before any background. */
   keyPoints?: string[];
   figures?: GuideFigure[];
+  /**
+   * Real test results only — devices you have personally tested. Renders a
+   * "Tested devices" table on the guide when present. Never fill with guesses.
+   */
+  testedOn?: { device: string; software?: string; date: string; result: "Works" | "Partly" | "Fails"; notes?: string }[];
   sections: GuideSection[];
   references?: { label: string; url: string }[];
 };

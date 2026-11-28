@@ -535,6 +535,70 @@ export const guides: Guide[] = [
       ]}
     ]
   }
+  ,
+  {
+    slug: "control-smart-tv-from-phone-without-remote",
+    title: "How to Control a Smart TV from Your Phone When the Remote Is Lost",
+    description: "Learn when a phone can replace a lost smart TV remote, how Google TV, Samsung and LG remote apps connect, and what to do when the TV is offline.",
+    excerpt: "A phone can control many smart TVs, but the right method depends on the TV brand, network setup and whether the TV is already connected. A Bluetooth keyboard is not a universal TV remote.",
+    publishedAt: "2026-11-28",
+    updatedAt: "2026-11-28",
+    readingMinutes: 7,
+    app: "beampad",
+    references: [
+      { label: "Google TV Help", url: "https://support.google.com/googletv/" },
+      { label: "Samsung Support", url: "https://www.samsung.com/us/support/" },
+      { label: "LG Support", url: "https://www.lg.com/support/" }
+    ],
+    sections: [
+      { heading: "First, identify what still works", paragraphs: [
+        "A phone can act as a smart TV remote when the TV and phone support a compatible control method. It is not guaranteed to work just because both devices have Wi-Fi or Bluetooth. The TV may need to be powered on, connected to your home network and approved for control before the phone can find it.",
+        "If the remote's batteries are dead, replace them first if possible. If the remote is lost or damaged, check whether the TV has a physical power or control button. The location and functions of that button vary by model; it may provide only power and basic menu navigation.",
+        "Before installing an app, identify the TV brand and model and check whether the phone and TV are already connected to the same home Wi-Fi network. If the TV has never been connected to that network, a phone remote app may not be able to complete setup on its own."
+      ]},
+      { heading: "Use the remote app that matches your TV", paragraphs: [
+        "For Google TV or supported Android TV devices, use the Google TV app's remote feature and follow its on-screen device discovery and pairing-code instructions. The TV must be reachable on the network, and the available steps depend on the device and software version.",
+        "For a Samsung Smart TV, use Samsung's SmartThings app and add the TV to the same Samsung account or home setup as required by the app. Device discovery and remote controls depend on the TV model, network connection, account setup and supported features.",
+        "For an LG webOS TV, use the LG ThinQ app and follow its instructions to add and connect the television. The TV and phone generally need network connectivity for app-based control, and the TV may display a prompt that must be accepted.",
+        "Install the official app from Google Play or the device manufacturer's official source. Check the publisher before installing similarly named third-party remote apps, and do not enter your TV or account credentials into an app you cannot verify."
+      ]},
+      { heading: "Set up phone control when the TV is already on Wi-Fi", steps: [
+        "Connect the Android phone to the same home Wi-Fi network as the television. If the router has separate network names for 2.4 GHz and 5 GHz, make sure both devices are on a network that allows them to communicate with each other.",
+        "Open the official remote app for the TV platform: Google TV for supported Google TV or Android TV devices, SmartThings for supported Samsung TVs, or LG ThinQ for supported LG TVs.",
+        "Use the app's add-device or remote-control feature to search for the television. Select the correct TV if more than one device appears.",
+        "Follow the pairing request. Some TVs show a PIN or confirmation prompt on screen; if so, you need a working way to interact with the TV to approve it.",
+        "Once connected, test navigation, Back, Home, volume and text entry. The controls available vary by TV, app, region and software version."
+      ]},
+      { heading: "What if the TV is not connected to Wi-Fi?", paragraphs: [
+        "This is the main limitation of network-based remote apps. If the TV is disconnected from Wi-Fi, has been reset, has moved to a new router, or needs a network password entered before it can connect, the phone app may not discover or control it. The phone cannot normally configure the TV's network simply by being connected to the router itself.",
+        "Use the TV's physical buttons for any basic controls they provide, borrow or replace a compatible remote, or use a wired USB keyboard or other input device only if the TV supports it and you can access the required setup screens. A USB keyboard may help with text entry but is not a guaranteed substitute for all remote functions.",
+        "Some Android phones include an infrared (IR) transmitter. If yours does, a reputable IR remote app may control compatible TV models without Wi-Fi, but the phone must physically have IR hardware and the app must support the TV's IR command set. Most phones do not include an IR transmitter; installing an app cannot add one.",
+        "A phone hotspot is not an automatic fix. A TV that is not yet configured for that hotspot still needs a way to select the network and enter its password. A hotspot can help only when the TV can already join it or can be configured through another working control method."
+      ]},
+      { heading: "Where BeamPad fits — and where it does not", paragraphs: [
+        "BeamPad is a Bluetooth keyboard and trackpad for compatible receiving devices. It is not an infrared remote and it does not discover or control every smart TV over Wi-Fi. It cannot universally replace a lost remote, power on an unsupported TV, change the TV's network settings or approve an on-screen pairing prompt before a Bluetooth connection exists.",
+        "If your TV already supports Bluetooth keyboard input and you can open its Bluetooth pairing settings, BeamPad may provide a convenient way to type from your Android phone after pairing. Keyboard input and trackpad pointer support are separate capabilities, and both depend on the TV model and interface.",
+        "For full TV navigation, use the TV manufacturer's supported remote app where available. Consider BeamPad for keyboard input only when the TV's own documentation confirms compatible Bluetooth keyboard support."
+      ]},
+      { heading: "Troubleshoot when the phone cannot find the TV", bullets: [
+        "Confirm that the TV is powered on and connected to the same local network as the phone.",
+        "Check that the router is not isolating wireless clients or placing the phone and TV on guest networks that cannot communicate.",
+        "Make sure the phone's Wi-Fi is enabled and the official remote app has the permissions it requests for local-network device discovery.",
+        "Restart the remote app and, if practical, restart the TV and router; then repeat the manufacturer's pairing procedure.",
+        "Check whether the TV requires an on-screen permission, PIN or account sign-in before remote control is enabled.",
+        "Verify that the exact TV model and software version support the app's remote-control feature.",
+        "If the TV is offline and no physical control method can reach network settings, use a compatible replacement remote or another supported input method to restore connectivity."
+      ]},
+      { heading: "Frequently asked questions", bullets: [
+        "Can I control any smart TV from my Android phone? No. It depends on the TV brand, model, software, official app support and network setup.",
+        "Do the phone and TV usually need the same Wi-Fi? Yes for the common network-based remote apps. Follow the TV manufacturer's setup instructions for exceptions.",
+        "Can a phone remote app work if the TV is not connected to Wi-Fi? Usually not when the app relies on the local network. An IR-equipped phone with a compatible IR app is a separate possibility.",
+        "Can BeamPad replace my lost TV remote? No. BeamPad provides Bluetooth keyboard and trackpad input only on compatible devices; it is not a universal TV remote.",
+        "Can I use my phone hotspot to connect a TV that has no remote? Only if you have another way to select the hotspot and enter its password on the TV, or the TV can already connect automatically.",
+        "Will a USB keyboard replace every TV remote function? No. It may provide text input on supported TVs, but power, menus, pairing and app controls can remain unavailable."
+      ]}
+    ]
+  }
 ];
 
 export function guideBySlug(slug: string): Guide | undefined {

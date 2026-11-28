@@ -1,52 +1,63 @@
+import type { ReactNode } from "react";
 import type { PolicySection } from "@/lib/privacy";
+import { sectionId } from "@/lib/guides";
 
-/** Turns a bare URL inside a sentence into a link, leaving the rest as text. */
-function withLink(text: string) {
-  const match = text.match(/https?:\/\/[^\s.]+(?:\.[^\s.,)]+)*\/?/);
-  if (!match) return text;
-
-  const url = match[0];
-  const [before, after] = text.split(url);
+/** Turns a bare URL or email address inside a sentence into a link. */
+function withLink(text: string): ReactNode {
+  const match = text.match(/https?:\/\/[^\s,)]+[^\s.,)]|[\w.+-]+@[\w-]+\.[\w.]+[A-Za-z]/);
+  if (!match || match.index === undefined) return text;
+  const value = match[0];
+  const before = text.slice(0, match.index);
+  const after = text.slice(match.index + value.length);
+  const href = value.includes("@") && !value.startsWith("http") ? `mailto:${value}` : value;
   return (
     <>
       {before}
-      <a
-        href={url}
-        target="_blank"
-        rel="noreferrer"
-        className="underline decoration-ink/30 underline-offset-4 transition-colors hover:decoration-ink"
-      >
-        {url}
+      <a href={href} target={href.startsWith("http") ? "_blank" : undefined} rel={href.startsWith("http") ? "noopener" : undefined}>
+        {value}
       </a>
-      {after}
+      {withLink(after)}
     </>
   );
 }
 
-/** The sections of a policy or terms page, on the white body. */
+/** Table of contents for a long legal document. */
+export function LegalToc({ sections }: { sections: PolicySection[] }) {
+  return (
+    <nav aria-label="Contents" className="card p-5">
+      <p className="text-xs font-semibold uppercase tracking-[0.12em] text-subtle">Contents</p>
+      <ol className="mt-3 space-y-2 text-sm">
+        {sections.map((section, index) => (
+          <li key={section.heading} className="flex gap-2">
+            <span className="w-5 shrink-0 tabular-nums text-subtle">{index + 1}.</span>
+            <a href={`#${sectionId(section.heading)}`} className="leading-snug text-muted hover:text-brand-strong">
+              {section.heading}
+            </a>
+          </li>
+        ))}
+      </ol>
+    </nav>
+  );
+}
+
+/** The numbered sections of a policy or terms page. */
 export function LegalBody({ sections }: { sections: PolicySection[] }) {
   return (
-    <>
-      {sections.map((section) => (
-        <section key={section.heading} className="mt-14 first:mt-0">
-          <h2 className="font-display text-2xl font-bold tracking-tight md:text-3xl">
+    <div className="prose-mebs">
+      {sections.map((section, index) => (
+        <section key={section.heading} aria-labelledby={sectionId(section.heading)}>
+          <h2 id={sectionId(section.heading)} className={index === 0 ? "!mt-0" : ""}>
+            <span className="mr-3 tabular-nums text-subtle">{index + 1}.</span>
             {section.heading}
           </h2>
 
-          {section.paragraphs?.map((para) => (
-            <p key={para.slice(0, 40)} className="mt-4 max-w-[66ch] leading-relaxed text-ink/80">
-              {withLink(para)}
-            </p>
-          ))}
+          {section.paragraphs?.map((para) => <p key={para.slice(0, 48)}>{withLink(para)}</p>)}
 
           {section.bullets ? (
-            <ul className="mt-6 border-t border-ink/12">
+            <ul>
               {section.bullets.map((bullet) => (
-                <li
-                  key={(bullet.term ?? "") + bullet.text.slice(0, 30)}
-                  className="max-w-[72ch] border-b border-ink/12 py-4 leading-relaxed text-ink/80"
-                >
-                  {bullet.term ? <span className="font-medium text-ink">{bullet.term}: </span> : null}
+                <li key={(bullet.term ?? "") + bullet.text.slice(0, 40)}>
+                  {bullet.term ? <strong>{bullet.term}: </strong> : null}
                   {withLink(bullet.text)}
                 </li>
               ))}
@@ -54,6 +65,6 @@ export function LegalBody({ sections }: { sections: PolicySection[] }) {
           ) : null}
         </section>
       ))}
-    </>
+    </div>
   );
 }

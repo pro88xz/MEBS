@@ -1,0 +1,71 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { AppIcon } from "@/components/AppIcon";
+import { PageHero } from "@/components/PageHero";
+import { SiteFooter } from "@/components/SiteFooter";
+import { SiteHeader } from "@/components/SiteHeader";
+import { Container } from "@/components/ui";
+import { liveApps } from "@/lib/apps";
+import { type LegalKind, legalDoc, legalLabels } from "@/lib/legal";
+import { site } from "@/lib/site";
+
+export const metadata: Metadata = {
+  title: "Terms of service and legal documents",
+  description: "Terms of service and privacy policies for BeamPad, Morpho, Search and Via, published by Mohameds Engineering and Build Studio.",
+  alternates: { canonical: `${site.url}/legal` },
+};
+
+export default function LegalIndex() {
+  return (
+    <>
+      <SiteHeader />
+      <PageHero
+        crumbs={[{ name: "Legal", href: "/legal" }]}
+        eyebrow="Legal"
+        title="Terms of service and privacy policies"
+        lede={`Every MEBS app has its own terms and privacy policy. They are published by ${site.legalName}, ${site.location}.`}
+      />
+      <main className="bg-paper">
+        <Container className="py-16 md:py-24">
+          <div className="grid gap-5 md:grid-cols-2">
+            {liveApps.map((app) => {
+              const docs = (["terms", "privacy", "refund", "delete"] as LegalKind[]).filter(
+                (kind) => kind === "privacy" || legalDoc(kind, app.slug),
+              );
+              return (
+                <section key={app.slug} aria-labelledby={`legal-${app.slug}`} className="card p-6">
+                  <div className="flex items-center gap-4">
+                    <AppIcon app={app} size={48} />
+                    <h2 id={`legal-${app.slug}`} className="text-lg font-bold tracking-[-0.01em]">{app.name}</h2>
+                  </div>
+                  <ul className="mt-5 divide-y divide-line border-t border-line">
+                    {docs.map((kind) => (
+                      <li key={kind}>
+                        <Link href={`/${kind}/${app.slug}`} className="flex items-center justify-between py-3.5 text-[0.9375rem] hover:text-brand-strong">
+                          {legalLabels[kind]}
+                          <span aria-hidden="true" className="text-subtle">→</span>
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              );
+            })}
+          </div>
+          <Link href="/image-use" className="card card-hover mt-5 flex items-center justify-between gap-6 p-6">
+            <span>
+              <span className="block text-lg font-bold tracking-[-0.01em]">Copyright and image use</span>
+              <span className="mt-1 block text-sm text-muted">Who owns the icons, screenshots, photos and guides on this site, and how they may be used.</span>
+            </span>
+            <span aria-hidden="true" className="text-subtle">→</span>
+          </Link>
+          <p className="mt-12 max-w-[66ch] leading-relaxed text-muted">
+            Legal questions or requests: <a href={`mailto:${site.email}`} className="font-semibold text-brand-strong underline underline-offset-4">{site.email}</a>.
+            Purchases made in the apps are processed by Google Play and are also subject to the Google Play Terms of Service.
+          </p>
+        </Container>
+      </main>
+      <SiteFooter />
+    </>
+  );
+}

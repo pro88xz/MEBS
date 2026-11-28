@@ -1,70 +1,82 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
-import { site } from "@/lib/site";
+import { JsonLd } from "@/components/ui";
+import { organizationSchema, personSchema, site } from "@/lib/site";
 import "./globals.css";
 
-// Fonts are self-hosted (OFL, see app/fonts/LICENSE-*.txt) rather than pulled
-// from Google Fonts: no third-party request at runtime, and the build works
-// on networks where fonts.googleapis.com is unreachable.
-const syne = localFont({
-  src: [
-    { path: "./fonts/syne-latin-600-normal.woff2", weight: "600", style: "normal" },
-    { path: "./fonts/syne-latin-700-normal.woff2", weight: "700", style: "normal" },
-    { path: "./fonts/syne-latin-800-normal.woff2", weight: "800", style: "normal" },
-  ],
-  variable: "--font-syne",
+// Inter is self-hosted (OFL, see app/fonts/LICENSE-Inter.txt): no third-party
+// request at runtime, nothing to block rendering, and no layout shift.
+const inter = localFont({
+  src: [{ path: "./fonts/inter-latin-wght-normal.woff2", weight: "100 900", style: "normal" }],
+  variable: "--font-inter",
   display: "swap",
 });
 
-const chivo = localFont({
-  src: [
-    { path: "./fonts/chivo-latin-400-normal.woff2", weight: "400", style: "normal" },
-    { path: "./fonts/chivo-latin-500-normal.woff2", weight: "500", style: "normal" },
-  ],
-  variable: "--font-chivo",
-  display: "swap",
-});
-
-const description = `${site.legalName} — an independent software studio in ${site.location} building native Android apps and games.`;
+const description =
+  "MEBS is an independent Android studio in Freetown, Sierra Leone, making BeamPad, Morpho, Search and Via — focused apps published on Google Play as MEBS Software.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: `${site.name} — ${site.legalName}`,
-    template: `%s — ${site.name}`,
+    default: "MEBS — Android apps by Mohameds Engineering and Build Studio",
+    template: "%s | MEBS",
   },
   description,
   applicationName: site.name,
-  // Icons come from the file conventions in app/: favicon.ico, icon.png and
-  // apple-icon.png. Each was rendered at its own size rather than scaled from
-  // one source, so Next emits the right links without a manual icons block.
+  authors: [{ name: "Mohamed Bangura", url: `${site.url}/about` }],
+  creator: "Mohamed Bangura",
+  publisher: site.legalName,
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 },
+  },
   openGraph: {
-    title: `${site.name} — ${site.legalName}`,
+    title: "MEBS — Android apps by Mohameds Engineering and Build Studio",
     description,
     url: site.url,
     siteName: site.name,
-    images: [{ url: "/mebs-og.png", width: 1200, height: 630, alt: site.name }],
+    images: [{ url: "/mebs-og.png", width: 1200, height: 630, alt: "MEBS — Mohameds Engineering and Build Studio" }],
     locale: "en_GB",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: `${site.name} — ${site.legalName}`,
+    title: "MEBS — Android apps by Mohameds Engineering and Build Studio",
     description,
     images: ["/mebs-og.png"],
   },
 };
 
-export const viewport = {
-  themeColor: "#000000",
+export const viewport: Viewport = {
+  themeColor: "#0b0b12",
+  colorScheme: "light",
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{ children: React.ReactNode }>) {
+const siteSchema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    organizationSchema,
+    personSchema,
+    {
+      "@type": "WebSite",
+      "@id": `${site.url}/#website`,
+      url: site.url,
+      name: site.name,
+      alternateName: site.legalName,
+      publisher: { "@id": `${site.url}/#organization` },
+      inLanguage: "en",
+    },
+  ],
+};
+
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${syne.variable} ${chivo.variable}`}>
-      <body>{children}</body>
+    <html lang="en" className={inter.variable}>
+      <body>
+        <JsonLd data={siteSchema} />
+        {children}
+      </body>
     </html>
   );
 }

@@ -1,22 +1,48 @@
+import { appBySlug } from "./apps";
+
 export type GuideSection = {
   heading: string;
   paragraphs?: string[];
   steps?: string[];
   bullets?: string[];
+  /** A highlighted caution or tip shown after the section body. */
+  note?: string;
+};
+
+export type GuideFigure = {
+  /** Index of the section the figure follows. */
+  after: number;
+  src: string;
+  width: number;
+  height: number;
+  alt: string;
+  caption: string;
 };
 
 export type Guide = {
   slug: string;
   title: string;
+  /** Title tag when it should differ from the H1 (keep under ~60 characters). */
+  seoTitle?: string;
   description: string;
   excerpt: string;
   publishedAt: string;
   updatedAt: string;
   readingMinutes: number;
   app: "beampad" | "morpho" | "via" | "search";
+  /** The direct answer, shown first, before any background. */
+  keyPoints?: string[];
+  figures?: GuideFigure[];
   sections: GuideSection[];
   references?: { label: string; url: string }[];
 };
+
+/** Stable anchor for a section heading. */
+export const sectionId = (heading: string) =>
+  heading
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
 
 export const guides: Guide[] = [
   {
@@ -795,3 +821,12 @@ export const guides: Guide[] = [
 export function guideBySlug(slug: string): Guide | undefined {
   return guides.find((guide) => guide.slug === slug);
 }
+
+/** The image that represents a guide: its first figure, or the app's hero shot. */
+export const guideImage = (guide: Guide) => {
+  const figure = guide.figures?.[0];
+  if (figure) return figure;
+  const hero = appBySlug(guide.app)?.heroShot;
+  if (hero) return hero;
+  return { src: "/mebs-og.png", width: 1200, height: 630, alt: guide.title };
+};

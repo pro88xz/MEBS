@@ -365,6 +365,66 @@ export const guides: Guide[] = [
       ]}
     ]
   }
+  ,
+  {
+    slug: "use-phone-as-keyboard-mouse-android-tv",
+    title: "How to Use Your Android Phone as a Keyboard and Mouse for Android TV or Google TV",
+    description: "Pair a phone-based Bluetooth keyboard and trackpad with a compatible Android TV or Google TV device, understand the setup steps, and check keyboard and pointer support before relying on it.",
+    excerpt: "Use your phone for text entry and pointer control on a compatible Android TV or Google TV device. The exact Bluetooth input support and pointer behaviour depend on the TV or streaming device.",
+    publishedAt: "2026-11-28",
+    updatedAt: "2026-11-28",
+    readingMinutes: 6,
+    app: "beampad",
+    references: [
+      { label: "Google TV Help: Connect Bluetooth devices to Google TV", url: "https://support.google.com/googletv/answer/10049908?hl=en" }
+    ],
+    sections: [
+      { heading: "What your TV needs before you start", paragraphs: [
+        "BeamPad presents keyboard and trackpad input from an Android phone over Bluetooth. The Android TV or Google TV device must accept Bluetooth input devices; the presence of Bluetooth in the product specifications does not, by itself, guarantee keyboard or mouse support.",
+        "Support can differ between TV brands, models, software versions and individual apps. A device may accept a keyboard but provide limited mouse-pointer support, or an app may ignore pointer input even when the TV has paired the device. Check the support information for your exact model and treat the on-screen test as the final confirmation.",
+        "Google's Google TV instructions document how to pair Bluetooth devices through Settings and Remote & Accessories. They do not promise that every Google TV model or every app supports every keyboard and mouse function."
+      ]},
+      { heading: "Before pairing", bullets: [
+        "An Android phone with BeamPad installed and Bluetooth enabled.",
+        "An Android TV or Google TV television, streaming box or dongle whose manufacturer supports Bluetooth keyboard input.",
+        "Access to the TV's settings using its existing remote or another working control method.",
+        "The TV close enough to the phone for a reliable Bluetooth pairing process.",
+        "A text field and a screen where you can check whether keyboard input and pointer movement are both accepted."
+      ]},
+      { heading: "Pair BeamPad with Google TV", steps: [
+        "Open BeamPad on your Android phone and enter its Bluetooth connection flow.",
+        "Using the Google TV remote, open Settings.",
+        "Go to Remote & Accessories, then choose Pair remote or accessory. Menu labels can vary with the device and software version.",
+        "Wait for the TV to discover nearby Bluetooth devices. Select BeamPad if it appears in the available-device list.",
+        "Complete any pairing confirmation or PIN prompt displayed by the TV or phone. Keep both devices nearby until pairing finishes.",
+        "Open a search box or another text field and type a short test phrase from BeamPad. Confirm that the characters appear correctly."
+      ]},
+      { heading: "Pairing on other Android TV devices", paragraphs: [
+        "Android TV manufacturers can customise their settings menus. On some devices, Bluetooth accessories are listed under Remotes & Accessories, Bluetooth, Connected devices or a similarly named section. Use the instructions for your exact television or streaming-device model rather than assuming every manufacturer uses Google's menu labels.",
+        "Start the TV's accessory discovery process, put BeamPad into its connection flow, select it when it appears, and complete the on-screen confirmation. If the TV does not discover it, check the manufacturer's documentation for supported Bluetooth input-device types before repeating the process."
+      ]},
+      { heading: "Use the keyboard and trackpad", paragraphs: [
+        "Use BeamPad's keyboard when a text field is focused, such as a search box, sign-in field or text-entry screen. Keyboard shortcuts and special keys can behave differently across TV platforms and apps, so confirm the actions you need in the actual interface.",
+        "Use the phone's trackpad area to move and select with pointer input where the TV interface exposes a mouse pointer. Some television interfaces and streaming apps are designed primarily for a directional remote and may not display a pointer or respond to every mouse action. Keep the TV remote available for menus and controls that do not accept pointer input."
+      ]},
+      { heading: "If the TV pairs but typing or pointer control does not work", bullets: [
+        "Confirm the TV supports Bluetooth keyboards, not only headphones, speakers or game controllers.",
+        "Test typing in a second text field to determine whether the issue is limited to one app or screen.",
+        "Check whether the TV's interface supports mouse pointers; successful Bluetooth pairing does not guarantee pointer support in every app.",
+        "Make sure BeamPad remains connected and active on the phone.",
+        "Remove an old or failed pairing from the TV and repeat the manufacturer's pairing process if the connection is stuck.",
+        "Check the TV manufacturer's support page for model-specific restrictions, supported input devices and software updates."
+      ]},
+      { heading: "Frequently asked questions", bullets: [
+        "Does every Android TV or Google TV device support BeamPad? No. The exact device must accept Bluetooth keyboard input, and pointer behaviour can vary.",
+        "Does Google TV have a Bluetooth pairing menu? Google's instructions use Settings, Remote & Accessories, then Pair remote or accessory. The menu and available device support can vary by model.",
+        "Will the mouse pointer work in every streaming app? No. Apps can be designed for directional-remote navigation and may not expose mouse-pointer controls.",
+        "Do I need the TV remote for the first pairing? Usually you need an existing control method to open settings and start accessory discovery.",
+        "Do the phone and TV need to share Wi-Fi? No. BeamPad uses Bluetooth for its keyboard and trackpad connection; it does not rely on the TV and phone being on the same Wi-Fi network.",
+        "Can BeamPad add keyboard support to a TV that does not support Bluetooth keyboards? No. The TV or streaming device must already support the relevant Bluetooth input profile."
+      ]}
+    ]
+  }
 ];
 
 export function guideBySlug(slug: string): Guide | undefined {

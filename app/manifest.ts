@@ -5,11 +5,11 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: site.legalName,
     short_name: site.name,
-    description: `Independent software studio in ${site.location} building native Android apps and games.`,
+    description: `Independent Android studio in ${site.location} making BeamPad, Morpho, Search and Via.`,
     start_url: "/",
     display: "standalone",
-    background_color: "#000000",
-    theme_color: "#000000",
+    background_color: "#0b0b12",
+    theme_color: "#0b0b12",
     icons: [
       { src: "/icon-192.png", sizes: "192x192", type: "image/png", purpose: "any" },
       { src: "/icon-512.png", sizes: "512x512", type: "image/png", purpose: "any" },

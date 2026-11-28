@@ -112,7 +112,7 @@ function whatIsHandled(app: App): PolicySection {
   if (app.data.ads) {
     bullets.push({
       term: "Advertising",
-      text: `${app.name}'s free tier shows ads through Google AdMob, which uses your device's advertising ID. In the EEA, the UK and Switzerland you are asked for consent the first time you open the app, and can change that choice later in the app's settings.`,
+      text: `${app.shortName}'s free tier shows ads through Google AdMob, which uses your device's advertising ID. In the EEA, the UK and Switzerland you are asked for consent the first time you open the app, and can change that choice later in the app's settings.`,
     });
   }
 
@@ -124,7 +124,7 @@ function whatIsHandled(app: App): PolicySection {
   }
 
   return {
-    heading: `What ${app.name} handles`,
+    heading: `What ${app.shortName} handles`,
     paragraphs,
     bullets: bullets.length ? bullets : undefined,
   };
@@ -138,15 +138,15 @@ export function buildPolicy(app: App): PolicySection[] {
     heading: "The short version",
     paragraphs: [
       app.data.onDeviceOnly
-        ? `${app.name} has no accounts, no analytics, no advertising and no server. Nothing you do in it leaves your device. There is no data for us to hold, sell or lose.`
-        : `${app.name} has no user accounts and no analytics or crash-reporting SDK of any kind. MEBS operates no server that stores your data and holds no record of you. The sections below set out exactly what leaves your device, when, and to whom.`,
+        ? `${app.shortName} has no accounts, no analytics, no advertising and no server. Nothing you do in it leaves your device. There is no data for us to hold, sell or lose.`
+        : `${app.shortName} has no user accounts and no analytics or crash-reporting SDK of any kind. MEBS operates no server that stores your data and holds no record of you. The sections below set out exactly what leaves your device, when, and to whom.`,
     ],
   });
 
   sections.push({
     heading: "Who is responsible",
     paragraphs: [
-      `${site.legalName} (“MEBS”, “we”) of ${site.location} is the data controller for ${app.name}. You can reach us at ${site.email} about anything on this page.`,
+      `${site.legalName} (“MEBS”, “we”) of ${site.location} is the data controller for ${app.shortName}. You can reach us at ${site.email} about anything on this page.`,
     ],
   });
 
@@ -213,8 +213,8 @@ export function buildPolicy(app: App): PolicySection[] {
       "If you are in the UK, the EU or another jurisdiction with equivalent law, you have the right to access the personal data held about you, to have it corrected or erased, to restrict or object to its processing, to receive it in a portable form, and to withdraw consent at any time. You also have the right to complain to your data protection authority.",
       "If you are a California resident, the CCPA as amended by the CPRA gives you the right to know what personal information is collected and for what purpose, to have it deleted, to have it corrected, to opt out of its sale or sharing for cross-context behavioural advertising, to limit the use of sensitive personal information, and not to be discriminated against for exercising any of these rights. We do not sell personal information.",
       app.data.onDeviceOnly
-        ? `In ${app.name}'s case there is a simple practical answer: we hold nothing about you, so there is nothing for us to produce, correct or delete. Everything the app stores is on your device, and uninstalling it removes all of it. To exercise any right against the third parties named above, contact them directly.`
-        : `Because we operate no accounts and keep no records, we hold nothing to produce, correct or delete. Everything ${app.name} stores is on your device, and uninstalling the app removes all of it. Rights over data held by the third parties above are exercised with them directly, using the links in that section.`,
+        ? `In ${app.shortName}'s case there is a simple practical answer: we hold nothing about you, so there is nothing for us to produce, correct or delete. Everything the app stores is on your device, and uninstalling it removes all of it. To exercise any right against the third parties named above, contact them directly.`
+        : `Because we operate no accounts and keep no records, we hold nothing to produce, correct or delete. Everything ${app.shortName} stores is on your device, and uninstalling the app removes all of it. Rights over data held by the third parties above are exercised with them directly, using the links in that section.`,
     ],
     ...(app.data.ads
       ? {
@@ -249,7 +249,7 @@ export function buildPolicy(app: App): PolicySection[] {
   sections.push({
     heading: "Children",
     paragraphs: [
-      `${app.name} is a general-audience app. It is not directed to children, it is not enrolled in Google Play's Families programme, and we do not knowingly collect personal information from anyone under 13 (or under 16 where local law sets that age). If you believe a child has provided us with personal information, write to ${site.email} and we will act on it.`,
+      `${app.shortName} is a general-audience app. It is not directed to children, it is not enrolled in Google Play's Families programme, and we do not knowingly collect personal information from anyone under 13 (or under 16 where local law sets that age). If you believe a child has provided us with personal information, write to ${site.email} and we will act on it.`,
     ],
   });
 

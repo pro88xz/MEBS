@@ -1,78 +1,62 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight } from "@phosphor-icons/react/dist/ssr";
-import { CurveDivider } from "@/components/CurveDivider";
-import { PageHeader } from "@/components/PageHeader";
+import { AppIcon } from "@/components/AppIcon";
+import { BeamPadBand } from "@/components/BeamPadBand";
+import { PageHero } from "@/components/PageHero";
 import { SiteFooter } from "@/components/SiteFooter";
-import { detailedApps } from "@/lib/apps";
+import { SiteHeader } from "@/components/SiteHeader";
+import { Container } from "@/components/ui";
+import { liveApps } from "@/lib/apps";
 import { EFFECTIVE_DATE } from "@/lib/privacy";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Privacy",
-  description: `Privacy policies for every ${site.name} app, one per app.`,
+  title: "Privacy at MEBS",
+  description: `Privacy policies for BeamPad, Morpho, Search and Via — one per app, saying exactly what each app does with your data. No accounts and no analytics SDKs.`,
   alternates: { canonical: `${site.url}/privacy` },
 };
 
 export default function PrivacyIndex() {
   return (
     <>
-      <PageHeader
-        eyebrow={`Effective ${EFFECTIVE_DATE}`}
-        title="Privacy"
-        lede="Each app gets its own policy, because each one handles different things. None of them use analytics or crash reporting."
+      <SiteHeader />
+      <PageHero
+        crumbs={[{ name: "Privacy", href: "/privacy" }]}
+        eyebrow={`Privacy · Effective ${EFFECTIVE_DATE}`}
+        title="One privacy policy per app, saying exactly what it does."
+        lede="None of the MEBS apps on Google Play has an account or an analytics SDK. Rather than one policy that hedges, each app has its own that lists precisely what leaves your phone, when, and to whom."
       />
-
-      <CurveDivider above="#000000" below="#ffffff" />
-
-      <main className="bg-paper text-ink">
-        <div className="mx-auto max-w-4xl px-6 pb-20">
-          <p className="max-w-[66ch] text-lg leading-relaxed text-ink/80">
-            Most of {site.legalName}&apos;s apps have no accounts and no server
-            of ours, and keep no record of you. OneDevs is the exception: it is
-            a community, so it has accounts and a server, and its policy says
-            exactly what that server keeps. Rather than one policy that hedges,
-            there is a policy per app that says exactly what that app does.
-          </p>
-
-          <ul className="mt-12 border-t border-ink/12">
-            {detailedApps.map((app) => (
-              <li key={app.slug} className="border-b border-ink/12">
-                <Link
-                  href={`/privacy/${app.slug}`}
-                  className="flex items-center justify-between gap-6 py-6 transition-colors hover:bg-fog"
-                >
+      <main className="bg-paper">
+        <Container className="py-16 md:py-24">
+          <ul className="grid gap-5 md:grid-cols-2">
+            {liveApps.map((app) => (
+              <li key={app.slug}>
+                <Link href={`/privacy/${app.slug}`} className="card card-hover flex h-full items-start gap-5 p-6">
+                  <AppIcon app={app} size={56} />
                   <span>
-                    <span className="font-display text-xl font-bold tracking-tight md:text-2xl">
-                      {app.name}
-                    </span>
-                    <span className="mt-1 block max-w-[52ch] text-sm text-graphite">
-                      {app.data.onDeviceOnly
-                        ? "Nothing leaves the device."
-                        : [
-                            app.data.accounts && "Google sign-in and an account",
-                            app.data.cloudProcessing && "Cloud conversions",
-                            app.data.aiProcessing && "AI tools",
-                            app.data.ads && "Ads on the free tier",
-                            app.data.billing && "Play purchases",
-                          ]
-                            .filter(Boolean)
-                            .join(" · ")}
+                    <span className="block text-lg font-bold tracking-[-0.01em]">{app.shortName} privacy policy</span>
+                    <span className="mt-2 block text-sm leading-relaxed text-muted">
+                      {[
+                        app.data.cloudProcessing && "Online tools send the chosen file for processing",
+                        app.data.aiProcessing && "AI tools",
+                        app.data.ads && "Ads on the free tier",
+                        app.data.billing && "Google Play purchases",
+                      ]
+                        .filter(Boolean)
+                        .join(" · ")}
                     </span>
                   </span>
-                  <ArrowRight size={20} aria-hidden="true" className="shrink-0" />
                 </Link>
               </li>
             ))}
           </ul>
-
-          <p className="mt-12 max-w-[66ch] text-graphite">
-            Questions about any of these: {site.email}.
+          <p className="mt-12 max-w-[66ch] leading-relaxed text-muted">
+            Privacy requests and questions: <a href={`mailto:${site.email}`} className="font-semibold text-brand-strong underline underline-offset-4">{site.email}</a>. Terms of service for each app are on the{" "}
+            <Link href="/legal" className="font-semibold text-brand-strong underline underline-offset-4">legal page</Link>.
           </p>
-        </div>
+        </Container>
       </main>
-
-      <CurveDivider above="#ffffff" below="#000000" flip />
+      <BeamPadBand campaign="privacy_index" />
       <SiteFooter />
     </>
   );

@@ -1,7 +1,7 @@
 # MEBS
 
-The site for Mohameds Engineering and Build Studio. Next.js 15 (App Router),
-React 19, Tailwind v4, TypeScript. Static — the whole page prerenders, no
+The site for Mohameds Engineering and Build Studio. Next.js 16 (App Router),
+React 19, Tailwind v4, TypeScript. Static — every page prerenders, no
 server runtime.
 
 ## Running it
@@ -16,21 +16,45 @@ npm run build    # production build
 
 | What | File |
 | --- | --- |
-| Studio name, email, GitHub, Play developer name | `lib/site.ts` |
-| The app list, summaries, page copy, and per-app data practices | `lib/apps.ts` |
+| Studio name, email, founder bio and photo, structured data | `lib/site.ts` |
+| The apps: Play titles, copy, features, screenshots, FAQs, data practices | `lib/apps.ts` |
+| Guides | `lib/guides.ts` |
 | Privacy policy wording | `lib/privacy.ts` |
+| Terms of service | `lib/app-terms.ts` |
 | OneDevs privacy, terms, refund and account deletion | `lib/onedevs-legal.ts` |
-| Colours and font tokens | `app/globals.css` |
-| Hero headline and intro | `components/Hero.tsx` |
-| About copy | `components/About.tsx` |
+| Colours, fonts, buttons, cards, article typography | `app/globals.css` |
+| Copyright and image use terms | `app/image-use/page.tsx` |
 
-Adding an app means adding one object to `apps` in `lib/apps.ts`. Give it
-`status: "live"` plus a `packageId` and it renders in the published list with a
-working Play link; give it `status: "building"` and it lands under **In
-development** with no link. The hero counts both lists, so they stay correct on
-their own. Give it a non-empty `body` and it gets its own page at
-`/apps/<slug>` and a privacy policy at `/privacy/<slug>`, both linked
-automatically and both added to the sitemap.
+Only apps with `status: "live"` and a `packageId` are public: they get
+`/apps/<slug>`, `/privacy/<slug>`, a card on the homepage and entries in the
+sitemap. Nothing unreleased is shown on the site.
+
+## Design system
+
+One palette, one typeface (Inter, self-hosted) and two shapes:
+`rounded-full` for every button, chip and badge, `rounded-2xl` for every card,
+panel and image frame. Use the classes in `app/globals.css` (`btn`,
+`btn-primary`, `btn-light`, `btn-dark`, `card`, `eyebrow`, `prose-mebs`) and the
+components in `components/` (`PageHero`, `SectionHeading`, `PlayBadge`,
+`AppIcon`, `Shot`, `BeamPadBand`, `AuthorCard`) rather than one-off styles.
+Every page uses `SiteHeader`, a dark `PageHero`, a white body and
+`SiteFooter`; most end with `BeamPadBand`, the BeamPad install call to action.
+
+## Images and image rights
+
+App icons and screenshots are the Google Play listing assets, served from
+`public/images/apps/<slug>/` as WebP with descriptive file names and alt text,
+so they are indexed under mebs.app. The founder photo is in
+`public/images/team/`.
+
+Every image carries its copyright notice, creator, credit line and a link to
+`/image-use` in embedded IPTC/XMP metadata, and every page declares the same
+rights in structured data (`ImageLicenses` / `imageObject`). After adding or
+replacing images, run:
+
+```
+python3 scripts/stamp-image-rights.py .
+```
 
 ## Privacy policies
 
@@ -58,7 +82,7 @@ MEBS-operated server that stores anything.
    fall back to `http://localhost:3000`.
 3. Redeploy after adding it so the metadata picks it up.
 
-## Assets
+## Brand assets
 
 - `public/mebs-mark.png` — the header and footer logo. The same artwork as the
   icon, rebuilt as white with the luminance in the alpha channel, so it blends
@@ -72,9 +96,9 @@ MEBS-operated server that stores anything.
 
 ## Fonts
 
-Syne (display) and Chivo (body) are self-hosted from `app/fonts/` rather than
-fetched from Google Fonts: no third-party request at runtime, nothing to block,
-and no layout shift. Both are OFL — the licences sit beside the files.
+Inter is self-hosted from `app/fonts/` rather than fetched from Google Fonts:
+no third-party request at runtime, nothing to block, and no layout shift. It is
+OFL — the licence sits beside the file.
 
 ## Apps with accounts
 

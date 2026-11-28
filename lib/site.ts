@@ -1,12 +1,14 @@
 /**
- * Single place for the details that change. Edit here, not in the components.
+ * Canonical public identity for URLs and structured data.
+ * Production must remain correct even if NEXT_PUBLIC_SITE_URL is unset.
  */
+const configuredSiteUrl = process.env.NEXT_PUBLIC_SITE_URL?.trim();
+
 export const site = {
   name: "MEBS",
   legalName: "Mohameds Engineering and Build Studio",
   location: "Freetown, Sierra Leone",
   email: "mebssoftware9@gmail.com",
   playDeveloper: "MEBS Software",
-  /** Set NEXT_PUBLIC_SITE_URL in Vercel once the domain is attached. */
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
+  url: (configuredSiteUrl || "https://mebs.app").replace(/\/$/, ""),
 } as const;

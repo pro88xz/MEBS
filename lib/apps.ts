@@ -40,6 +40,25 @@ export type Shot = {
 
 export type FeatureGroup = { title: string; items: string[]; pro?: boolean };
 
+export type CompatibilityRow = {
+  platform: string;
+  examples: string;
+  status: "works" | "limited" | "no";
+  /** Where pairing starts on the device. */
+  path?: string;
+  note: string;
+  guide?: string;
+};
+
+export type UseCase = { title: string; text: string; guide?: string };
+
+export type Comparison = {
+  columns: string[];
+  rows: { label: string; values: string[] }[];
+};
+
+export type Plan = { name: string; price: string; items: string[]; highlight?: boolean };
+
 export type App = {
   /** URL segment: /apps/<slug> and /privacy/<slug>. */
   slug: string;
@@ -72,6 +91,12 @@ export type App = {
   pricing?: string;
   languages?: string;
   faqs?: { question: string; answer: string }[];
+  compatibilityTable?: CompatibilityRow[];
+  useCases?: UseCase[];
+  comparison?: Comparison;
+  plans?: Plan[];
+  /** A developer's explanation of how the app works and where its limits come from. */
+  explainer?: { heading: string; paragraphs: string[] };
   platform: string;
   stack: string;
   status: AppStatus;
@@ -188,6 +213,118 @@ export const apps: App[] = [
       { question: "Is BeamPad free?", answer: "Yes. The keyboard, mouse and TV remote are free with ads. BeamPad Pro — monthly, yearly or lifetime — adds the gamepad, PC keyboard, presentation remote and more, and removes ads. You can also watch an ad for 24 hours of Pro." },
       { question: "Does BeamPad work with a computer or projector?", answer: "Yes, with computers and projectors that accept a Bluetooth keyboard and mouse. Pro adds F-keys, Ctrl and Alt shortcuts and a presentation remote for slides." },
     ],
+    compatibilityTable: [
+      {
+        platform: "Google TV",
+        examples: "Chromecast with Google TV, Google TV models from Sony, TCL, Hisense and Philips",
+        status: "works",
+        path: "Profile picture → Settings → Remote & Accessories → Pair remote or accessory",
+        note: "Keyboard and pointer both work. A few streaming apps are built for the D-pad only and ignore the pointer.",
+        guide: "use-phone-as-keyboard-mouse-android-tv",
+      },
+      {
+        platform: "Android TV",
+        examples: "NVIDIA Shield, Android TV boxes and TVs",
+        status: "works",
+        path: "Settings → Remotes & Accessories → Add accessory (labels vary by maker)",
+        note: "Same Bluetooth input support as Google TV; manufacturers rename the menu.",
+        guide: "use-phone-as-keyboard-mouse-android-tv",
+      },
+      {
+        platform: "Amazon Fire TV",
+        examples: "Fire TV Stick, Fire TV Cube and Fire TV smart TVs",
+        status: "works",
+        path: "Settings → Controllers & Bluetooth Devices → Other Bluetooth Devices",
+        note: "Keyboard support depends on the Fire TV generation; check your model before relying on it.",
+        guide: "use-phone-as-keyboard-fire-tv-stick",
+      },
+      {
+        platform: "Samsung Tizen TVs",
+        examples: "Samsung Smart TVs",
+        status: "limited",
+        path: "Settings → General or Connection → External Device Manager → Input Device Manager → Bluetooth Device List",
+        note: "Varies by model and year. Some models show no Bluetooth keyboard list at all.",
+        guide: "pair-bluetooth-keyboard-samsung-smart-tv",
+      },
+      {
+        platform: "LG webOS TVs",
+        examples: "LG Smart TVs",
+        status: "limited",
+        path: "Varies by webOS version — follow the model's e-Manual",
+        note: "Some LG models accept keyboards only over USB, not Bluetooth.",
+        guide: "pair-bluetooth-keyboard-lg-webos-tv",
+      },
+      {
+        platform: "Apple TV",
+        examples: "Apple TV HD and 4K",
+        status: "limited",
+        path: "Settings → Remotes and Devices → Bluetooth",
+        note: "Accepts keyboard typing and arrow-key navigation. BeamPad's gamepad is not supported.",
+      },
+      {
+        platform: "Roku",
+        examples: "Roku players and Roku TVs",
+        status: "no",
+        note: "Roku does not accept Bluetooth keyboards, so BeamPad cannot connect. Roku's own mobile app types over Wi-Fi instead.",
+      },
+      {
+        platform: "Windows PCs",
+        examples: "Windows 11 and 10 laptops and desktops",
+        status: "works",
+        path: "Settings → Bluetooth & devices → Add device → Bluetooth (Windows 11)",
+        note: "Keyboard, trackpad and media keys. Pro adds F-keys, shortcuts and the presentation remote.",
+        guide: "use-phone-as-presentation-clicker-and-mouse",
+      },
+      {
+        platform: "Mac and Chromebook",
+        examples: "macOS and ChromeOS computers",
+        status: "works",
+        path: "System Settings → Bluetooth (Mac) · Settings → Bluetooth → Pair new device (Chromebook)",
+        note: "Works as a standard Bluetooth keyboard and mouse.",
+        guide: "use-phone-as-presentation-clicker-and-mouse",
+      },
+    ],
+    useCases: [
+      { title: "Enter the Wi-Fi password on a new TV", text: "Type a long, case-sensitive password from your phone instead of hunting for each character. Bluetooth works before the TV is online.", guide: "type-wifi-password-on-smart-tv" },
+      { title: "Sign in to streaming apps", text: "Send your email address and password with a saved snippet rather than typing them twice on a letter grid." },
+      { title: "Search without the letter grid", text: "Type searches in YouTube, Netflix or the TV's own search with your phone keyboard — autocorrect, swipe and voice included.", guide: "use-android-phone-as-tv-keyboard" },
+      { title: "When the remote is lost or dead", text: "Once paired, BeamPad's D-pad, Back, Home and volume keys stand in for the remote.", guide: "control-smart-tv-from-phone-without-remote" },
+      { title: "Present slides from your pocket", text: "Next slide, laser pointer, black screen and a timer for presentations on a laptop or projector (Pro).", guide: "use-phone-as-presentation-clicker-and-mouse" },
+      { title: "Play games with a phone gamepad", text: "Two sticks, a D-pad, face buttons and analog triggers for Android TV and PC games and emulators (Pro)." },
+    ],
+    comparison: {
+      columns: ["BeamPad", "TV's on-screen keyboard", "TV maker's remote app", "Physical Bluetooth keyboard"],
+      rows: [
+        { label: "Works before the TV is on Wi-Fi", values: ["Yes", "Yes", "No — needs the same Wi-Fi network", "Yes"] },
+        { label: "Type with your phone keyboard (autocorrect, swipe, voice)", values: ["Yes", "No", "Usually", "No"] },
+        { label: "Mouse pointer and trackpad", values: ["Yes", "No", "Sometimes", "Only with a combo keyboard"] },
+        { label: "Saved passwords and logins", values: ["Yes, encrypted on the phone", "No", "No", "No"] },
+        { label: "Works across TV brands", values: ["Any device that accepts a Bluetooth keyboard", "Built into each TV", "One brand per app", "Any device that accepts a Bluetooth keyboard"] },
+        { label: "Extra hardware to buy", values: ["None", "None", "None", "A keyboard"] },
+      ],
+    },
+    plans: [
+      {
+        name: "BeamPad Free",
+        price: "Free, with ads",
+        items: ["Bluetooth keyboard with your phone's own keyboard", "Trackpad with two-finger scrolling", "TV remote: D-pad, OK, Back, Home, volume and channels", "Media controls, widget and Quick Settings tile", "Saved, encrypted text snippets"],
+      },
+      {
+        name: "BeamPad Pro",
+        price: "Monthly, yearly or lifetime on Google Play",
+        highlight: true,
+        items: ["Everything in Free, with no ads", "Bluetooth gamepad for Android TV and PC", "PC keyboard: F1–F12, Ctrl, Alt and shortcuts", "Presentation remote with pointer and timer", "Macros, custom panels, app launcher and command palette", "Live and voice typing, paste, air mouse and precision trackpad", "Device profiles, gestures and unlimited snippets"],
+      },
+    ],
+    explainer: {
+      heading: "Why some TVs accept BeamPad and others do not",
+      paragraphs: [
+        "Bluetooth is not one feature but a family of profiles. Headphones and speakers use audio profiles; keyboards, mice and gamepads use the Human Interface Device (HID) profile. A TV can support one family without the other — which is why a TV that pairs happily with headphones may never show a keyboard in its list.",
+        "BeamPad uses Android's built-in Bluetooth HID device profile to present your phone as a standard keyboard, mouse and gamepad. The TV is the host, exactly as it would be for a wireless keyboard from a shop, so there is no app to install on the TV and no network involved.",
+        "That design also sets the limits. If the TV's software does not accept Bluetooth keyboards — Roku, and some Samsung and LG models — no phone app can change that. And because most TVs only accept a new input device from their own pairing menu, you usually need the TV remote once, to open that menu the first time.",
+        "Your keystrokes travel only over the Bluetooth link between your phone and the paired device. They are not sent to a server, and ads in the free version have no access to what you type or to your saved snippets.",
+      ],
+    },
     platform: "Android",
     stack: "Kotlin, Jetpack Compose, Bluetooth HID",
     status: "live",

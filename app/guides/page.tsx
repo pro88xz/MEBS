@@ -23,7 +23,7 @@ export const metadata: Metadata = {
     title: "MEBS guides",
     description,
     url: `${site.url}/guides`,
-    images: [{ url: "/mebs-og.png", width: 1200, height: 630, alt: "MEBS guides" }],
+    images: [{ url: "/images/og/mebs.png", width: 1200, height: 630, alt: "MEBS guides" }],
   },
 };
 

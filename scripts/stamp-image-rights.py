@@ -2,7 +2,8 @@
 
 Usage (from the repository root, after adding or replacing images):
 
-    python3 scripts/stamp-image-rights.py .
+    python3 scripts/stamp-image-rights.py .                 # every image
+    python3 scripts/stamp-image-rights.py . public/x.png    # only the files named
 
 Re-saves every image under public/images (and the root icons and social
 preview) with the rights notice. WebP and JPEG files are re-encoded, so run it
@@ -89,7 +90,13 @@ def stamp(path):
         im.save(path, "PNG", optimize=True, pnginfo=info, exif=ex)
     return fmt
 
-for base in [os.path.join(ROOT, "public", "images", "apps"), os.path.join(ROOT, "public", "images", "team")]:
+ONLY = sys.argv[2:]
+if ONLY:
+    for p in ONLY:
+        print(stamp(os.path.join(ROOT, p) if not os.path.isabs(p) else p), p)
+    sys.exit(0)
+
+for base in [os.path.join(ROOT, "public", "images", "apps"), os.path.join(ROOT, "public", "images", "team"), os.path.join(ROOT, "public", "images", "og")]:
     for dp, _, files in os.walk(base):
         for f in sorted(files):
             p = os.path.join(dp, f)

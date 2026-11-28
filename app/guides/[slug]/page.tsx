@@ -42,8 +42,8 @@ export default async function GuidePage({ params }: Params) {
   if (!guide) notFound();
 
   const url = `${site.url}/guides/${guide.slug}`;
-  const appName = guide.app === "beampad" ? "BeamPad" : guide.app === "morpho" ? "Morpho" : "Via";
-  const relatedGuides = guides.filter((item) => item.slug !== guide.slug).slice(0, 2);
+  const appName = guide.app === "beampad" ? "BeamPad" : guide.app === "morpho" ? "Morpho" : guide.app === "search" ? "Search" : "Via";
+  const relatedGuides = [\n    ...guides.filter((item) => item.slug !== guide.slug && item.app === guide.app),\n    ...guides.filter((item) => item.slug !== guide.slug && item.app !== guide.app)\n  ].slice(0, 2);
   const authorUrl = `${site.url}/about`;
   const articleSchema = {
     "@context": "https://schema.org",

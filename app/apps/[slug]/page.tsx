@@ -100,8 +100,7 @@ export default async function AppPage({ params }: Params) {
             {live && href ? (
               <div className="mt-8 flex flex-wrap items-center gap-5">
                 <a href={href} target="_blank" rel="noreferrer" aria-label={`Get ${app.name} on Google Play`} className="inline-flex items-center gap-2 rounded-full bg-paper px-6 py-3.5 text-sm font-semibold text-ink transition-opacity hover:opacity-85">
-                  <GooglePlayLogo size={19} weight="fill" aria-hidden="true" />
-                  Get it on Google Play
+                  <img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" alt="Get it on Google Play" width="194" height="75" className="h-[58px] w-auto" />
                 </a>
                 {app.storeTitle ? <p className="text-xs text-graphite">Google Play listing: {app.storeTitle}</p> : null}
               </div>
@@ -250,7 +249,7 @@ export default async function AppPage({ params }: Params) {
                 <p className="mt-2 max-w-xl text-sm text-ash">Install the official Android app from Google Play.</p>
               </div>
               <a href={href} target="_blank" rel="noreferrer" className="inline-flex shrink-0 items-center gap-2 rounded-full bg-paper px-6 py-3.5 text-sm font-semibold text-ink hover:opacity-85">
-                <GooglePlayLogo size={18} weight="fill" aria-hidden="true" /> Get it on Google Play
+                <img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" alt="Get it on Google Play" width="194" height="75" className="h-[58px] w-auto" />
               </a>
             </div>
           ) : null}

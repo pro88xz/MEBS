@@ -15,9 +15,65 @@ export type Guide = {
   readingMinutes: number;
   app: "beampad" | "morpho" | "via" | "search";
   sections: GuideSection[];
+  references?: { label: string; url: string }[];
 };
 
 export const guides: Guide[] = [
+  {
+    slug: "use-phone-as-keyboard-fire-tv-stick",
+    title: "Can You Use Your Android Phone as a Keyboard for a Fire TV Stick?",
+    description: "Find out whether a Fire TV Stick accepts Bluetooth keyboard input, how to check your exact model, and when BeamPad or Amazon's Fire TV mobile app is the right option.",
+    excerpt: "A Fire TV Stick's Bluetooth capability does not automatically mean it accepts Bluetooth keyboards. Check the exact model before relying on a phone-based keyboard.",
+    publishedAt: "2026-11-28",
+    updatedAt: "2026-11-28",
+    readingMinutes: 6,
+    app: "beampad",
+    references: [
+      { label: "Amazon: Which Fire TV Device Do I Have? (Bluetooth compatibility by model)", url: "https://www.amazon.com/gp/help/customer/display.html?nodeId=201640900" },
+      { label: "Amazon: Use Your Mobile Device like a Fire TV Remote", url: "https://www.amazon.com/gp/help/customer/display.html?nodeId=GGKS6F6YNYGHK6YG" }
+    ],
+    sections: [
+      { heading: "The short answer: check your exact Fire TV model first", paragraphs: [
+        "Some Fire TV products accept Bluetooth keyboards, but you should not assume that every Fire TV Stick does. Amazon publishes Bluetooth compatibility information by device model and generation. In that table, some Fire TV Cube and older Fire TV models explicitly list keyboards and computer mice, while many Fire TV Stick entries describe speakers, headphones and game controllers without explicitly confirming keyboard support.",
+        "That distinction matters. Bluetooth audio support is not the same as Bluetooth Human Interface Device (HID) keyboard support. Before installing a phone keyboard app, identify your Fire TV Stick model and check that Amazon explicitly documents keyboard input for it. If keyboard support is not listed, treat compatibility as unconfirmed rather than assuming it will work."
+      ]},
+      { heading: "Find your Fire TV Stick model", steps: [
+        "On Fire TV, open Settings from the home screen.",
+        "Go to My Fire TV or Device & Software, then open About. The exact labels can vary by software version and device.",
+        "Record the device name and model information shown on the screen.",
+        "Compare that exact model and generation with Amazon's official Fire TV device compatibility table linked in the sources below.",
+        "Look specifically for the words keyboards or computer mouse under compatible Bluetooth devices. A generic Bluetooth version number or a mention of headphones is not proof of keyboard support."
+      ]},
+      { heading: "If your model explicitly supports Bluetooth keyboards", paragraphs: [
+        "If Amazon's documentation or the device manufacturer confirms Bluetooth keyboard input for your exact model, a phone app that presents a standard Bluetooth HID keyboard may be usable. BeamPad is designed to present keyboard and pointer input from an Android phone over Bluetooth.",
+        "The pairing menus and labels vary by Fire TV model and software version. Use the device's documented Bluetooth accessory or input-device pairing process. Put BeamPad into its connection flow, select it only if it appears as an available input device, and complete the on-screen pairing confirmation.",
+        "After pairing, open a search box or another text field and test typing. Do not infer support from successful pairing of Bluetooth headphones or a game controller."
+      ]},
+      { heading: "If keyboard support is not confirmed", paragraphs: [
+        "Do not spend time repeatedly pairing BeamPad if your Fire TV Stick model does not document Bluetooth keyboard support. BeamPad cannot add a Bluetooth HID capability that the streaming device does not expose.",
+        "Amazon provides an official Fire TV mobile app with an on-screen navigation interface and keyboard. Amazon's setup instructions require the phone and Fire TV device to be connected to the same Wi-Fi network, and the app requires its own setup and account sign-in. This is a network-based remote, not a Bluetooth keyboard, so it is not a substitute when the Fire TV has not yet joined the network."
+      ]},
+      { heading: "How to use the official Fire TV phone app", steps: [
+        "Install the Amazon Fire TV app from Google Play on your Android phone.",
+        "Connect the phone to the same Wi-Fi network as the Fire TV device.",
+        "Open the app and sign in to the Amazon account requested by the app.",
+        "Select the remote icon and choose the Fire TV device. If it is not already configured, follow the app's Set Up New Fire TV prompts.",
+        "Use the app's on-screen navigation and keyboard to control the selected device."
+      ]},
+      { heading: "Why the two methods are different", bullets: [
+        "BeamPad: presents Bluetooth keyboard and pointer input from the Android phone. The Fire TV device itself must support Bluetooth keyboard input.",
+        "Amazon Fire TV app: controls a configured Fire TV over the local Wi-Fi network. Amazon requires the phone and Fire TV to be on the same Wi-Fi network.",
+        "Neither method should be described as universal across every Fire TV Stick model or setup state."
+      ]},
+      { heading: "Frequently asked questions", bullets: [
+        "Does every Fire TV Stick support Bluetooth keyboards? No. Check Amazon's compatibility information for the exact model and generation; Bluetooth audio support alone is not enough.",
+        "Can BeamPad make an unsupported Fire TV Stick accept a keyboard? No. The Fire TV device must already support Bluetooth HID keyboard input.",
+        "Can I use Amazon's Fire TV app without Wi-Fi? Amazon's setup instructions require the phone and Fire TV to be on the same Wi-Fi network.",
+        "Will the Amazon app work before the Fire TV is connected to my network? The documented setup requires the same Wi-Fi network, so it is not a solution for entering the initial network password before the Fire TV joins that network.",
+        "What should I do if the model information is unclear? Check the device's exact model number with Amazon support before relying on Bluetooth keyboard compatibility."
+      ]}
+    ]
+  },
   {
     slug: "type-wifi-password-on-smart-tv",
     title: "How to Type a Wi-Fi Password on a Smart TV From Your Phone",

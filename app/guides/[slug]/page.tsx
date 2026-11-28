@@ -96,6 +96,18 @@ export default async function GuidePage({ params }: Params) {
               </section>
             ))}
           </div>
+          {guide.references?.length ? (
+            <section className="mt-14 border-t border-ink/15 pt-8" aria-labelledby="guide-references">
+              <h2 id="guide-references" className="font-display text-xl font-bold">Official references</h2>
+              <ul className="mt-4 space-y-3 text-sm leading-relaxed">
+                {guide.references.map((reference) => (
+                  <li key={reference.url}>
+                    <a href={reference.url} target="_blank" rel="noopener noreferrer" className="font-medium underline underline-offset-4 hover:opacity-70">{reference.label}</a>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ) : null}
           <div className="mt-16 border-t border-ink/15 pt-8">
             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-graphite">Related product</p>
             <h2 className="mt-3 font-display text-2xl font-bold">{appName}</h2>

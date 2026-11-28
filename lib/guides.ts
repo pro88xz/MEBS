@@ -425,6 +425,61 @@ export const guides: Guide[] = [
       ]}
     ]
   }
+  ,
+  {
+    slug: "pair-bluetooth-keyboard-samsung-smart-tv",
+    title: "How to Pair a Bluetooth Keyboard with a Samsung Smart TV",
+    description: "Check whether your Samsung TV supports Bluetooth keyboards, find its input-device settings, pair a keyboard or BeamPad, and troubleshoot connection problems by model.",
+    excerpt: "Samsung TV menus and Bluetooth input support vary by model and year. Check your exact TV before relying on a Bluetooth keyboard or phone-based input.",
+    publishedAt: "2026-11-28",
+    updatedAt: "2026-11-28",
+    readingMinutes: 6,
+    app: "beampad",
+    references: [
+      { label: "Samsung Support: find model-specific support and user manuals", url: "https://www.samsung.com/us/support/" }
+    ],
+    sections: [
+      { heading: "Check keyboard support before pairing", paragraphs: [
+        "Samsung Smart TVs do not all have identical Bluetooth capabilities. A TV may support Bluetooth audio devices without supporting a Bluetooth keyboard, and available input-device options can differ by model, region and software version.",
+        "Find the full model code in the TV's About This TV or Support information screen, then open the matching Samsung support page and user manual. Look for Bluetooth keyboard, input device or external keyboard support. Do not treat the presence of Bluetooth, or successful pairing of headphones, as proof that a keyboard will work.",
+        "BeamPad presents keyboard and trackpad input from an Android phone over Bluetooth. It can be used only if the Samsung TV accepts the relevant Bluetooth keyboard input. It cannot add keyboard support to a TV that does not expose it."
+      ]},
+      { heading: "Find the Bluetooth input-device menu", paragraphs: [
+        "On many Samsung Smart TVs, keyboard pairing is managed under Input Device Manager. Depending on the model year and menu software, the path may resemble Settings, General or General & Privacy, External Device Manager, Input Device Manager, then Bluetooth Device List.",
+        "These labels and menu locations are not universal. Some models may not show a Bluetooth Device List or may offer different external-device options. If the path does not match your TV, use the on-screen Settings search if available or follow the e-Manual for the exact model rather than selecting an unrelated Bluetooth audio menu."
+      ]},
+      { heading: "Pair a Bluetooth keyboard or BeamPad", steps: [
+        "Use the TV's existing remote to open Settings and locate Input Device Manager or the model's documented Bluetooth input-device menu.",
+        "Open the Bluetooth Device List or the equivalent option and start device discovery if the TV provides that control.",
+        "For a physical keyboard, switch it on and put it into the manufacturer's Bluetooth pairing mode. For BeamPad, open the app on the Android phone and start its Bluetooth connection flow.",
+        "Keep the phone or keyboard close to the TV while it scans. Select the keyboard or BeamPad only if it appears in the TV's available input-device list.",
+        "Complete the pairing prompt or PIN sequence shown on the TV. If the TV asks you to type a code on the keyboard, follow the exact on-screen instructions.",
+        "Open a TV search field or another text-entry screen and type a short test phrase. Confirm that the characters appear before relying on the keyboard for longer input."
+      ]},
+      { heading: "Use BeamPad as the phone keyboard", paragraphs: [
+        "When the TV accepts Bluetooth keyboard input, BeamPad can send text from the Android phone as Bluetooth keyboard input. Open the text field on the TV, keep BeamPad connected, and type from the phone.",
+        "Trackpad behaviour is a separate capability. A successful keyboard connection does not guarantee that the TV interface or every app will display a pointer or respond to mouse actions. Keep the Samsung remote available for navigation and controls that do not accept pointer input.",
+        "The phone and TV do not need to share a Wi-Fi network for the Bluetooth keyboard connection. The TV must, however, have a working way to open its settings and start Bluetooth input-device discovery; the original remote is commonly needed for that first step."
+      ]},
+      { heading: "If the Samsung TV cannot find the keyboard", bullets: [
+        "Confirm the TV model's manual explicitly lists Bluetooth keyboard or external input-device support.",
+        "Make sure the keyboard is in pairing mode and is not already connected to another phone, tablet or computer.",
+        "Replace or recharge the keyboard batteries, or charge the phone, and keep the devices close during discovery.",
+        "Check that you opened the input-device Bluetooth list rather than the Bluetooth speaker or audio-output menu.",
+        "If the keyboard was paired before, remove its old entry from the TV and retry the documented pairing process.",
+        "Restart Bluetooth on the phone or power-cycle the keyboard, then start a fresh scan from the TV.",
+        "If the TV pairs but does not accept typing, test another text field and check the manual for input restrictions. Pointer support may be more limited than keyboard support."
+      ]},
+      { heading: "Frequently asked questions", bullets: [
+        "Does every Samsung Smart TV support Bluetooth keyboards? No. Support depends on the exact model and software. Check its Samsung manual for keyboard or input-device support.",
+        "Where is the Bluetooth keyboard menu on a Samsung TV? Many models place it under General or General & Privacy, External Device Manager and Input Device Manager. The exact path varies, and some models may not offer the option.",
+        "Can I pair BeamPad if my Samsung TV supports Bluetooth headphones? Not on that evidence alone. The TV must accept Bluetooth keyboard input, not only Bluetooth audio.",
+        "Will BeamPad's trackpad work everywhere on the TV? Not necessarily. Pointer behaviour depends on the TV interface and the app being used.",
+        "Do I need Wi-Fi to pair BeamPad? No. The keyboard connection uses Bluetooth, not the local Wi-Fi network.",
+        "Can BeamPad make an unsupported Samsung TV accept a keyboard? No. The TV must already support the relevant Bluetooth input capability."
+      ]}
+    ]
+  }
 ];
 
 export function guideBySlug(slug: string): Guide | undefined {

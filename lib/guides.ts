@@ -599,6 +599,70 @@ export const guides: Guide[] = [
       ]}
     ]
   }
+  ,
+  {
+    slug: "fix-tv-not-detecting-bluetooth-keyboard",
+    title: "How to Fix a TV That Cannot Detect a Bluetooth Keyboard",
+    description: "Troubleshoot a smart TV that cannot find a Bluetooth keyboard or BeamPad, from device compatibility and pairing mode to stale pairings and input restrictions.",
+    excerpt: "A TV that cannot find a Bluetooth keyboard may lack keyboard input support, be scanning in the wrong menu, or be unable to see a device that is not in pairing mode. Work through the checks in order.",
+    publishedAt: "2026-11-28",
+    updatedAt: "2026-11-28",
+    readingMinutes: 7,
+    app: "beampad",
+    references: [
+      { label: "Google TV Help", url: "https://support.google.com/googletv/" },
+      { label: "Samsung Support", url: "https://www.samsung.com/us/support/" },
+      { label: "LG Support", url: "https://www.lg.com/support/" }
+    ],
+    sections: [
+      { heading: "Confirm the TV supports Bluetooth keyboards", paragraphs: [
+        "Start with the TV's exact model number and its user manual. Look for explicit support for Bluetooth keyboards, external keyboards or Bluetooth input devices. A TV that connects to Bluetooth headphones, speakers or game controllers does not necessarily accept a keyboard.",
+        "Bluetooth keyboard support can differ between models from the same manufacturer and between software generations. If the manual does not confirm keyboard input, check the manufacturer's support page or contact support before assuming that the TV should detect the device.",
+        "BeamPad sends keyboard and trackpad input from an Android phone over Bluetooth. It cannot add Bluetooth keyboard support to a TV that does not already provide the relevant input capability."
+      ]},
+      { heading: "Check that you are using the keyboard pairing menu", paragraphs: [
+        "TVs can have separate menus for Bluetooth audio, remote controls, game controllers and keyboards. A keyboard will not necessarily appear in a screen intended for headphones or audio output.",
+        "Use the TV's existing remote to open the model-specific external-device or keyboard settings. Menu names vary by manufacturer, model and software version. Follow the TV's own manual rather than relying on a menu path from another model.",
+        "If the TV has no keyboard or input-device pairing option, do not assume that a general Bluetooth setting is sufficient. Confirm support with the manufacturer."
+      ]},
+      { heading: "Put the keyboard or BeamPad into pairing mode", steps: [
+        "Move the keyboard close to the TV and make sure it has power. Replace or recharge its batteries if necessary.",
+        "For a physical keyboard, follow its manufacturer's instructions to enter Bluetooth pairing mode. A keyboard that is switched on but already connected to another device may not be discoverable.",
+        "For BeamPad, open the app on the Android phone and start its Bluetooth connection flow so the phone presents the keyboard input device for pairing.",
+        "On the TV, open the documented Bluetooth keyboard or input-device screen and start a fresh device scan.",
+        "Wait for the device name to appear. Select it and complete any PIN or confirmation sequence shown by the TV.",
+        "After pairing, open a TV search field or another text-entry box and test typing. A saved pairing entry alone does not prove that text input is working."
+      ]},
+      { heading: "Remove connection conflicts and retry", bullets: [
+        "Disconnect the keyboard from other phones, tablets, computers or TVs that may already be using it.",
+        "If the TV has an old or failed entry for the keyboard, remove that entry using the TV's documented Bluetooth device controls, then scan again.",
+        "Restart the keyboard and repeat its pairing-mode sequence; do not assume it remains discoverable indefinitely.",
+        "Close and reopen BeamPad's connection flow if using the phone, then repeat device discovery on the TV.",
+        "Keep the devices nearby during discovery and avoid trying to pair through walls or from another room.",
+        "Restart the TV if its Bluetooth device scan appears stuck, using the manufacturer's recommended restart procedure.",
+        "Check for TV software updates through the TV's supported update screen or the manufacturer's model-specific instructions."
+      ]},
+      { heading: "If the TV detects the keyboard but typing does not work", paragraphs: [
+        "Detection, pairing and usable keyboard input are different stages. A device can appear in a scan but fail to complete pairing, or it can pair successfully while a particular screen or app ignores keyboard input.",
+        "Test in another text-entry field, such as TV search or a supported sign-in field. Check the TV manual for supported keyboard layouts, key restrictions or app-specific limitations.",
+        "Trackpad or mouse-pointer support is separate from keyboard support. A TV may accept typing without displaying a pointer, and an app may ignore pointer input even when the TV interface supports it."
+      ]},
+      { heading: "Brand-specific checks", paragraphs: [
+        "Samsung Smart TVs: consult the manual for the exact model and look for Input Device Manager or the documented Bluetooth keyboard list. The menu path and keyboard support are not identical across all model years.",
+        "LG webOS TVs: consult the model's e-Manual for Bluetooth keyboard or external input-device support. Settings labels and locations differ across webOS generations; do not assume that a Bluetooth audio menu is the keyboard menu.",
+        "Google TV and Android TV: use the device's documented Remote & Accessories or Bluetooth accessory pairing controls where available. Device manufacturers can customise the interface and supported accessories.",
+        "Amazon Fire TV devices: Bluetooth accessory support varies by model and accessory type. Check the exact Fire TV model's Amazon documentation for keyboard support rather than inferring it from headphone or controller support."
+      ]},
+      { heading: "Frequently asked questions", bullets: [
+        "Why can my TV find Bluetooth headphones but not my keyboard? Bluetooth audio and Bluetooth keyboard input are different device capabilities. The TV may support one but not the other.",
+        "Does BeamPad make any smart TV discover a keyboard? No. The TV must already support the relevant Bluetooth keyboard input.",
+        "Should I pair the keyboard from the TV's audio settings? No. Use the keyboard or input-device pairing screen documented for the exact TV model.",
+        "Why does the keyboard appear but not type? Pairing may not have completed, the text field may not accept keyboard input, or the TV/app may restrict certain keys. Test another text field and consult the manual.",
+        "Does a working keyboard mean the trackpad will work too? No. Mouse-pointer support is separate and can vary by TV interface and app.",
+        "Do I need Wi-Fi to pair a Bluetooth keyboard? No. Bluetooth keyboard pairing does not require the phone and TV to share Wi-Fi, although the TV must provide a way to open its pairing settings."
+      ]}
+    ]
+  }
 ];
 
 export function guideBySlug(slug: string): Guide | undefined {

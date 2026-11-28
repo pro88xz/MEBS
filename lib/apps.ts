@@ -43,6 +43,9 @@ export type App = {
   permissions: { name: string; reason: string }[];
   /** Android applicationId. Used to build the Play link. */
   packageId?: string;
+  screenshots?: { src: string; alt: string }[];
+  compatibility?: string;
+  faqs?: { question: string; answer: string }[];
   platform: string;
   stack: string;
   status: AppStatus;
@@ -52,15 +55,22 @@ export type App = {
 export const apps: App[] = [
   {
     slug: "morpho",
-    name: "Morpho: PDF Scan & Compress",
+    screenshots: [
+      { src: "https://play-lh.googleusercontent.com/QRhklSQGRQPGaXz66tO4A1hsRfobXrxv3k5eitMetO2IzL4-XMBOsQo3xK6HbmUfXLGz7Sgw3NSO93UIus3Sgw=w526-h296-rw", alt: "Morpho app screenshot from its Google Play listing" },
+      { src: "https://play-lh.googleusercontent.com/Qq_-3tzds6aKT4MZV3yk9wb0rmFk2gHLONJw0siDzSw2qA5zziCuJPNVDGmpR7K-z_yQTDry0zmcorjdzMyYHJw=w526-h296-rw", alt: "Morpho app screenshot from its Google Play listing" },
+      { src: "https://play-lh.googleusercontent.com/FnhwTrh1KFM1enDcgeMaHYh_j_-Mj8h-YCPqRMnI5tCZjYyR9sY7wsvpWXi6QT-r8z9bOMF_EhNaSo1LpQ9crg=w526-h296-rw", alt: "Morpho app screenshot from its Google Play listing" },
+    ],
+    compatibility: "Android phones and tablets. Local tools run on-device; cloud conversions and AI tools require an internet connection.",
+    faqs: [{"question":"Can Morpho work offline?","answer":"Yes. On-device tools work without an internet connection. Cloud conversions and AI features require connectivity."},{"question":"Does Morpho upload every file?","answer":"No. On-device tools process files locally. Only tasks that use cloud conversion or AI features send the selected file for processing."}],
+    name: "Morpho: PDF & File Converter",
     storeTitle: "Morpho: PDF Scan & Compress",
-    tagline: "133 file tools, one app.",
+    tagline: "File tools for the work you need to get done.",
     summary:
-      "133 file tools in one app: convert, compress, merge, split, sign and extract. The offline tools are free; cloud conversions and the AI tools come with Plus.",
+      "File tools for converting, compressing, merging, splitting, signing and extracting documents and media. The offline tools are free; cloud conversions and the AI tools come with Plus.",
     body: [
       "Most file tasks on a phone end with a web upload to a site you have never heard of. Morpho keeps the common ones on the device: compressing a PDF, merging pages, pulling text out of an image, signing a document, resizing a batch of photos. Those run locally, work with no signal, and nothing leaves your phone.",
       "The formats that genuinely need a server — the long tail of office and media conversions — go through Morpho Plus. Your file is passed straight through to the conversion service and comes back; nothing is kept in between.",
-      "The catalogue is 133 tools. That number is computed from the registry at runtime and shown in the app, so it is never a marketing figure that drifted out of date.",
+      "The available tools cover common document, image, audio and video tasks. Local tools run on the device; server-based conversions and AI features require an internet connection.",
     ],
     highlights: [
       "Convert, compress, merge, split and sign documents",
@@ -81,6 +91,13 @@ export const apps: App[] = [
   },
   {
     slug: "search",
+    screenshots: [
+      { src: "https://play-lh.googleusercontent.com/Gu1GlDO08txXNGDatv3Asj_pytBbUkIYsFDQYg3mi6oNyGjhB-nB7mcEr6A0dDbNlV0Udrz47RAIKJaVjwoUKA=w526-h296-rw", alt: "Search browser screenshot from its Google Play listing" },
+      { src: "https://play-lh.googleusercontent.com/wUU6bqeqNiFi_k60SBc4LQsLypv3FZOAKfDrq2Qlw86VNxuyYrB_i_R8V7fkez1iHQv0fc6VnIcqpRacZnONPw=w526-h296-rw", alt: "Search browser screenshot from its Google Play listing" },
+      { src: "https://play-lh.googleusercontent.com/9xoREL02ho_gJE65u9Goihnpnv7jq1eA1p1HhHFNYXj5fPsSJ5-WqdLQNLldc0yjvKk_-JmxUC0EuV__E-UuIQ=w526-h296-rw", alt: "Search browser screenshot from its Google Play listing" },
+    ],
+    compatibility: "Android phones. Browsing requires an internet connection; saved offline pages can be read without one.",
+    faqs: [{"question":"Can I read pages offline?","answer":"Yes. Search includes readable offline pages for content you have saved."},{"question":"Does Search require an account?","answer":"No. Your history, bookmarks and settings are stored on the device; there is no MEBS account or sync service."}],
     name: "Search: Private Web Browser",
     storeTitle: "Search: Private Web Browser",
     tagline: "A browser that stays out of the way.",
@@ -110,7 +127,14 @@ export const apps: App[] = [
   },
   {
     slug: "via",
-    name: "Via: Offline Music Player",
+    screenshots: [
+      { src: "https://play-lh.googleusercontent.com/8GLK9WDg-ZrORv2D_6eTE47HkQcftVDqnH9mbbwwhg6xFUNlKABgQuveRHH0tWM9cdXUsvfO6za7rb69gKpzbbE=w526-h296-rw", alt: "Via media player screenshot from its Google Play listing" },
+      { src: "https://play-lh.googleusercontent.com/EpoHXvUeg5PEsWvyUcr7IcYnpB6W5RnfCJM_VwnyF7QgeJkYklyoXtmamg0fPLP-V8mbl5rQefibvGG8iOML8Q=w526-h296-rw", alt: "Via media player screenshot from its Google Play listing" },
+      { src: "https://play-lh.googleusercontent.com/YgyECVtmLxUO7oi_AOScho_cW1-cqraXBEG92yaSQrk33NplmsOoPmxAN6g76NCSD0_AVV2xL8aPAyJ3TZCHSQ=w526-h296-rw", alt: "Via media player screenshot from its Google Play listing" },
+    ],
+    compatibility: "Android phones and tablets. Plays audio and video files available on the device; playback does not require a network connection.",
+    faqs: [{"question":"Does Via stream music?","answer":"Via is a local media player for audio and video already on your device, rather than a streaming catalogue."},{"question":"Can Via remember where I stopped?","answer":"Yes. It remembers playback position and playback speed for long listening sessions."}],
+    name: "Via: Music & Video Player",
     storeTitle: "Via: Offline Music Player",
     tagline: "For what is already on your phone.",
     summary:
@@ -140,6 +164,14 @@ export const apps: App[] = [
   },
   {
     slug: "beampad",
+    packageId: "com.devbangs.beampad",
+    screenshots: [
+      { src: "https://play-lh.googleusercontent.com/1nf4jORsQFJnO7yapVnCiA0cS_BwgDOOrDk-0WZy7RTDzlyQvizwhCTErEXPHw4ihLbqyuEFqs4NGNbRxBa16Q=w526-h296-rw", alt: "BeamPad app screenshot from its Google Play listing" },
+      { src: "https://play-lh.googleusercontent.com/hSVMHqs_AyjjF5NyhsoDgjGspDif1FLAT0EZjBjjXnCLaBVrzJUZt9uGzaJgp12cFtcVPjSqoh1sTj9X9kLtYw=w526-h296-rw", alt: "BeamPad app screenshot from its Google Play listing" },
+      { src: "https://play-lh.googleusercontent.com/Odi3hYOk1kSEbMIowdOnn4Dmgmck8R8f9Ge2HqBl-82giEFn2S9HOA19jbTUWEAbAwFS0Yty6zTwpYoWPCRe=w526-h296-rw", alt: "BeamPad app screenshot from its Google Play listing" },
+    ],
+    compatibility: "An Android phone with Bluetooth HID support and a TV or streaming device that accepts a standard Bluetooth keyboard. Compatibility varies by TV model.",
+    faqs: [{"question":"Does BeamPad need Wi-Fi?","answer":"No. BeamPad connects to the TV over Bluetooth and does not need the phone and TV to share a Wi-Fi network."},{"question":"Do I need to install BeamPad on my TV?","answer":"No. BeamPad runs on the Android phone and presents itself to a compatible TV as a Bluetooth keyboard and trackpad."},{"question":"Will BeamPad work with every smart TV?","answer":"No. The TV must support Bluetooth keyboard input. Check your TV model's Bluetooth input support before relying on it."}],
     name: "BeamPad: TV Keyboard & Mouse",
     storeTitle: "BeamPad: TV Keyboard & Mouse",
     tagline: "Your phone, as the TV's keyboard.",

@@ -54,8 +54,8 @@ export default function LegalIndex() {
           </div>
           <Link href="/image-use" className="card card-hover mt-5 flex items-center justify-between gap-6 p-6">
             <span>
-              <span className="block text-lg font-bold tracking-[-0.01em]">Copyright and image use</span>
-              <span className="mt-1 block text-sm text-muted">Who owns the icons, screenshots, photos and guides on this site, and how they may be used.</span>
+              <span className="block text-lg font-bold tracking-[-0.01em]">Copyright, brand assets and image use</span>
+              <span className="mt-1 block text-sm text-muted">The MEBS logo and app icons may not be used without prior written permission. Ownership of screenshots, photos and guides.</span>
             </span>
             <span aria-hidden="true" className="text-subtle">→</span>
           </Link>

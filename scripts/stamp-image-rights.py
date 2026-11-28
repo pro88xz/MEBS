@@ -21,7 +21,7 @@ YEAR = "2026"
 STUDIO = "Mohameds Engineering and Build Studio (MEBS)"
 EMAIL = "mebssoftware9@gmail.com"
 
-def xmp(creator, rights, credit, title):
+def xmp(creator, rights, credit, title, terms):
     return f'''<?xpacket begin="﻿" id="W5M0MpCehiHzreSzNTczkc9d"?>
 <x:xmpmeta xmlns:x="adobe:ns:meta/">
  <rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
@@ -36,7 +36,7 @@ def xmp(creator, rights, credit, title):
    <photoshop:Credit>{escape(credit)}</photoshop:Credit>
    <xmpRights:Marked>True</xmpRights:Marked>
    <xmpRights:WebStatement>{SITE}/image-use</xmpRights:WebStatement>
-   <xmpRights:UsageTerms><rdf:Alt><rdf:li xml:lang="x-default">All rights reserved. Reuse only as permitted at {SITE}/image-use. Contact {EMAIL} for permission.</rdf:li></rdf:Alt></xmpRights:UsageTerms>
+   <xmpRights:UsageTerms><rdf:Alt><rdf:li xml:lang="x-default">{escape(terms)}</rdf:li></rdf:Alt></xmpRights:UsageTerms>
    <plus:Licensor><rdf:Seq><rdf:li rdf:parseType="Resource">
     <plus:LicensorName>{escape(STUDIO)}</plus:LicensorName>
     <plus:LicensorURL>{SITE}/image-use#permission</plus:LicensorURL>
@@ -62,11 +62,21 @@ def rights_for(path):
     title = name.rsplit(".", 1)[0].replace("-", " ")
     return (STUDIO, f"© {YEAR} {STUDIO}. All rights reserved.", "MEBS — mebs.app", title)
 
+BRAND_TERMS = ("Protected brand asset of MEBS. Any use, reproduction or modification is strictly prohibited "
+               f"without prior written permission from MEBS ({EMAIL}). See {SITE}/image-use")
+CONTENT_TERMS = ("All rights reserved. No copying, modification or reuse without prior written permission from MEBS "
+                 f"({EMAIL}). Appearing in search results grants no licence. See {SITE}/image-use")
+
+def terms_for(path):
+    name = os.path.basename(path)
+    return BRAND_TERMS if ("icon" in name or "mark" in name) else CONTENT_TERMS
+
 def stamp(path):
     creator, rights, credit, title = rights_for(path)
+    terms = terms_for(path)
     im = Image.open(path); im.load()
     fmt = im.format
-    x = xmp(creator, rights, credit, title); ex = exif_for(creator, rights, title)
+    x = xmp(creator, rights, credit, title, terms); ex = exif_for(creator, rights, title)
     if fmt == "WEBP":
         im.save(path, "WEBP", quality=82 if "icon" not in path else 90, method=6, exif=ex, xmp=x)
     elif fmt == "JPEG":
@@ -75,6 +85,7 @@ def stamp(path):
         info = PngImagePlugin.PngInfo()
         info.add_itxt("XML:com.adobe.xmp", x.decode("utf-8"))
         info.add_text("Copyright", rights); info.add_text("Author", creator); info.add_text("Title", title)
+        info.add_text("Disclaimer", terms)
         im.save(path, "PNG", optimize=True, pnginfo=info, exif=ex)
     return fmt
 
@@ -83,6 +94,6 @@ for base in [os.path.join(ROOT, "public", "images", "apps"), os.path.join(ROOT, 
         for f in sorted(files):
             p = os.path.join(dp, f)
             print(stamp(p), os.path.relpath(p, ROOT), os.path.getsize(p))
-for f in ["mebs-og.png", "mebs-icon.png", "icon-512.png", "icon-192.png"]:  # PNG: lossless
+for f in ["mebs-og.png", "mebs-icon.png", "mebs-mark.png", "icon-512.png", "icon-192.png", "icon-maskable-512.png"]:  # PNG: lossless
     p = os.path.join(ROOT, "public", f)
     print(stamp(p), f, os.path.getsize(p))

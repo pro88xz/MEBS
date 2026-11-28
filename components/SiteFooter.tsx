@@ -78,7 +78,7 @@ export function SiteFooter() {
             <li><a href={`mailto:${site.email}`} className="text-white/75 hover:text-paper">Contact</a></li>
             <li><Link href="/privacy" className="text-white/75 hover:text-paper">Privacy</Link></li>
             <li><Link href="/legal" className="text-white/75 hover:text-paper">Terms and legal</Link></li>
-            <li><Link href="/image-use" className="text-white/75 hover:text-paper">Image use</Link></li>
+            <li><Link href="/image-use" className="text-white/75 hover:text-paper">Brand and image use</Link></li>
             <li>
               <a href={site.playDeveloperUrl} target="_blank" rel="noopener" className="text-white/75 hover:text-paper">
                 Google Play
@@ -91,10 +91,10 @@ export function SiteFooter() {
       <div className="mx-auto w-full max-w-6xl px-5 sm:px-8">
         <div className="flex flex-col gap-3 border-t border-white/10 py-8 text-xs leading-relaxed text-white/45 md:flex-row md:items-center md:justify-between">
           <p>
-            © {new Date().getFullYear()} {site.legalName}. All rights reserved. App icons, screenshots, photos and guides may not be
-            reused without permission — see{" "}
+            © {new Date().getFullYear()} {site.legalName}. All rights reserved. The MEBS logo and app icons are protected brand
+            assets; any use without prior written permission is strictly prohibited.{" "}
             <Link href="/image-use" className="underline decoration-white/25 underline-offset-4 hover:text-white/80">
-              image use
+              Brand and image use
             </Link>
             .
           </p>

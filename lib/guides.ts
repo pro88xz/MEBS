@@ -828,5 +828,5 @@ export const guideImage = (guide: Guide) => {
   if (figure) return figure;
   const hero = appBySlug(guide.app)?.heroShot;
   if (hero) return hero;
-  return { src: "/mebs-og.png", width: 1200, height: 630, alt: guide.title };
+  return { src: "/images/og/mebs.png", width: 1200, height: 630, alt: guide.title };
 };

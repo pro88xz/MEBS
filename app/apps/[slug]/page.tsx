@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { AppIcon } from "@/components/AppIcon";
+import { AuthorByline } from "@/components/AuthorCard";
 import { BeamPadBand } from "@/components/BeamPadBand";
 import { PageHero } from "@/components/PageHero";
 import { PlayBadge } from "@/components/PlayBadge";
@@ -64,7 +65,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const app = liveAppBySlug(slug);
   if (!app) return {};
   const url = `${site.url}/apps/${app.slug}`;
-  const image = app.heroShot ?? { src: app.icon!, width: 512, height: 512, alt: `${app.shortName} app icon` };
+  const image = { src: `/images/og/${app.slug}.png`, width: 1200, height: 630, alt: `${app.name} — ${app.playShortDescription}` };
   return {
     title: { absolute: seoTitles[app.slug] ?? app.name },
     description: app.summary,
@@ -153,8 +154,8 @@ export default async function AppPage({ params }: Params) {
       >
         <div className="flex flex-wrap items-center gap-x-6 gap-y-4">
           <PlayBadge href={href} appName={app.shortName} />
-          <a href="#how-it-works" className="text-sm font-semibold text-white/80 underline decoration-white/30 underline-offset-4 hover:text-paper">
-            How it works
+          <a href={app.compatibilityTable ? "#compatibility" : "#how-it-works"} className="text-sm font-semibold text-white/80 underline decoration-white/30 underline-offset-4 hover:text-paper">
+            {app.compatibilityTable ? "Check your TV" : "How it works"}
           </a>
         </div>
         {app.pricing ? <p className="mt-6 max-w-[60ch] text-sm leading-relaxed text-white/55">{app.pricing}</p> : null}
@@ -214,6 +215,140 @@ export default async function AppPage({ params }: Params) {
           </section>
         ) : null}
 
+        {/* Use cases */}
+        {app.useCases?.length ? (
+          <section aria-labelledby="use-cases" className="bg-canvas py-16 md:py-24">
+            <Container>
+              <SectionHeading id="use-cases" eyebrow="Use cases" title={`What people use ${app.shortName} for`} />
+              <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                {app.useCases.map((useCase) => {
+                  const guide = useCase.guide ? guides.find((item) => item.slug === useCase.guide) : undefined;
+                  return (
+                    <div key={useCase.title} className="card flex flex-col p-6">
+                      <h3 className="text-lg font-bold leading-snug tracking-[-0.01em]">{useCase.title}</h3>
+                      <p className="mt-2 text-[0.9375rem] leading-relaxed text-muted">{useCase.text}</p>
+                      {guide ? (
+                        <Link href={`/guides/${guide.slug}`} className="mt-auto pt-5 text-sm font-semibold text-brand-strong hover:underline">
+                          Read the guide →
+                        </Link>
+                      ) : null}
+                    </div>
+                  );
+                })}
+              </div>
+            </Container>
+          </section>
+        ) : null}
+
+        {/* Compatibility */}
+        {app.compatibilityTable?.length ? (
+          <section id="compatibility" aria-labelledby="compatibility-heading" className="scroll-mt-20 py-16 md:py-24">
+            <Container>
+              <SectionHeading
+                id="compatibility-heading"
+                eyebrow="Compatibility"
+                title={`Which TVs and devices work with ${app.shortName}`}
+                lede="The device you connect to must accept a standard Bluetooth keyboard. Here is where each platform stands, and where its pairing menu lives."
+              />
+              <div className="mt-10 overflow-hidden rounded-2xl border border-line">
+                <table className="w-full border-collapse text-left text-[0.9375rem]">
+                  <caption className="sr-only">{app.shortName} compatibility by platform</caption>
+                  <thead className="hidden bg-canvas text-xs uppercase tracking-[0.1em] text-subtle md:table-header-group">
+                    <tr>
+                      <th scope="col" className="px-6 py-4 font-semibold">Platform</th>
+                      <th scope="col" className="px-6 py-4 font-semibold">Status</th>
+                      <th scope="col" className="px-6 py-4 font-semibold">Where to pair</th>
+                      <th scope="col" className="px-6 py-4 font-semibold">Notes</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-line">
+                    {app.compatibilityTable.map((row) => {
+                      const guide = row.guide ? guides.find((item) => item.slug === row.guide) : undefined;
+                      const chip =
+                        row.status === "works"
+                          ? { label: "Works", className: "bg-emerald-50 text-emerald-700" }
+                          : row.status === "limited"
+                            ? { label: "Depends on model", className: "bg-amber-50 text-amber-800" }
+                            : { label: "Not supported", className: "bg-rose-50 text-rose-700" };
+                      return (
+                        <tr key={row.platform} className="grid gap-2 px-5 py-5 align-top md:table-row md:p-0">
+                          <th scope="row" className="font-semibold md:px-6 md:py-5">
+                            {row.platform}
+                            <span className="mt-1 block text-sm font-normal text-muted">{row.examples}</span>
+                          </th>
+                          <td className="md:px-6 md:py-5">
+                            <span className={`chip whitespace-nowrap ${chip.className}`}>{chip.label}</span>
+                          </td>
+                          <td className="text-sm leading-relaxed text-[#33334a] md:px-6 md:py-5">{row.path ?? "—"}</td>
+                          <td className="text-sm leading-relaxed text-muted md:px-6 md:py-5">
+                            {row.note}
+                            {guide ? (
+                              <Link href={`/guides/${guide.slug}`} className="mt-2 block font-semibold text-brand-strong hover:underline">
+                                Step-by-step guide →
+                              </Link>
+                            ) : null}
+                          </td>
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
+              </div>
+            </Container>
+          </section>
+        ) : null}
+
+        {/* Developer explainer */}
+        {app.explainer ? (
+          <section aria-labelledby="explainer" className="hero-backdrop py-16 text-paper md:py-24">
+            <Container className="grid gap-10 lg:grid-cols-[minmax(0,0.75fr)_minmax(0,1.25fr)] lg:gap-16">
+              <div>
+                <p className="eyebrow eyebrow-dark">From the developer</p>
+                <h2 id="explainer" className="mt-3 text-3xl font-bold leading-[1.12] tracking-[-0.025em] md:text-[2.5rem]">{app.explainer.heading}</h2>
+                <div className="mt-8">
+                  <AuthorByline>{app.shortName} developer</AuthorByline>
+                </div>
+              </div>
+              <div className="space-y-5 text-lg leading-relaxed text-white/75">
+                {app.explainer.paragraphs.map((paragraph) => <p key={paragraph.slice(0, 48)}>{paragraph}</p>)}
+              </div>
+            </Container>
+          </section>
+        ) : null}
+
+        {/* Comparison */}
+        {app.comparison ? (
+          <section aria-labelledby="comparison" className="py-16 md:py-24">
+            <Container>
+              <SectionHeading id="comparison" eyebrow="Compare" title={`${app.shortName} and the other ways to type on a TV`} />
+              <div className="mt-10 overflow-x-auto rounded-2xl border border-line">
+                <table className="w-full min-w-[720px] border-collapse text-left text-[0.9375rem]">
+                  <thead className="bg-canvas">
+                    <tr>
+                      <th scope="col" className="w-[24%] px-5 py-4 text-xs font-semibold uppercase tracking-[0.1em] text-subtle"><span className="sr-only">Feature</span></th>
+                      {app.comparison.columns.map((column, index) => (
+                        <th key={column} scope="col" className={`px-5 py-4 font-semibold ${index === 0 ? "text-brand-strong" : "text-ink"}`}>{column}</th>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-line">
+                    {app.comparison.rows.map((row) => (
+                      <tr key={row.label}>
+                        <th scope="row" className="px-5 py-4 font-medium text-ink">{row.label}</th>
+                        {row.values.map((value, index) => (
+                          <td key={`${row.label}-${index}`} className={`px-5 py-4 leading-relaxed ${index === 0 ? "bg-brand-soft/50 font-semibold text-ink" : "text-muted"}`}>
+                            {value}
+                          </td>
+                        ))}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </Container>
+          </section>
+        ) : null}
+
         {/* Features */}
         {app.featureGroups?.length ? (
           <section aria-labelledby="features" className="border-t border-line py-16 md:py-24">
@@ -236,14 +371,39 @@ export default async function AppPage({ params }: Params) {
           </section>
         ) : null}
 
+        {/* Plans */}
+        {app.plans?.length ? (
+          <section aria-labelledby="plans" className="bg-canvas py-16 md:py-24">
+            <Container>
+              <SectionHeading id="plans" eyebrow="Pricing" title={`${app.shortName} Free and Pro`} lede={app.pricing} />
+              <div className="mt-10 grid gap-5 md:grid-cols-2">
+                {app.plans.map((plan) => (
+                  <div key={plan.name} className={`card flex flex-col p-6 md:p-8 ${plan.highlight ? "border-brand/30 ring-1 ring-brand/20" : ""}`}>
+                    <h3 className="text-xl font-bold tracking-[-0.015em]">{plan.name}</h3>
+                    <p className="mt-1 text-sm text-muted">{plan.price}</p>
+                    <ul className="mt-6 space-y-2.5 text-[0.9375rem] text-[#33334a]">
+                      {plan.items.map((item) => <Check key={item}>{item}</Check>)}
+                    </ul>
+                    <div className="mt-auto pt-8">
+                      <a href={href} target="_blank" rel="noopener" className={`btn w-full ${plan.highlight ? "btn-primary" : "btn-light"}`}>
+                        {plan.highlight ? `Get ${app.shortName} Pro in the app` : `Install ${app.shortName} free`}
+                      </a>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </Container>
+          </section>
+        ) : null}
+
         {/* Requirements */}
-        <section aria-labelledby="requirements" className="bg-canvas py-16 md:py-24">
+        <section aria-labelledby="requirements" className={`py-16 md:py-24 ${app.plans?.length ? "border-t border-line bg-paper" : "bg-canvas"}`}>
           <Container>
             <SectionHeading id="requirements" eyebrow="Requirements" title="Compatibility, price and languages" />
             <dl className="mt-10 grid gap-5 md:grid-cols-2">
               {[
                 ["Works with", app.compatibility],
-                ["Price", app.pricing],
+                ["Price", app.plans?.length ? undefined : app.pricing],
                 ["Platform", `${app.platform}. Built with ${app.stack}.`],
                 ["Languages", app.languages],
               ]

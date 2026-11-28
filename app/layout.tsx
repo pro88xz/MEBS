@@ -36,7 +36,7 @@ export const metadata: Metadata = {
     description,
     url: site.url,
     siteName: site.name,
-    images: [{ url: "/mebs-og.png", width: 1200, height: 630, alt: "MEBS — Mohameds Engineering and Build Studio" }],
+    images: [{ url: "/images/og/mebs.png", width: 1200, height: 630, alt: "MEBS — focused Android apps: BeamPad, Morpho, Search and Via" }],
     locale: "en_GB",
     type: "website",
   },
@@ -44,7 +44,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "MEBS — Android apps by Mohameds Engineering and Build Studio",
     description,
-    images: ["/mebs-og.png"],
+    images: ["/images/og/mebs.png"],
   },
 };
 

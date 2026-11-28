@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { GooglePlayLogo, ShieldCheck } from "@phosphor-icons/react/dist/ssr";
+import { ShieldCheck } from "@phosphor-icons/react/dist/ssr";
 import { CurveDivider } from "@/components/CurveDivider";
 import { PageHeader } from "@/components/PageHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { appBySlug, detailedApps, liveApps, playUrl } from "@/lib/apps";
 import { type LegalKind, legalDoc, legalLabels } from "@/lib/legal";
 import { site } from "@/lib/site";
+import { guides } from "@/lib/guides";
 
 type Params = { params: Promise<{ slug: string }> };
 
@@ -72,6 +73,7 @@ export default async function AppPage({ params }: Params) {
   const href = app.packageId ? playUrl(app.packageId, `app_${app.slug}`) : null;
   const appSteps = steps[app.slug] ?? [];
   const relatedApps = liveApps.filter((item) => item.slug !== app.slug && item.body.length > 0).slice(0, 3);
+  const relatedGuides = guides.filter((guide) => guide.app === app.slug);
 
   const schema = {
     "@context": "https://schema.org",
@@ -193,6 +195,22 @@ export default async function AppPage({ params }: Params) {
                   </details>
                 ))}
               </div>
+            </section>
+          ) : null}
+
+          {relatedGuides.length > 0 ? (
+            <section className="border-t border-ink/12 py-12">
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-graphite">Practical resources</p>
+              <h2 className="mt-3 font-display text-2xl font-bold tracking-tight md:text-3xl">Guides related to {app.name}</h2>
+              <div className="mt-6 grid gap-6 sm:grid-cols-2">
+                {relatedGuides.map((guide) => (
+                  <Link key={guide.slug} href={"/guides/" + guide.slug} className="border-t border-ink/20 py-5 hover:border-ink">
+                    <span className="font-semibold leading-snug hover:underline">{guide.title}</span>
+                    <p className="mt-2 text-sm leading-relaxed text-graphite">{guide.excerpt}</p>
+                  </Link>
+                ))}
+              </div>
+              <Link href="/guides" className="mt-5 inline-flex text-sm font-semibold underline underline-offset-4">Browse all guides</Link>
             </section>
           ) : null}
 

@@ -541,10 +541,32 @@ export const apps: App[] = [
 ];
 
 /**
+ * Apps whose links go through WASSCE Tutor's tracking link instead of straight
+ * to Google Play. It counts each click in WASSCE Tutor's Admin -> App clicks
+ * (source "MEBS website", page = where the link is on this site, button = the
+ * kind of link), then opens the Play listing with the same tags in its install
+ * referrer: utm_source mebs_site, utm_campaign the placement, utm_content the
+ * kind of link. So Play Console keeps reporting this site as mebs_site.
+ */
+const TRACKED: Record<string, string> = {
+  "com.devbangs.beampad": "https://wasscetutor.com/go/beampad",
+};
+
+/** A tag the tracking link accepts: lowercase letters, digits, "-" and "_", at most `max` long. */
+const trackingTag = (value: string, max: number) =>
+  value.toLowerCase().replace(/[^a-z0-9_-]+/g, "_").slice(0, max) || "unknown";
+
+/**
  * Google Play link with an install referrer, so installs from the site show up
- * separately in Play Console (Acquisition → Third-party referrals).
+ * separately in Play Console (Acquisition → Third-party referrals). For an app
+ * in TRACKED, the link goes through its tracking link first (see above).
  */
 export const playUrl = (packageId: string, campaign = "app_page", medium = "website") => {
+  const tracked = TRACKED[packageId];
+  if (tracked) {
+    const query = new URLSearchParams({ s: "mebs_site", pg: trackingTag(campaign, 60), p: trackingTag(medium, 40) });
+    return `${tracked}?${query.toString()}`;
+  }
   const referrer = new URLSearchParams({
     utm_source: "mebs_site",
     utm_medium: medium,
@@ -553,7 +575,7 @@ export const playUrl = (packageId: string, campaign = "app_page", medium = "webs
   return `https://play.google.com/store/apps/details?id=${packageId}&referrer=${encodeURIComponent(referrer.toString())}`;
 };
 
-/** Plain listing URL, for structured data and "see the listing" links. */
+/** Plain listing URL, for structured data (schema.org installUrl and sameAs name the real listing). */
 export const listingUrl = (packageId: string) => `https://play.google.com/store/apps/details?id=${packageId}`;
 
 /** Apps that are public: live on Google Play, with a page on this site. */

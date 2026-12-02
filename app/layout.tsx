@@ -63,7 +63,7 @@ const siteSchema = {
       "@id": `${site.url}/#website`,
       url: site.url,
       name: site.name,
-      alternateName: site.legalName,
+      alternateName: [site.legalName, site.playDeveloper, "mebs.app"],
       publisher: { "@id": `${site.url}/#organization` },
       inLanguage: "en",
     },

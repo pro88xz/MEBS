@@ -8,7 +8,7 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { Container, ImageLicenses, JsonLd } from "@/components/ui";
 import { liveApps } from "@/lib/apps";
 import { guides } from "@/lib/guides";
-import { founder, personSchema, site } from "@/lib/site";
+import { SITE_UPDATED, founder, personSchema, site } from "@/lib/site";
 
 const title = "About Mohamed Bangura and the MEBS studio";
 const description =
@@ -48,7 +48,7 @@ export default function AboutPage() {
     "@id": `${site.url}/about`,
     url: `${site.url}/about`,
     name: title,
-    dateModified: "2026-11-28",
+    dateModified: SITE_UPDATED,
     mainEntity: {
       ...personSchema,
       description: founder.shortBio,

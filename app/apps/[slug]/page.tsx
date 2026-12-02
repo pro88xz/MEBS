@@ -32,7 +32,7 @@ const schemaCategory: Record<string, string> = {
 
 const seoTitles: Record<string, string> = {
   beampad: "BeamPad: Use Your Phone as a TV Keyboard and Mouse",
-  morpho: "Morpho: PDF Compressor, Scanner and File Converter for Android",
+  morpho: "Morpho App: PDF Compressor, Scanner and Converter for Android",
   search: "Search: Private Web Browser with Ad Blocker for Android",
   via: "Via: Offline Music and Video Player for Android",
 };

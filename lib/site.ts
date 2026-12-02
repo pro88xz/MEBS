@@ -6,6 +6,13 @@ const configuredSiteUrl = process.env.NEXT_PUBLIC_SITE_URL?.trim();
 
 const url = (configuredSiteUrl || "https://mebs.app").replace(/\/$/, "");
 
+/**
+ * Last substantive update to the site's static pages (home, about, legal).
+ * Full ISO 8601 date-time with a time zone: Google rejects a bare date in
+ * ProfilePage dateModified ("Invalid datetime value"). Bump it when those pages change.
+ */
+export const SITE_UPDATED = "2026-12-02T00:00:00+00:00";
+
 export const site = {
   name: "MEBS",
   legalName: "Mohameds Engineering and Build Studio",

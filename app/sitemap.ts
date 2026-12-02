@@ -2,10 +2,9 @@ import type { MetadataRoute } from "next";
 import { liveApps } from "@/lib/apps";
 import { guides } from "@/lib/guides";
 import { type LegalKind, legalSlugs } from "@/lib/legal";
-import { founder, site } from "@/lib/site";
+import { SITE_UPDATED as SITE_UPDATED_ISO, founder, site } from "@/lib/site";
 
-/** Last substantive update to the site's static pages. */
-const SITE_UPDATED = new Date("2026-11-28T00:00:00.000Z");
+const SITE_UPDATED = new Date(SITE_UPDATED_ISO);
 
 const abs = (path: string) => `${site.url}${path}`;
 

@@ -82,7 +82,7 @@ export default function Home() {
             <div className="mebs-rise">
               <p className="eyebrow eyebrow-dark">Independent Android studio · Freetown, Sierra Leone</p>
               <h1 className="mt-5 text-[2.6rem] font-bold leading-[1.04] tracking-[-0.035em] text-balance md:text-6xl">
-                Focused Android apps, built and supported by one studio.
+                {site.name}: focused Android apps, built and supported by one studio.
               </h1>
               <p className="mt-6 max-w-[54ch] text-lg leading-relaxed text-white/70 md:text-xl md:leading-relaxed">
                 {site.name} makes BeamPad, Morpho, Search and Via — four apps on Google Play that each do one job properly,

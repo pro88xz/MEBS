@@ -51,87 +51,9 @@ export const sectionId = (heading: string) =>
 
 export const guides: Guide[] = [
   {
-    slug: "use-phone-as-keyboard-fire-tv-stick",
-    title: "Can You Use Your Android Phone as a Keyboard for a Fire TV Stick?",
-    description: "Find out whether a Fire TV Stick accepts Bluetooth keyboard input, how to check your exact model, and when BeamPad or Amazon's Fire TV mobile app is the right option.",
-    excerpt: "A Fire TV Stick's Bluetooth capability does not automatically mean it accepts Bluetooth keyboards. Check the exact model before relying on a phone-based keyboard.",
-    publishedAt: "2026-11-28",
-    updatedAt: "2026-11-28",
-    readingMinutes: 6,
-    app: "beampad",
-    keyPoints: [
-      "On Fire TV devices that accept Bluetooth keyboards, pair BeamPad under Settings › Controllers & Bluetooth Devices › Other Bluetooth Devices.",
-      "Keyboard support varies by Fire TV generation, so check your exact model under Settings › My Fire TV › About before you start.",
-      "BeamPad connects over Bluetooth, so the Fire TV does not need to be on Wi-Fi. Amazon's own Fire TV app does need the same Wi-Fi network.",
-      "You need the Fire TV remote once, to open the pairing menu."
-    ],
-    figures: [
-      {
-            "after": 2,
-            "src": "/images/guides/fire-tv-bluetooth-keyboard-pairing-path.webp",
-            "width": 1600,
-            "height": 614,
-            "alt": "Fire TV menu path for pairing a Bluetooth keyboard: Settings, Controllers & Bluetooth Devices, Other Bluetooth Devices, Add Bluetooth Devices",
-            "caption": "On Fire TV, keyboards are added under Other Bluetooth Devices — not the Alexa remote or game-controller menus."
-      },
-      {
-            "after": 2,
-            "src": "/images/apps/beampad/beampad-keyboard.webp",
-            "width": 720,
-            "height": 1280,
-            "alt": "BeamPad keyboard screen on Android with a text box and Ctrl, Alt, Esc, Tab and arrow keys",
-            "caption": "Once paired, type in BeamPad's text box with your phone's own keyboard; the Fire TV receives ordinary keystrokes."
-      }
-    ],
-    references: [
-      { label: "Amazon: Which Fire TV Device Do I Have? (Bluetooth compatibility by model)", url: "https://www.amazon.com/gp/help/customer/display.html?nodeId=201640900" },
-      { label: "Amazon: Use Your Mobile Device like a Fire TV Remote", url: "https://www.amazon.com/gp/help/customer/display.html?nodeId=GGKS6F6YNYGHK6YG" }
-    ],
-    sections: [
-      { heading: "The short answer: check your exact Fire TV model first", paragraphs: [
-        "Some Fire TV products accept Bluetooth keyboards, but you should not assume that every Fire TV Stick does. Amazon publishes Bluetooth compatibility information by device model and generation. In that table, some Fire TV Cube and older Fire TV models explicitly list keyboards and computer mice, while many Fire TV Stick entries describe speakers, headphones and game controllers without explicitly confirming keyboard support.",
-        "That distinction matters. Bluetooth audio support is not the same as Bluetooth Human Interface Device (HID) keyboard support. Before installing a phone keyboard app, identify your Fire TV Stick model and check that Amazon explicitly documents keyboard input for it. If keyboard support is not listed, treat compatibility as unconfirmed rather than assuming it will work."
-      ]},
-      { heading: "Find your Fire TV Stick model", steps: [
-        "On Fire TV, open Settings from the home screen.",
-        "Go to My Fire TV or Device & Software, then open About. The exact labels can vary by software version and device.",
-        "Record the device name and model information shown on the screen.",
-        "Compare that exact model and generation with Amazon's official Fire TV device compatibility table linked in the sources below.",
-        "Look specifically for the words keyboards or computer mouse under compatible Bluetooth devices. A generic Bluetooth version number or a mention of headphones is not proof of keyboard support."
-      ]},
-      { heading: "If your model explicitly supports Bluetooth keyboards", paragraphs: [
-        "If Amazon's documentation or the device manufacturer confirms Bluetooth keyboard input for your exact model, a phone app that presents a standard Bluetooth HID keyboard may be usable. BeamPad is designed to present keyboard and pointer input from an Android phone over Bluetooth.",
-        "The pairing menus and labels vary by Fire TV model and software version. Use the device's documented Bluetooth accessory or input-device pairing process. Put BeamPad into its connection flow, select it only if it appears as an available input device, and complete the on-screen pairing confirmation.",
-        "After pairing, open a search box or another text field and test typing. Do not infer support from successful pairing of Bluetooth headphones or a game controller."
-      ]},
-      { heading: "If keyboard support is not confirmed", paragraphs: [
-        "Do not spend time repeatedly pairing BeamPad if your Fire TV Stick model does not document Bluetooth keyboard support. BeamPad cannot add a Bluetooth HID capability that the streaming device does not expose.",
-        "Amazon provides an official Fire TV mobile app with an on-screen navigation interface and keyboard. Amazon's setup instructions require the phone and Fire TV device to be connected to the same Wi-Fi network, and the app requires its own setup and account sign-in. This is a network-based remote, not a Bluetooth keyboard, so it is not a substitute when the Fire TV has not yet joined the network."
-      ]},
-      { heading: "How to use the official Fire TV phone app", steps: [
-        "Install the Amazon Fire TV app from Google Play on your Android phone.",
-        "Connect the phone to the same Wi-Fi network as the Fire TV device.",
-        "Open the app and sign in to the Amazon account requested by the app.",
-        "Select the remote icon and choose the Fire TV device. If it is not already configured, follow the app's Set Up New Fire TV prompts.",
-        "Use the app's on-screen navigation and keyboard to control the selected device."
-      ]},
-      { heading: "Why the two methods are different", bullets: [
-        "BeamPad: presents Bluetooth keyboard and pointer input from the Android phone. The Fire TV device itself must support Bluetooth keyboard input.",
-        "Amazon Fire TV app: controls a configured Fire TV over the local Wi-Fi network. Amazon requires the phone and Fire TV to be on the same Wi-Fi network.",
-        "Neither method should be described as universal across every Fire TV Stick model or setup state."
-      ]},
-      { heading: "Frequently asked questions", bullets: [
-        "Does every Fire TV Stick support Bluetooth keyboards? No. Check Amazon's compatibility information for the exact model and generation; Bluetooth audio support alone is not enough.",
-        "Can BeamPad make an unsupported Fire TV Stick accept a keyboard? No. The Fire TV device must already support Bluetooth HID keyboard input.",
-        "Can I use Amazon's Fire TV app without Wi-Fi? Amazon's setup instructions require the phone and Fire TV to be on the same Wi-Fi network.",
-        "Will the Amazon app work before the Fire TV is connected to my network? The documented setup requires the same Wi-Fi network, so it is not a solution for entering the initial network password before the Fire TV joins that network.",
-        "What should I do if the model information is unclear? Check the device's exact model number with Amazon support before relying on Bluetooth keyboard compatibility."
-      ]}
-    ]
-  },
-  {
     slug: "type-wifi-password-on-smart-tv",
     title: "How to Type a Wi-Fi Password on a Smart TV From Your Phone",
+    seoTitle: "Enter a Wi-Fi Password on a Smart TV From Your Phone",
     description: "Enter a long Wi-Fi password on a compatible smart TV using your Android phone as a Bluetooth keyboard. Learn what you need, how pairing works and when a TV remote is still required.",
     excerpt: "Skip the TV's on-screen letter-by-letter keyboard. On a TV that accepts Bluetooth keyboard input, BeamPad lets you type the Wi-Fi password from your Android phone without a shared Wi-Fi connection.",
     publishedAt: "2026-11-28",
@@ -335,6 +257,161 @@ export const guides: Guide[] = [
           "Does it work with Roku? No. Roku players and Roku TVs do not accept Bluetooth keyboards."
         ]
       }
+    ]
+  },
+  {
+    slug: "use-the-keyboard-on-your-mobile-device-android-tv",
+    title: "What “Use the Keyboard on Your Mobile Device” Means on Android TV and Google TV",
+    seoTitle: "“Use the Keyboard on Your Mobile Device” on Android TV",
+    description: "Seeing “Use the keyboard on your mobile device” on Android TV, Google TV or Chromecast? Why it appears, how to type from your phone, and how to get the TV keyboard back.",
+    excerpt: "The message appears when the TV's current keyboard is one that waits for text from a phone instead of drawing letters on screen. Answer it from your phone — over Wi-Fi with Google's app, or over Bluetooth with no network at all — or switch the TV back to its own keyboard.",
+    publishedAt: "2026-12-02",
+    updatedAt: "2026-12-02",
+    readingMinutes: 6,
+    app: "beampad",
+    keyPoints: [
+      "The TV's current keyboard is set to a remote keyboard that expects text from a phone, so the on-screen letter grid does not appear. Sony documents exactly this cause on its Android TVs.",
+      "To get the TV's own keyboard back: Settings › System or Device Preferences › Keyboard › Current keyboard, then choose Gboard — or Leanback Keyboard on older Android TV models.",
+      "To type from your phone over Wi-Fi: pair the Google TV app with the TV. Google requires the phone and TV to be on the same Wi-Fi network.",
+      "To type from your phone without Wi-Fi: pair BeamPad over Bluetooth, on TVs that accept Bluetooth keyboards. It also works on the TV's Wi-Fi password screen."
+    ],
+    figures: [
+      {
+        after: 3,
+        src: "/images/apps/beampad/beampad-keyboard.webp",
+        width: 720,
+        height: 1280,
+        alt: "BeamPad keyboard screen on Android with a text box and Ctrl, Alt, Esc, Tab and arrow keys",
+        caption: "Over Bluetooth, BeamPad's text box uses your phone's own keyboard and the TV receives ordinary keystrokes."
+      }
+    ],
+    references: [
+      { label: "Sony Support: the keyboard does not appear, or “Use the keyboard on the mobile device” is shown (Android TV)", url: "https://www.sony.ca/en/electronics/support/televisions-projectors-home-cinema-projectors/articles/00229037" },
+      { label: "Android Developers: the on-screen keyboard on Android TV (Gboard)", url: "https://developer.android.com/training/tv/get-started/onscreen-keyboard" },
+      { label: "Google Chromecast Help: Use your phone as the remote for your Chromecast or Google TV Streamer", url: "https://support.google.com/chromecast/answer/11221499?hl=en" },
+      { label: "Google TV Help: Fix problems with the Google TV virtual remote", url: "https://support.google.com/googletv/answer/15766805" },
+      { label: "Google TV Help: Connect Bluetooth devices to Google TV", url: "https://support.google.com/googletv/answer/10049908?hl=en" }
+    ],
+    sections: [
+      { heading: "What the message means", paragraphs: [
+        "Android TV and Google TV open an on-screen keyboard whenever you select a text box. Normally that is Gboard, the keyboard Google ships for Android TV. A TV can have other keyboards installed too, including ones that draw nothing on screen and instead wait for text sent from an app on a phone.",
+        "When one of those remote keyboards is the TV's current keyboard, selecting a search box shows a message such as “Use the keyboard on your mobile device” instead of the letter grid. Sony documents this on its Android TVs: the keyboard does not appear, or the message is shown, when Virtual Remote Keyboard is set as the main keyboard. The fix Sony gives is to change the current keyboard. The exact wording and the name of the remote keyboard can differ between manufacturers and software versions.",
+        "Nothing is broken. You can either answer the message by typing from a phone, or switch the TV back to its own on-screen keyboard. The three options below cover both."
+      ]},
+      { heading: "Option 1: switch back to the TV's on-screen keyboard", steps: [
+        "Open Settings from the TV's home screen with the remote.",
+        "Open System, then Keyboard. On some TVs Keyboard is under Device Preferences instead; on Sony's Android 6.0 TVs it is under System Preferences.",
+        "Select Current keyboard.",
+        "Choose Gboard. On older Android TV models that do not list Gboard, choose Leanback Keyboard.",
+        "Go back to the search box and select it again. The on-screen keyboard should now open."
+      ], note: "If Gboard is missing from the list, look for Manage keyboards in the same menu and turn it on first. Menu labels vary by manufacturer and software version. Sony also advises updating the TV's software, which makes the standard keyboard the default on its models." },
+      { heading: "Option 2: type from your phone with the Google TV app (needs Wi-Fi)", steps: [
+        "Install the Google TV app on your phone, or open the Google Home app if you already use it with this TV.",
+        "Connect the phone to the same Wi-Fi network as the TV. Google requires this for its phone remote.",
+        "In the Google TV app, tap Connect TV near the bottom right and select your TV.",
+        "Enter the code shown on the TV screen and tap Pair.",
+        "Select the text box on the TV and use the remote's keyboard to type with your phone's own keyboard."
+      ], paragraphs: [
+        "Google's phone remote, in the Google TV app or the Google Home app, includes typing on the TV with your phone's keyboard. Its limit is the network: if the TV is not on Wi-Fi yet — for example, the text box in front of you is the Wi-Fi password field — or the phone is on a different network, the app cannot find the TV. Google's own troubleshooting starts by checking that both are on the same Wi-Fi."
+      ]},
+      { heading: "Option 3: type from your phone over Bluetooth (no Wi-Fi)", paragraphs: [
+        "BeamPad turns an Android phone into a Bluetooth keyboard and trackpad. The TV sees an ordinary Bluetooth keyboard, so no Wi-Fi network, account or TV app is involved. That makes it the option that still works when the TV is offline, including on the TV's own Wi-Fi password screen.",
+        "Pair it once from the TV's accessories menu — on Google TV, Settings › Remote & Accessories › Pair remote or accessory — and select your phone when it appears. Then select the text box on the TV and type in BeamPad's text box with your usual phone keyboard: autocorrect, swipe and voice typing all work.",
+        "This needs a TV that accepts Bluetooth keyboards. Google TV and Android TV devices generally do; check your model's manual if you are not sure. If the TV pairs but your typing does not appear in the text box, switch the current keyboard back to Gboard with option 1 and try again."
+      ]},
+      { heading: "Which option to use", bullets: [
+        "You only want the TV's letter grid back: option 1.",
+        "The TV is already on Wi-Fi and you want to type with your phone: option 2 or option 3.",
+        "The TV is not online yet, or the phone and TV are on different networks: option 3.",
+        "You use an iPhone: option 1 or option 2. BeamPad is an Android app."
+      ]},
+      { heading: "Frequently asked questions", bullets: [
+        "Why did my TV stop showing its keyboard? Usually because a remote keyboard was selected as the TV's current keyboard, for example while setting up a phone keyboard app. On its Android TVs, Sony says updating to the latest software makes the standard keyboard the default again.",
+        "Does this apply to Chromecast with Google TV? Yes. It runs Google TV, so the keyboard setting and both phone options apply to it.",
+        "Do the phone and TV need the same Wi-Fi to type from the phone? For the Google TV app, yes. For a Bluetooth keyboard such as BeamPad, no.",
+        "Can I use an iPhone? Yes, with the Google TV app. Google lists iOS 14.0 or later. BeamPad needs an Android phone.",
+        "Is it safe to switch the keyboard back to Gboard? Yes. Gboard is the keyboard Google provides for Android TV, and you can change the current keyboard again from the same menu at any time."
+      ]}
+    ]
+  },
+  {
+    slug: "use-phone-as-keyboard-fire-tv-stick",
+    title: "Can You Use Your Android Phone as a Keyboard for a Fire TV Stick?",
+    seoTitle: "Use Your Phone as a Keyboard for a Fire TV Stick",
+    description: "Find out whether a Fire TV Stick accepts Bluetooth keyboard input, how to check your exact model, and when BeamPad or Amazon's Fire TV mobile app is the right option.",
+    excerpt: "A Fire TV Stick's Bluetooth capability does not automatically mean it accepts Bluetooth keyboards. Check the exact model before relying on a phone-based keyboard.",
+    publishedAt: "2026-11-28",
+    updatedAt: "2026-11-28",
+    readingMinutes: 6,
+    app: "beampad",
+    keyPoints: [
+      "On Fire TV devices that accept Bluetooth keyboards, pair BeamPad under Settings › Controllers & Bluetooth Devices › Other Bluetooth Devices.",
+      "Keyboard support varies by Fire TV generation, so check your exact model under Settings › My Fire TV › About before you start.",
+      "BeamPad connects over Bluetooth, so the Fire TV does not need to be on Wi-Fi. Amazon's own Fire TV app does need the same Wi-Fi network.",
+      "You need the Fire TV remote once, to open the pairing menu."
+    ],
+    figures: [
+      {
+            "after": 2,
+            "src": "/images/guides/fire-tv-bluetooth-keyboard-pairing-path.webp",
+            "width": 1600,
+            "height": 614,
+            "alt": "Fire TV menu path for pairing a Bluetooth keyboard: Settings, Controllers & Bluetooth Devices, Other Bluetooth Devices, Add Bluetooth Devices",
+            "caption": "On Fire TV, keyboards are added under Other Bluetooth Devices — not the Alexa remote or game-controller menus."
+      },
+      {
+            "after": 2,
+            "src": "/images/apps/beampad/beampad-keyboard.webp",
+            "width": 720,
+            "height": 1280,
+            "alt": "BeamPad keyboard screen on Android with a text box and Ctrl, Alt, Esc, Tab and arrow keys",
+            "caption": "Once paired, type in BeamPad's text box with your phone's own keyboard; the Fire TV receives ordinary keystrokes."
+      }
+    ],
+    references: [
+      { label: "Amazon: Which Fire TV Device Do I Have? (Bluetooth compatibility by model)", url: "https://www.amazon.com/gp/help/customer/display.html?nodeId=201640900" },
+      { label: "Amazon: Use Your Mobile Device like a Fire TV Remote", url: "https://www.amazon.com/gp/help/customer/display.html?nodeId=GGKS6F6YNYGHK6YG" }
+    ],
+    sections: [
+      { heading: "The short answer: check your exact Fire TV model first", paragraphs: [
+        "Some Fire TV products accept Bluetooth keyboards, but you should not assume that every Fire TV Stick does. Amazon publishes Bluetooth compatibility information by device model and generation. In that table, some Fire TV Cube and older Fire TV models explicitly list keyboards and computer mice, while many Fire TV Stick entries describe speakers, headphones and game controllers without explicitly confirming keyboard support.",
+        "That distinction matters. Bluetooth audio support is not the same as Bluetooth Human Interface Device (HID) keyboard support. Before installing a phone keyboard app, identify your Fire TV Stick model and check that Amazon explicitly documents keyboard input for it. If keyboard support is not listed, treat compatibility as unconfirmed rather than assuming it will work."
+      ]},
+      { heading: "Find your Fire TV Stick model", steps: [
+        "On Fire TV, open Settings from the home screen.",
+        "Go to My Fire TV or Device & Software, then open About. The exact labels can vary by software version and device.",
+        "Record the device name and model information shown on the screen.",
+        "Compare that exact model and generation with Amazon's official Fire TV device compatibility table linked in the sources below.",
+        "Look specifically for the words keyboards or computer mouse under compatible Bluetooth devices. A generic Bluetooth version number or a mention of headphones is not proof of keyboard support."
+      ]},
+      { heading: "If your model explicitly supports Bluetooth keyboards", paragraphs: [
+        "If Amazon's documentation or the device manufacturer confirms Bluetooth keyboard input for your exact model, a phone app that presents a standard Bluetooth HID keyboard may be usable. BeamPad is designed to present keyboard and pointer input from an Android phone over Bluetooth.",
+        "The pairing menus and labels vary by Fire TV model and software version. Use the device's documented Bluetooth accessory or input-device pairing process. Put BeamPad into its connection flow, select it only if it appears as an available input device, and complete the on-screen pairing confirmation.",
+        "After pairing, open a search box or another text field and test typing. Do not infer support from successful pairing of Bluetooth headphones or a game controller."
+      ]},
+      { heading: "If keyboard support is not confirmed", paragraphs: [
+        "Do not spend time repeatedly pairing BeamPad if your Fire TV Stick model does not document Bluetooth keyboard support. BeamPad cannot add a Bluetooth HID capability that the streaming device does not expose.",
+        "Amazon provides an official Fire TV mobile app with an on-screen navigation interface and keyboard. Amazon's setup instructions require the phone and Fire TV device to be connected to the same Wi-Fi network, and the app requires its own setup and account sign-in. This is a network-based remote, not a Bluetooth keyboard, so it is not a substitute when the Fire TV has not yet joined the network."
+      ]},
+      { heading: "How to use the official Fire TV phone app", steps: [
+        "Install the Amazon Fire TV app from Google Play on your Android phone.",
+        "Connect the phone to the same Wi-Fi network as the Fire TV device.",
+        "Open the app and sign in to the Amazon account requested by the app.",
+        "Select the remote icon and choose the Fire TV device. If it is not already configured, follow the app's Set Up New Fire TV prompts.",
+        "Use the app's on-screen navigation and keyboard to control the selected device."
+      ]},
+      { heading: "Why the two methods are different", bullets: [
+        "BeamPad: presents Bluetooth keyboard and pointer input from the Android phone. The Fire TV device itself must support Bluetooth keyboard input.",
+        "Amazon Fire TV app: controls a configured Fire TV over the local Wi-Fi network. Amazon requires the phone and Fire TV to be on the same Wi-Fi network.",
+        "Neither method should be described as universal across every Fire TV Stick model or setup state."
+      ]},
+      { heading: "Frequently asked questions", bullets: [
+        "Does every Fire TV Stick support Bluetooth keyboards? No. Check Amazon's compatibility information for the exact model and generation; Bluetooth audio support alone is not enough.",
+        "Can BeamPad make an unsupported Fire TV Stick accept a keyboard? No. The Fire TV device must already support Bluetooth HID keyboard input.",
+        "Can I use Amazon's Fire TV app without Wi-Fi? Amazon's setup instructions require the phone and Fire TV to be on the same Wi-Fi network.",
+        "Will the Amazon app work before the Fire TV is connected to my network? The documented setup requires the same Wi-Fi network, so it is not a solution for entering the initial network password before the Fire TV joins that network.",
+        "What should I do if the model information is unclear? Check the device's exact model number with Amazon support before relying on Bluetooth keyboard compatibility."
+      ]}
     ]
   },
   {
@@ -731,6 +808,7 @@ export const guides: Guide[] = [
   {
     "slug": "use-a-sleep-timer-for-audiobooks-on-android",
     "title": "How to Use a Sleep Timer for Audiobooks and Podcasts on Android",
+    "seoTitle": "Sleep Timer for Audiobooks and Podcasts on Android",
     "description": "Fall asleep to an audiobook or podcast without losing your place: set a sleep timer that fades out or stops at the end of a track in Via, and resume exactly where you stopped.",
     "excerpt": "The worst part of listening in bed is waking up three chapters later. A sleep timer plus a remembered position fixes both — here is how to set it up in Via.",
     "publishedAt": "2026-11-28",
@@ -806,6 +884,7 @@ export const guides: Guide[] = [
   {
     slug: "use-phone-as-keyboard-mouse-android-tv",
     title: "How to Use Your Android Phone as a Keyboard and Mouse for Android TV or Google TV",
+    seoTitle: "Use Your Phone as a Keyboard and Mouse for Android TV",
     description: "Pair a phone-based Bluetooth keyboard and trackpad with a compatible Android TV or Google TV device, understand the setup steps, and check keyboard and pointer support before relying on it.",
     excerpt: "Use your phone for text entry and pointer control on a compatible Android TV or Google TV device. The exact Bluetooth input support and pointer behaviour depend on the TV or streaming device.",
     publishedAt: "2026-11-28",
@@ -890,6 +969,7 @@ export const guides: Guide[] = [
   {
     slug: "pair-bluetooth-keyboard-samsung-smart-tv",
     title: "How to Pair a Bluetooth Keyboard with a Samsung Smart TV",
+    seoTitle: "Connect a Bluetooth Keyboard to a Samsung Smart TV",
     description: "Check whether your Samsung TV supports Bluetooth keyboards, find its input-device settings, pair a keyboard or BeamPad, and troubleshoot connection problems by model.",
     excerpt: "Samsung TV menus and Bluetooth input support vary by model and year. Check your exact TV before relying on a Bluetooth keyboard or phone-based input.",
     publishedAt: "2026-11-28",
@@ -1040,6 +1120,7 @@ export const guides: Guide[] = [
   {
     slug: "control-smart-tv-from-phone-without-remote",
     title: "How to Control a Smart TV from Your Phone When the Remote Is Lost",
+    seoTitle: "Control a TV From Your Phone Without a Remote or Wi-Fi",
     description: "Learn when a phone can replace a lost smart TV remote, how Google TV, Samsung and LG remote apps connect, and what to do when the TV is offline.",
     excerpt: "A phone can control many smart TVs, but the right method depends on the TV brand, whether the TV is on Wi-Fi, and whether your phone was paired with it before the remote went missing.",
     publishedAt: "2026-11-28",
@@ -1216,6 +1297,7 @@ export const guides: Guide[] = [
   {
     slug: "use-phone-as-presentation-clicker-and-mouse",
     title: "How to Use Your Android Phone as a Presentation Clicker and Mouse",
+    seoTitle: "Use Your Phone as a Presentation Clicker and Mouse",
     description: "Use an Android phone as a Bluetooth keyboard and trackpad for a compatible laptop or computer connected to a projector. Learn the pairing steps, slide controls and limitations.",
     excerpt: "When a laptop is connected to a projector, a Bluetooth keyboard can send presentation navigation keys and a mouse can control the pointer. BeamPad provides both from an Android phone, provided the computer supports Bluetooth keyboard and mouse input.",
     publishedAt: "2026-11-28",

@@ -117,9 +117,14 @@ export default function Home() {
                     <p className="text-xs text-white/55">Flagship app · Free on Google Play</p>
                   </div>
                 </div>
-                <Link href="/apps/beampad" className="btn btn-dark btn-sm">
-                  How it works
-                </Link>
+                <div className="flex flex-wrap items-center gap-2">
+                  <Link href="/apps/beampad/video" className="btn btn-dark btn-sm">
+                    Watch the video
+                  </Link>
+                  <Link href="/apps/beampad" className="btn btn-dark btn-sm">
+                    How it works
+                  </Link>
+                </div>
               </div>
             </div>
           </Container>

@@ -57,6 +57,22 @@ export type Comparison = {
   rows: { label: string; values: string[] }[];
 };
 
+export type AppVideo = {
+  youtubeId: string;
+  /** Title shown on the watch page and in VideoObject structured data. */
+  title: string;
+  /** One or two plain sentences: what the video shows. */
+  description: string;
+  /**
+   * Date the video was published on YouTube (YYYY-MM-DD), from YouTube Studio.
+   * Google will not index a video without it, so structured data and the
+   * video sitemap entry are only emitted once it is set. Never guess it.
+   */
+  uploadDate?: string;
+  /** Length as ISO 8601, e.g. "PT1M5S". Optional. */
+  duration?: string;
+};
+
 export type Plan = { name: string; price: string; items: string[]; highlight?: boolean };
 
 export type App = {
@@ -95,6 +111,8 @@ export type App = {
   useCases?: UseCase[];
   comparison?: Comparison;
   plans?: Plan[];
+  /** The promo video from the Play listing, hosted on YouTube. Gets its own watch page at /apps/<slug>/video. */
+  video?: AppVideo;
   /** A developer's explanation of how the app works and where its limits come from. */
   explainer?: { heading: string; paragraphs: string[] };
   platform: string;
@@ -131,19 +149,20 @@ export const apps: App[] = [
       caption: "Type into the TV's search box from your phone instead of steering a D-pad across a letter grid.",
     },
     shots: [
-      portrait("beampad", "keyboard", "BeamPad keyboard screen on Android with a text box and Ctrl, Alt, Esc, Tab and arrow keys", "Keyboard: use your phone's own keyboard, with autocorrect, swipe and voice typing."),
-      portrait("beampad", "tv-remote", "BeamPad TV remote screen with a D-pad, OK button, volume, channel, Back, Home and media buttons", "Remote: D-pad, OK, volume, channels, Home and Back."),
-      portrait("beampad", "snippets", "BeamPad snippets list with a saved home Wi-Fi password, a streaming login, links and an address, each with a Send button", "Snippets: send a saved Wi-Fi password or login to the TV in one tap."),
-      portrait("beampad", "trackpad", "BeamPad trackpad connected to an office PC, with left-click and right-click buttons", "Trackpad: tap to click, two fingers to scroll."),
-      portrait("beampad", "media-controls", "BeamPad media controls with play, pause, skip, rewind, forward and a volume slider", "Media: play, pause, skip and volume from the couch."),
-      portrait("beampad", "pc-keyboard", "BeamPad Pro full PC keyboard with F1 to F12, Ctrl, Win, Alt and copy, paste and undo shortcuts", "PC keyboard (Pro): F-keys, Ctrl, Alt and shortcuts."),
-      portrait("beampad", "presentation-remote", "BeamPad Pro presentation remote with a timer, previous and next slide buttons, black screen and laser pointer", "Presentation remote (Pro): next slide, pointer and a timer."),
+      portrait("beampad", "keyboard", "BeamPad keyboard screen with “cooking shows” typed in the search box, a microphone button, Live, Search, Paste and PC keys shortcuts, and Ctrl, Alt, Esc, Tab, arrow and Enter keys", "Keyboard: type searches, logins and Wi-Fi codes with your phone's own keyboard, voice included."),
+      portrait("beampad", "tv-remote", "BeamPad TV remote with a D-pad and OK button, volume and channel rockers, Back, Home and Menu keys and playback controls", "Remote: D-pad, volume, channels, Home and Back."),
+      portrait("beampad", "snippets", "BeamPad snippets list with a protected home Wi-Fi password, a Netflix email, a streaming login, a photo link and an address, each with a Send button", "Snippets: log in with one tap. Wi-Fi codes and passwords stay encrypted on your phone."),
+      portrait("beampad", "trackpad", "BeamPad trackpad connected to a living-room TV, with a Precision toggle and left-click and right-click buttons", "Trackpad: tap to click, two fingers to scroll, precision when you need it."),
+      portrait("beampad", "media-controls", "BeamPad media screen with a turn-to-seek jog dial, play and pause, previous and next, a volume slider, and tabs for TV & apps, YouTube, Netflix and VLC", "Media: a jog dial for scrubbing, with the right keys for TV, YouTube, Netflix and VLC."),
+      portrait("beampad", "pc-keyboard", "BeamPad Pro full PC keyboard with copy, paste, cut and undo shortcuts, F-keys, a QWERTY layout and Ctrl, Win, Alt, Esc, Home, End and Page Up and Down keys", "PC keyboard (Pro): F-keys, Ctrl, Alt, Win and shortcuts for computers and TVs."),
+      portrait("beampad", "presentation-remote", "BeamPad Pro presentation remote with a timer, large previous and next slide buttons, and Start, Black screen, Laser and End controls", "Presentation remote (Pro): next slide, a laser pointer, a black screen and a timer."),
+      portrait("beampad", "finishes", "The six BeamPad Pro finishes shown on the D-pad: Titanium, Champagne, Carbon, Obsidian, Midnight and Ceramic", "Finishes (Pro): every key, dial and D-pad follows the material you choose."),
     ],
     body: [
       "Typing on a TV with a remote means steering a cursor across an on-screen letter grid, one character at a time. A sixteen-character Wi-Fi password can take minutes and several attempts. BeamPad fixes that by turning your Android phone into a Bluetooth keyboard and trackpad, so the TV receives ordinary keystrokes and pointer movement the same way it would from a wireless keyboard.",
       "Because BeamPad connects over Bluetooth, the phone and TV do not need to share a Wi-Fi network, and nothing is installed on the TV. That is what makes it useful in the moment you need it most: entering the Wi-Fi password on a TV that is not online yet.",
-      "Beyond typing, BeamPad works as a full TV remote — D-pad, OK, Back, Home, volume and media keys — with a trackpad for browsers and apps that use a cursor. Saved snippets send a Wi-Fi password, email address or login with one tap; they are encrypted with a key held in your phone's secure hardware and excluded from cloud backups.",
-      "BeamPad Pro adds a Bluetooth gamepad for Android TV and PC, a full PC keyboard with F-keys and shortcuts, a presentation remote, macros, custom panels and more, and removes ads.",
+      "Beyond typing, BeamPad works as a full TV remote — D-pad, OK, Back, Home, volume and channel keys — with a media screen whose jog dial scrubs through video, keys set up for TV apps, YouTube, Netflix and VLC, and a trackpad for browsers and apps that use a cursor. Saved snippets send a Wi-Fi password, email address or login with one tap; they are encrypted with a key held in your phone's secure hardware and excluded from cloud backups.",
+      "BeamPad Pro adds a Bluetooth gamepad for Android TV and PC, a full PC keyboard with F-keys and shortcuts, a presentation remote, macros, custom panels and six finishes for the controls — Titanium, Champagne, Carbon, Obsidian, Midnight and Ceramic — and removes ads.",
     ],
     highlights: [
       "Phone becomes a Bluetooth keyboard, trackpad and TV remote",
@@ -169,6 +188,7 @@ export const apps: App[] = [
           "Directional pad, OK, Back and Home",
           "Volume, mute and channel controls where supported",
           "Play, pause, skip, search and number pad",
+          "Jog dial for scrubbing, with keys for TV apps, YouTube, Netflix and VLC",
           "Media controls from a widget, notification and Quick Settings tile where available",
         ],
       },
@@ -184,11 +204,13 @@ export const apps: App[] = [
         title: "BeamPad Pro",
         pro: true,
         items: [
-          "Bluetooth gamepad with two sticks, D-pad, A/B/X/Y, bumpers and analog triggers",
+          "Bluetooth gamepad with two sticks, D-pad, A/B/X/Y, bumpers, analog triggers and stick clicks",
+          "Full-screen gamepad, tilt control and letter or shape button labels",
           "PC keyboard with F1–F12, Ctrl, Alt and Windows shortcuts",
           "Presentation remote with next, back, pointer and black-screen controls",
           "Macros, custom panels, app launcher, air mouse and precision trackpad",
           "Live and voice typing, paste, gestures, device profiles and unlimited snippets",
+          "Six finishes for every key, dial and D-pad: Titanium, Champagne, Carbon, Obsidian, Midnight and Ceramic",
           "No ads",
         ],
       },
@@ -316,6 +338,12 @@ export const apps: App[] = [
         items: ["Everything in Free, with no ads", "Bluetooth gamepad for Android TV and PC", "PC keyboard: F1–F12, Ctrl, Alt and shortcuts", "Presentation remote with pointer and timer", "Macros, custom panels, app launcher and command palette", "Live and voice typing, paste, air mouse and precision trackpad", "Device profiles, gestures and unlimited snippets"],
       },
     ],
+    video: {
+      youtubeId: "EcLG3R3UzEg",
+      title: "BeamPad: a Bluetooth remote for smart TVs and PCs",
+      description:
+        "BeamPad's video from its Google Play listing, showing an Android phone used as a Bluetooth remote for a smart TV: D-pad, volume, channels, Home and Back, with nothing installed on the TV.",
+    },
     explainer: {
       heading: "Why some TVs accept BeamPad and others do not",
       paragraphs: [

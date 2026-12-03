@@ -7,6 +7,7 @@ import { BeamPadBand } from "@/components/BeamPadBand";
 import { PageHero } from "@/components/PageHero";
 import { PlayBadge } from "@/components/PlayBadge";
 import { Shot, ShotRail } from "@/components/Shot";
+import { VideoEmbed } from "@/components/VideoEmbed";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { Check, Container, ImageLicenses, JsonLd, SectionHeading } from "@/components/ui";
@@ -14,6 +15,7 @@ import { type App, listingUrl, liveAppBySlug, liveApps, playUrl } from "@/lib/ap
 import { guides, readingMinutes } from "@/lib/guides";
 import { type LegalKind, legalDoc, legalLabels } from "@/lib/legal";
 import { imageObject, site } from "@/lib/site";
+import { videoPagePath, videoThumbnail } from "@/lib/video";
 
 type Params = { params: Promise<{ slug: string }> };
 
@@ -184,6 +186,26 @@ export default async function AppPage({ params }: Params) {
             </div>
           </Container>
         </section>
+
+        {/* Video */}
+        {app.video ? (
+          <section aria-labelledby="video" className="border-t border-line py-16 md:py-24">
+            <Container className="grid items-center gap-10 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,0.7fr)] lg:gap-16">
+              <VideoEmbed video={app.video} poster={videoThumbnail(app)} />
+              <div>
+                <SectionHeading id="video" eyebrow="Video" title={`See ${app.shortName} in action`} lede={app.video.description} />
+                <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-4">
+                  <a href={playUrl(app.packageId, `app_${app.slug}_video`, "app_page")} target="_blank" rel="noopener" className="btn btn-primary">
+                    Get {app.shortName} — free
+                  </a>
+                  <Link href={videoPagePath(app)} className="text-sm font-semibold text-brand-strong hover:underline">
+                    Video page →
+                  </Link>
+                </div>
+              </div>
+            </Container>
+          </section>
+        ) : null}
 
         {/* Screenshots */}
         {app.shots?.length ? (

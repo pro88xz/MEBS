@@ -1121,17 +1121,18 @@ export const guides: Guide[] = [
     slug: "control-smart-tv-from-phone-without-remote",
     title: "How to Control a Smart TV from Your Phone When the Remote Is Lost",
     seoTitle: "Control a TV From Your Phone Without a Remote or Wi-Fi",
-    description: "Learn when a phone can replace a lost smart TV remote, how Google TV, Samsung and LG remote apps connect, and what to do when the TV is offline.",
-    excerpt: "A phone can control many smart TVs, but the right method depends on the TV brand, whether the TV is on Wi-Fi, and whether your phone was paired with it before the remote went missing.",
+    description: "Lost the TV remote? Use the TV maker's phone app if the TV is on Wi-Fi. With no Wi-Fi, a phone with an IR blaster, an earlier Bluetooth pairing or a hotspot the TV knows can still work.",
+    excerpt: "A phone can control many smart TVs, but the right method depends on the TV brand, whether the TV is on Wi-Fi, whether your phone has an infrared blaster, and whether it was paired with the TV before the remote went missing.",
     publishedAt: "2026-11-28",
-    updatedAt: "2026-11-28",
+    updatedAt: "2026-12-05",
     readingMinutes: 7,
     app: "beampad",
     keyPoints: [
       "If the TV is on Wi-Fi, use the TV maker's phone app: Google TV, Fire TV, SmartThings (Samsung), LG ThinQ or Roku.",
+      "No remote and no Wi-Fi: a phone with an infrared (IR) blaster controls the TV directly, power included, with no pairing and no network. Many Xiaomi, Redmi and POCO phones have one; recent Samsung Galaxy and Google Pixel phones do not.",
       "If BeamPad was paired before the remote went missing, its remote screen gives you D-pad, OK, Back, Home and volume over Bluetooth on compatible TVs.",
-      "If the TV is offline and nothing is paired, use the TV's own buttons or a replacement remote — no phone app can pair without a way into the TV's menu.",
-      "Check the remote's batteries first; dead batteries are the most common cause."
+      "If the TV remembers a Wi-Fi network, a phone hotspot with exactly the same name and password brings it back online, and the maker's app works again from a second phone.",
+      "With none of these, use the TV's own buttons, a universal remote or a replacement remote. A phone cannot pair with a TV for the first time without a way into the TV's menus."
     ],
     figures: [
       {
@@ -1175,12 +1176,14 @@ export const guides: Guide[] = [
         "Follow the pairing request. Some TVs show a PIN or confirmation prompt on screen; if so, you need a working way to interact with the TV to approve it.",
         "Once connected, test navigation, Back, Home, volume and text entry. The controls available vary by TV, app, region and software version."
       ]},
-      { heading: "What if the TV is not connected to Wi-Fi?", paragraphs: [
-        "This is the main limitation of network-based remote apps. If the TV is disconnected from Wi-Fi, has been reset, has moved to a new router, or needs a network password entered before it can connect, the phone app may not discover or control it. The phone cannot normally configure the TV's network simply by being connected to the router itself.",
-        "Use the TV's physical buttons for any basic controls they provide, borrow or replace a compatible remote, or use a wired USB keyboard or other input device only if the TV supports it and you can access the required setup screens. A USB keyboard may help with text entry but is not a guaranteed substitute for all remote functions.",
-        "Some Android phones include an infrared (IR) transmitter. If yours does, a reputable IR remote app may control compatible TV models without Wi-Fi, but the phone must physically have IR hardware and the app must support the TV's IR command set. Most phones do not include an IR transmitter; installing an app cannot add one.",
-        "A phone hotspot is not an automatic fix. A TV that is not yet configured for that hotspot still needs a way to select the network and enter its password. A hotspot can help only when the TV can already join it or can be configured through another working control method."
-      ]},
+      { heading: "How to control the TV with no remote and no Wi-Fi", paragraphs: [
+        "This is the main limitation of network-based remote apps. If the TV is disconnected from Wi-Fi, has been reset, has moved to a new router, or needs a network password entered before it can connect, the phone app cannot discover or control it. The phone cannot configure the TV's network simply by being connected to the router itself.",
+        "Three things can still work from a phone. Try them in this order."
+      ], steps: [
+        "Check whether your phone has an infrared (IR) blaster. An IR phone works like the original remote — power, volume, inputs and menus — with no pairing, no Bluetooth and no Wi-Fi, and it can switch on a TV that is in standby. Many Xiaomi, Redmi and POCO phones have one; recent Samsung Galaxy and Google Pixel phones do not. Look for a small dark window on the top edge of the phone, or for “IR blaster” or “infrared” in its specifications. Then use the remote app that came with the phone, or a reputable IR remote app from Google Play, choose your TV brand and point the top of the phone at the TV. An app cannot add IR to a phone that lacks the hardware: on those phones, “remote” apps work over Wi-Fi only.",
+        "Use a Bluetooth pairing made earlier. If BeamPad was paired with the TV before the remote went missing, switch the TV on with its own power button, open BeamPad and connect. Its remote screen sends D-pad, OK, Back, Home and volume, so it stands in for the remote, and its keyboard can type a Wi-Fi password if you want to get the TV back online.",
+        "Bring the TV back online with a network it already knows. A TV reconnects by itself to any Wi-Fi network it has saved. If you know the name and password of the network the TV last used, set your phone's hotspot to exactly that name and password, with the same security type (usually WPA2). Once the TV has joined, connect a second phone or tablet to the same hotspot and use the TV maker's remote app on it. If the TV does not join, switch the hotspot to the 2.4 GHz band if your phone offers the option."
+      ], note: "If none of these apply, use the TV's own buttons — usually a single button or small joystick under the bottom edge or on the back — for power, input and basic menu moves. A universal IR remote or a replacement remote for your exact model restores full control. A USB keyboard can help with typing on TVs that accept one, but it does not replace power, menu and pairing controls." },
       { heading: "Where BeamPad fits — and where it does not", paragraphs: [
         "BeamPad includes a TV remote screen — D-pad, OK, Back, Home, volume, channel and media keys — that it sends over Bluetooth once the phone is paired with the TV. If you paired BeamPad before the remote went missing, it can stand in for the remote on TVs that accept those keys.",
         "What BeamPad cannot do is pair itself. Most TVs only accept a new Bluetooth device from their own pairing menu, so if nothing is paired yet you still need the TV's buttons or a working remote to open that menu once. BeamPad is also not an infrared remote and does not control TVs over Wi-Fi, and it cannot be relied on to switch on a TV that is fully off.",
@@ -1198,9 +1201,10 @@ export const guides: Guide[] = [
       { heading: "Frequently asked questions", bullets: [
         "Can I control any smart TV from my Android phone? No. It depends on the TV brand, model, software, official app support and network setup.",
         "Do the phone and TV usually need the same Wi-Fi? Yes for the common network-based remote apps. Follow the TV manufacturer's setup instructions for exceptions.",
-        "Can a phone remote app work if the TV is not connected to Wi-Fi? Usually not when the app relies on the local network. An IR-equipped phone with a compatible IR app is a separate possibility.",
+        "Can I control my TV with my phone without a remote and without Wi-Fi? Yes, if the phone has an infrared (IR) blaster, or if BeamPad was paired with the TV over Bluetooth before the remote went missing. Wi-Fi remote apps cannot find a TV that is offline.",
+        "How do I know if my phone has an IR blaster? Look for a small dark window on the top edge of the phone and check its specifications for “IR blaster” or “infrared”. Many Xiaomi, Redmi and POCO phones have one; recent Samsung Galaxy and Google Pixel phones do not.",
         "Can BeamPad replace my lost TV remote? Partly. If it was paired with the TV before, its remote screen sends D-pad, OK, Back, Home and volume over Bluetooth on compatible TVs. It cannot pair for the first time without a way into the TV's Bluetooth menu.",
-        "Can I use my phone hotspot to connect a TV that has no remote? Only if you have another way to select the hotspot and enter its password on the TV, or the TV can already connect automatically.",
+        "Can I use my phone hotspot to connect a TV that has no remote? Only if the TV already knows the network. Give the hotspot the exact name and password of the Wi-Fi the TV last used, then run the remote app on a second phone joined to that hotspot. A TV that has never joined that network still needs a way to select it and enter the password.",
         "Will a USB keyboard replace every TV remote function? No. It may provide text input on supported TVs, but power, menus, pairing and app controls can remain unavailable."
       ]}
     ]

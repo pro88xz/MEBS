@@ -60,7 +60,7 @@ const splitFaq = (text: string) => {
 function SectionBody({ section }: { section: GuideSection }) {
   if (isFaq(section) && section.bullets) {
     return (
-      <div className="not-prose mt-6 divide-y divide-line rounded-2xl border border-line">
+      <div className="not-prose mt-6 divide-y divide-line rounded-xl border border-line">
         {section.bullets.map((item) => {
           const { q, a } = splitFaq(item);
           return (
@@ -69,7 +69,7 @@ function SectionBody({ section }: { section: GuideSection }) {
                 <h3 className="text-[1.0625rem]">{q}</h3>
                 <span aria-hidden="true" className="mt-0.5 text-lg text-subtle transition-transform group-open:rotate-45">+</span>
               </summary>
-              {a ? <p className="mt-2 leading-relaxed text-[#33334a]">{a}</p> : null}
+              {a ? <p className="mt-2 leading-relaxed text-ink-soft">{a}</p> : null}
             </details>
           );
         })}
@@ -83,10 +83,10 @@ function SectionBody({ section }: { section: GuideSection }) {
         <ol className="not-prose mt-6 space-y-4">
           {section.steps.map((step, index) => (
             <li key={step.slice(0, 48)} className="flex gap-4">
-              <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-brand-soft text-sm font-bold text-brand-strong">
-                {index + 1}
+              <span className="mt-[0.2rem] w-7 shrink-0 font-mono text-sm text-accent">
+                {String(index + 1).padStart(2, "0")}
               </span>
-              <span className="leading-relaxed text-[#2b2b3a]">{step}</span>
+              <span className="leading-relaxed text-ink-soft">{step}</span>
             </li>
           ))}
         </ol>
@@ -97,7 +97,7 @@ function SectionBody({ section }: { section: GuideSection }) {
         </ul>
       ) : null}
       {section.note ? (
-        <p className="not-prose mt-6 rounded-2xl border border-amber-200 bg-amber-50 px-5 py-4 text-[0.9375rem] leading-relaxed text-amber-950">
+        <p className="not-prose mt-6 border-l-2 border-accent bg-canvas py-4 pl-5 pr-5 text-[0.9375rem] leading-relaxed text-ink-soft">
           {section.note}
         </p>
       ) : null}
@@ -116,10 +116,14 @@ export default async function GuidePage({ params }: Params) {
   const campaign = `guide_${guide.slug.replaceAll("-", "_")}`;
   const storeUrl = app?.packageId ? playUrl(app.packageId, campaign, "guide") : null;
   const image = guideImage(guide);
+  const pinned = (guide.related ?? []).map((slug) => guideBySlug(slug)).filter((item): item is NonNullable<typeof item> => Boolean(item));
   const related = [
+    ...pinned,
     ...guides.filter((item) => item.slug !== guide.slug && item.app === guide.app),
     ...guides.filter((item) => item.slug !== guide.slug && item.app !== guide.app),
-  ].slice(0, 3);
+  ]
+    .filter((item, index, all) => all.findIndex((other) => other.slug === item.slug) === index)
+    .slice(0, 3);
   const ctaAfter = Math.min(2, guide.sections.length - 1);
 
   const articleSchema = {
@@ -150,7 +154,7 @@ export default async function GuidePage({ params }: Params) {
   };
 
   const appCta = app && storeUrl ? (
-    <aside aria-label={`Get ${appName}`} className="not-prose my-10 flex flex-col gap-5 rounded-2xl border border-line bg-canvas p-5 sm:flex-row sm:items-center sm:justify-between md:p-6">
+    <aside aria-label={`Get ${appName}`} className="not-prose my-10 flex flex-col gap-5 rounded-xl border border-line bg-canvas p-5 sm:flex-row sm:items-center sm:justify-between md:p-6">
       <div className="flex items-center gap-4">
         <AppIcon app={app} size={52} />
         <div>
@@ -192,12 +196,12 @@ export default async function GuidePage({ params }: Params) {
         <Container className="grid gap-12 py-14 md:py-20 lg:grid-cols-[minmax(0,1fr)_280px] lg:gap-16">
           <article className="prose-mebs min-w-0 max-w-[70ch]">
             {guide.keyPoints?.length ? (
-              <div className="not-prose mb-10 rounded-2xl border border-brand/20 bg-brand-soft/60 p-6">
+              <div className="not-prose mb-10 rounded-xl border border-line bg-canvas p-6 md:p-7">
                 <p className="eyebrow">The short answer</p>
                 <ul className="mt-3 space-y-2.5 text-[1.0625rem] leading-relaxed text-ink">
                   {guide.keyPoints.map((point) => (
                     <li key={point.slice(0, 40)} className="flex gap-3">
-                      <span aria-hidden="true" className="mt-[0.7rem] h-1.5 w-1.5 shrink-0 rounded-full bg-brand" />
+                      <span aria-hidden="true" className="mt-[0.8rem] h-px w-3 shrink-0 bg-accent" />
                       <span>{point}</span>
                     </li>
                   ))}
@@ -222,7 +226,7 @@ export default async function GuidePage({ params }: Params) {
                         height={figure.height}
                         loading="lazy"
                         decoding="async"
-                        className="h-auto w-full rounded-2xl ring-1 ring-black/5"
+                        className="h-auto w-full rounded-xl ring-1 ring-black/5"
                       />
                       <figcaption className="mt-3 text-sm leading-relaxed text-muted">{figure.caption}</figcaption>
                     </figure>
@@ -235,7 +239,7 @@ export default async function GuidePage({ params }: Params) {
               <section aria-labelledby="tested-devices">
                 <h2 id="tested-devices">Tested devices</h2>
                 <p>Devices the author has tested this method on, with the date of the test.</p>
-                <div className="not-prose mt-6 overflow-x-auto rounded-2xl border border-line">
+                <div className="not-prose mt-6 overflow-x-auto rounded-xl border border-line">
                   <table className="w-full min-w-[560px] border-collapse text-left text-[0.9375rem]">
                     <thead className="bg-canvas text-xs uppercase tracking-[0.1em] text-subtle">
                       <tr>
@@ -253,7 +257,7 @@ export default async function GuidePage({ params }: Params) {
                             {row.software ? <span className="block text-sm font-normal text-muted">{row.software}</span> : null}
                           </th>
                           <td className="px-5 py-4">
-                            <span className={`chip ${row.result === "Works" ? "bg-emerald-50 text-emerald-700" : row.result === "Partly" ? "bg-amber-50 text-amber-800" : "bg-rose-50 text-rose-700"}`}>{row.result}</span>
+                            <span className={`status ${row.result === "Works" ? "status-ok" : row.result === "Partly" ? "status-warn" : "status-no"}`}>{row.result}</span>
                           </td>
                           <td className="px-5 py-4 text-muted"><time dateTime={row.date}>{formatDate(row.date)}</time></td>
                           <td className="px-5 py-4 text-muted">{row.notes ?? ""}</td>
@@ -290,11 +294,11 @@ export default async function GuidePage({ params }: Params) {
           <aside className="hidden lg:block">
             <div className="sticky top-24 space-y-6">
               <nav aria-label="On this page" className="card p-5">
-                <p className="text-xs font-semibold uppercase tracking-[0.12em] text-subtle">On this page</p>
+                <p className="meta uppercase">On this page</p>
                 <ol className="mt-3 space-y-2 text-sm">
                   {guide.sections.map((section) => (
                     <li key={section.heading}>
-                      <a href={`#${sectionId(section.heading)}`} className="leading-snug text-muted hover:text-brand-strong">
+                      <a href={`#${sectionId(section.heading)}`} className="leading-snug text-muted hover:text-ink">
                         {section.heading}
                       </a>
                     </li>
@@ -324,14 +328,14 @@ export default async function GuidePage({ params }: Params) {
 
         <section aria-labelledby="related-guides" className="border-t border-line bg-canvas py-16 md:py-20">
           <Container>
-            <h2 id="related-guides" className="text-2xl font-bold tracking-[-0.02em] md:text-3xl">Related guides</h2>
+            <h2 id="related-guides" className="text-2xl font-semibold tracking-[-0.02em] md:text-3xl">Related guides</h2>
             <div className="mt-8 grid gap-5 md:grid-cols-3">
               {related.map((item) => (
                 <Link key={item.slug} href={`/guides/${item.slug}`} className="card card-hover group flex flex-col p-6">
-                  <p className="text-xs font-semibold uppercase tracking-[0.12em] text-brand">
+                  <p className="meta">
                     {liveAppBySlug(item.app)?.shortName} · {readingMinutes(item)} min read
                   </p>
-                  <h3 className="mt-3 text-lg font-bold leading-snug tracking-[-0.01em] group-hover:text-brand-strong">{item.title}</h3>
+                  <h3 className="mt-3 text-lg font-semibold leading-snug tracking-[-0.01em] group-hover:text-brand-strong">{item.title}</h3>
                   <p className="mt-3 line-clamp-3 text-sm leading-relaxed text-muted">{item.excerpt}</p>
                 </Link>
               ))}

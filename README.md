@@ -31,18 +31,40 @@ sitemap. Nothing unreleased is shown on the site.
 
 ## Design system
 
-One palette, one typeface (Inter, self-hosted) and two shapes:
-`rounded-full` for every button, chip and badge, `rounded-2xl` for every card,
-panel and image frame. Use the classes in `app/globals.css` (`btn`,
-`btn-primary`, `btn-light`, `btn-dark`, `card`, `eyebrow`, `prose-mebs`) and the
-components in `components/` (`PageHero`, `SectionHeading`, `PlayBadge`,
-`AppIcon`, `Shot`, `BeamPadBand`, `AuthorCard`) rather than one-off styles.
-Every page uses `SiteHeader`, a dark `PageHero`, a white body and
-`SiteFooter`; most end with `BeamPadBand`, the BeamPad install call to action.
+Quiet on purpose, so it does not read as a template. Graphite ink, warm stone
+and paper, and one copper accent (from BeamPad's Obsidian finish) used only for
+small labels, Pro and the odd rule. No gradients on buttons, no glows, no
+coloured headings. Inter (self-hosted) for reading; the system monospace for
+labels, numbers and metadata (`eyebrow`, `meta`).
+
+Shapes: `rounded-[10px]` buttons, `rounded-xl` panels and image frames, round
+chips and avatars. Lists of apps and guides are numbered index rows with
+hairlines (`row-link`), not card grids. Status uses a coloured dot
+(`status status-ok|warn|no`), not a coloured pill.
+
+Pages use `SiteHeader` (light), a light `PageHero`, a white body and
+`SiteFooter`; most end with `BeamPadBand`, the BeamPad install band on
+BeamPad's navy (`hero-backdrop`). Use the classes in `app/globals.css` (`btn`,
+`btn-primary`, `btn-light`, `btn-white`, `btn-dark`, `card`, `eyebrow`, `meta`,
+`chip-pro`, `prose-mebs`) and the components in `components/` (`PageHero`,
+`SectionHeading`, `PlayBadge`, `AppIcon`, `Shot`, `ShotRail`, `VideoPlayer`,
+`BeamPadBand`, `AuthorCard`) rather than one-off styles.
+
+`scripts/render-og.mjs` (share images) and `scripts/render-figures.mjs` (guide
+figures) use the same palette. Re-run them after changing it, convert the PNGs
+(figures to WebP, guide share images to JPEG) and stamp the rights.
+
+## Video
+
+`VideoPlayer` shows an app's `video` (in `lib/apps.ts`) as a local poster until
+the visitor presses play, then loads the YouTube player from
+youtube-nocookie.com. Nothing is requested from YouTube before that. VideoObject
+structured data is emitted only when `uploadDate` is set, because Google
+requires it. Keep the site's video and the Play listing's video the same.
 
 ## Images and image rights
 
-App icons and screenshots are the Google Play listing assets, served from
+App icons, screenshots and the video poster are the Google Play listing assets, served from
 `public/images/apps/<slug>/` as WebP with descriptive file names and alt text,
 so they are indexed under mebs.app. The founder photo is in
 `public/images/team/`.

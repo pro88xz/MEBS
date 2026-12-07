@@ -3,7 +3,7 @@ import { ImageLicenses } from "./ui";
 import { founder, site } from "@/lib/site";
 
 /** Photo, name and role on one line — used under guide titles. */
-export function AuthorByline({ dark = true, children }: { dark?: boolean; children?: React.ReactNode }) {
+export function AuthorByline({ dark = false, children }: { dark?: boolean; children?: React.ReactNode }) {
   return (
     <div className="flex items-center gap-3.5">
       <ImageLicenses images={[{ src: founder.photoSmall, caption: founder.photoAlt, owner: "founder" }]} />
@@ -38,18 +38,18 @@ export function AuthorCard({ heading = "About the author" }: { heading?: string 
         width={112}
         height={112}
         loading="lazy"
-        className="h-24 w-24 shrink-0 rounded-2xl object-cover sm:h-28 sm:w-28"
+        className="h-24 w-24 shrink-0 rounded-xl object-cover sm:h-28 sm:w-28"
       />
       <div>
         <p className="eyebrow">{heading}</p>
-        <p className="mt-2 text-xl font-bold tracking-[-0.015em] text-ink">{founder.name}</p>
+        <p className="mt-3 text-xl font-semibold tracking-[-0.015em] text-ink">{founder.name}</p>
         <p className="text-sm text-muted">{founder.role}, {site.name}</p>
-        <p className="mt-3 leading-relaxed text-[#2b2b3a]">{founder.shortBio}</p>
+        <p className="mt-3 leading-relaxed text-ink-soft">{founder.shortBio}</p>
         <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm font-semibold">
-          <Link href="/about" className="text-brand-strong underline decoration-brand/30 underline-offset-4 hover:decoration-brand">
+          <Link href="/about" className="text-ink underline decoration-accent/40 underline-offset-4 hover:decoration-ink">
             More about Mohamed
           </Link>
-          <a href={`mailto:${site.email}`} className="text-brand-strong underline decoration-brand/30 underline-offset-4 hover:decoration-brand">
+          <a href={`mailto:${site.email}`} className="text-ink underline decoration-accent/40 underline-offset-4 hover:decoration-ink">
             Send a correction or question
           </a>
         </div>

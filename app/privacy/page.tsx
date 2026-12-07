@@ -34,7 +34,7 @@ export default function PrivacyIndex() {
                 <Link href={`/privacy/${app.slug}`} className="card card-hover flex h-full items-start gap-5 p-6">
                   <AppIcon app={app} size={56} />
                   <span>
-                    <span className="block text-lg font-bold tracking-[-0.01em]">{app.shortName} privacy policy</span>
+                    <span className="block text-lg font-semibold tracking-[-0.01em]">{app.shortName} privacy policy</span>
                     <span className="mt-2 block text-sm leading-relaxed text-muted">
                       {[
                         app.data.cloudProcessing && "Online tools send the chosen file for processing",

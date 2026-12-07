@@ -7,10 +7,11 @@ import { BeamPadBand } from "@/components/BeamPadBand";
 import { PageHero } from "@/components/PageHero";
 import { PlayBadge } from "@/components/PlayBadge";
 import { Shot, ShotRail } from "@/components/Shot";
+import { VideoPlayer } from "@/components/VideoPlayer";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { Check, Container, ImageLicenses, JsonLd, SectionHeading } from "@/components/ui";
-import { type App, listingUrl, liveAppBySlug, liveApps, playUrl } from "@/lib/apps";
+import { type App, type Video, listingUrl, liveAppBySlug, liveApps, playUrl } from "@/lib/apps";
 import { guides, readingMinutes } from "@/lib/guides";
 import { type LegalKind, legalDoc, legalLabels } from "@/lib/legal";
 import { imageObject, site } from "@/lib/site";
@@ -105,6 +106,22 @@ function appSchema(app: App) {
   };
 }
 
+function videoSchema(video: Video, pageUrl: string) {
+  if (!video.uploadDate) return null;
+  return {
+    "@context": "https://schema.org",
+    "@type": "VideoObject",
+    name: video.title,
+    description: video.description,
+    thumbnailUrl: [`${site.url}${video.poster}`],
+    uploadDate: video.uploadDate,
+    duration: video.duration,
+    embedUrl: `https://www.youtube-nocookie.com/embed/${video.youtubeId}`,
+    publisher: { "@id": `${site.url}/#organization` },
+    mainEntityOfPage: pageUrl,
+  };
+}
+
 export default async function AppPage({ params }: Params) {
   const { slug } = await params;
   const app = liveAppBySlug(slug);
@@ -119,9 +136,12 @@ export default async function AppPage({ params }: Params) {
   return (
     <>
       <JsonLd data={appSchema(app)} />
+      {app.video && videoSchema(app.video, `${site.url}/apps/${app.slug}`) ? <JsonLd data={videoSchema(app.video, `${site.url}/apps/${app.slug}`)} /> : null}
       <ImageLicenses
         images={[
           ...(app.heroShot ? [{ src: app.heroShot.src, caption: app.heroShot.alt }, ...(app.heroShot.srcSmall ? [{ src: app.heroShot.srcSmall, caption: app.heroShot.alt }] : [])] : []),
+          ...(app.wideShots ?? []).map((shot) => ({ src: shot.src, caption: shot.alt })),
+          ...(app.video ? [{ src: app.video.poster, caption: app.video.title }] : []),
           ...liveApps.map((item) => ({ src: item.icon!.replace(/\.png$/, "-256.webp"), caption: `${item.shortName} app icon` })),
         ]}
       />
@@ -131,34 +151,28 @@ export default async function AppPage({ params }: Params) {
           { name: "Apps", href: "/#apps" },
           { name: app.shortName, href: `/apps/${app.slug}` },
         ]}
-        eyebrow={
-          <span className="flex items-center gap-3 normal-case tracking-normal">
-            <AppIcon app={app} size={40} priority />
-            <span className="text-sm font-semibold text-white/85">
-              {app.category} · Free on Google Play
-            </span>
-          </span>
-        }
+        eyebrow={`${app.category} · Free on Google Play`}
         title={app.name}
         lede={app.tagline}
         aside={
           app.heroShot ? (
-            <Shot shot={app.heroShot} priority caption={false} dark sizes="(min-width: 1024px) 540px, 100vw" />
+            <Shot shot={app.heroShot} priority caption={false} sizes="(min-width: 1024px) 540px, 100vw" />
           ) : app.shots?.[0] ? (
             <div className="mx-auto grid max-w-md grid-cols-2 gap-4">
-              <Shot shot={app.shots[0]} priority caption={false} dark />
-              <Shot shot={app.shots[1] ?? app.shots[0]} caption={false} dark className="mt-10" />
+              <Shot shot={app.shots[0]} priority caption={false} />
+              <Shot shot={app.shots[1] ?? app.shots[0]} caption={false} className="mt-10" />
             </div>
           ) : null
         }
       >
         <div className="flex flex-wrap items-center gap-x-6 gap-y-4">
+          <AppIcon app={app} size={52} priority />
           <PlayBadge href={href} appName={app.shortName} />
-          <a href={app.compatibilityTable ? "#compatibility" : "#how-it-works"} className="text-sm font-semibold text-white/80 underline decoration-white/30 underline-offset-4 hover:text-paper">
-            {app.compatibilityTable ? "Check your TV" : "How it works"}
+          <a href={app.video ? "#video" : app.compatibilityTable ? "#compatibility" : "#how-it-works"} className="text-sm font-semibold text-ink underline decoration-accent/40 underline-offset-4 hover:decoration-ink">
+            {app.video ? "Watch the 1-minute tour" : app.compatibilityTable ? "Check your TV" : "How it works"}
           </a>
         </div>
-        {app.pricing ? <p className="mt-6 max-w-[60ch] text-sm leading-relaxed text-white/55">{app.pricing}</p> : null}
+        {app.pricing ? <p className="mt-6 max-w-[60ch] text-sm leading-relaxed text-muted">{app.pricing}</p> : null}
       </PageHero>
 
       <main className="bg-paper">
@@ -173,7 +187,7 @@ export default async function AppPage({ params }: Params) {
             </div>
             <div className="card self-start p-6 md:p-8">
               <p className="text-xs font-semibold uppercase tracking-[0.12em] text-subtle">At a glance</p>
-              <ul className="mt-5 space-y-3 text-[0.9375rem] text-[#33334a]">
+              <ul className="mt-5 space-y-3 text-[0.9375rem] text-ink-soft">
                 {app.highlights.map((item) => <Check key={item}>{item}</Check>)}
               </ul>
               <div className="mt-7 border-t border-line pt-6">
@@ -185,14 +199,42 @@ export default async function AppPage({ params }: Params) {
           </Container>
         </section>
 
+        {/* Video */}
+        {app.video ? (
+          <section id="video" aria-labelledby="video-heading" className="hero-backdrop scroll-mt-16 py-16 text-paper md:py-24">
+            <Container>
+              <div className="grid gap-10 lg:grid-cols-[minmax(0,0.7fr)_minmax(0,1.3fr)] lg:items-end lg:gap-14">
+                <div>
+                  <SectionHeading id="video-heading" dark eyebrow="Watch" title={`${app.shortName} in a minute`} lede={app.video.description} />
+                  <p className="meta mt-6 !text-white/45">
+                    Plays from YouTube when you press play. Nothing loads from YouTube before that.
+                  </p>
+                </div>
+                <VideoPlayer video={app.video} />
+              </div>
+            </Container>
+          </section>
+        ) : null}
+
         {/* Screenshots */}
         {app.shots?.length ? (
-          <section aria-labelledby="screenshots" className="bg-canvas py-16 md:py-24">
+          <section aria-labelledby="screenshots" className={`py-16 md:py-24 ${app.video ? "bg-paper" : "bg-canvas"}`}>
             <Container>
               <SectionHeading id="screenshots" eyebrow="Screenshots" title={`Inside ${app.shortName}`} />
               <div className="mt-10">
                 <ShotRail shots={app.shots} />
               </div>
+              {app.wideShots?.length ? (
+                <>
+                  <div className="mt-16 flex flex-col gap-2 md:flex-row md:items-end md:justify-between">
+                    <h3 className="text-xl font-semibold tracking-[-0.015em]">On a tablet</h3>
+                    <p className="max-w-[52ch] text-[0.9375rem] leading-relaxed text-muted">The same app spreads out: controls on one side, the trackpad on the other.</p>
+                  </div>
+                  <div className="mt-6">
+                    <ShotRail shots={app.wideShots} wide />
+                  </div>
+                </>
+              ) : null}
             </Container>
           </section>
         ) : null}
@@ -205,8 +247,8 @@ export default async function AppPage({ params }: Params) {
               <ol className="mt-10 grid gap-5 md:grid-cols-3">
                 {appSteps.map((step, index) => (
                   <li key={step.title} className="card p-6 md:p-7">
-                    <span className="flex h-9 w-9 items-center justify-center rounded-full bg-brand-soft text-sm font-bold text-brand-strong">{index + 1}</span>
-                    <h3 className="mt-5 text-lg font-bold tracking-[-0.01em]">{step.title}</h3>
+                    <span className="font-mono text-sm text-accent">{String(index + 1).padStart(2, "0")}</span>
+                    <h3 className="mt-5 text-lg font-semibold tracking-[-0.01em]">{step.title}</h3>
                     <p className="mt-2 text-[0.9375rem] leading-relaxed text-muted">{step.description}</p>
                   </li>
                 ))}
@@ -225,7 +267,7 @@ export default async function AppPage({ params }: Params) {
                   const guide = useCase.guide ? guides.find((item) => item.slug === useCase.guide) : undefined;
                   return (
                     <div key={useCase.title} className="card flex flex-col p-6">
-                      <h3 className="text-lg font-bold leading-snug tracking-[-0.01em]">{useCase.title}</h3>
+                      <h3 className="text-lg font-semibold leading-snug tracking-[-0.01em]">{useCase.title}</h3>
                       <p className="mt-2 text-[0.9375rem] leading-relaxed text-muted">{useCase.text}</p>
                       {guide ? (
                         <Link href={`/guides/${guide.slug}`} className="mt-auto pt-5 text-sm font-semibold text-brand-strong hover:underline">
@@ -248,9 +290,18 @@ export default async function AppPage({ params }: Params) {
                 id="compatibility-heading"
                 eyebrow="Compatibility"
                 title={`Which TVs and devices work with ${app.shortName}`}
-                lede="The device you connect to must accept a standard Bluetooth keyboard. Here is where each platform stands, and where its pairing menu lives."
+                lede={
+                  <>
+                    The device you connect to must accept a standard Bluetooth keyboard. Here is where each platform stands, and where its pairing
+                    menu lives. Sony, TCL, Hisense or Philips?{" "}
+                    <Link href="/guides/connect-bluetooth-keyboard-to-tv" className="font-semibold text-ink underline decoration-accent/40 underline-offset-4">
+                      Pairing steps by brand
+                    </Link>
+                    .
+                  </>
+                }
               />
-              <div className="mt-10 overflow-hidden rounded-2xl border border-line">
+              <div className="mt-10 overflow-hidden rounded-xl border border-line">
                 <table className="w-full border-collapse text-left text-[0.9375rem]">
                   <caption className="sr-only">{app.shortName} compatibility by platform</caption>
                   <thead className="hidden bg-canvas text-xs uppercase tracking-[0.1em] text-subtle md:table-header-group">
@@ -266,10 +317,10 @@ export default async function AppPage({ params }: Params) {
                       const guide = row.guide ? guides.find((item) => item.slug === row.guide) : undefined;
                       const chip =
                         row.status === "works"
-                          ? { label: "Works", className: "bg-emerald-50 text-emerald-700" }
+                          ? { label: "Works", className: "status-ok" }
                           : row.status === "limited"
-                            ? { label: "Depends on model", className: "bg-amber-50 text-amber-800" }
-                            : { label: "Not supported", className: "bg-rose-50 text-rose-700" };
+                            ? { label: "Depends on model", className: "status-warn" }
+                            : { label: "Not supported", className: "status-no" };
                       return (
                         <tr key={row.platform} className="grid gap-2 px-5 py-5 align-top md:table-row md:p-0">
                           <th scope="row" className="font-semibold md:px-6 md:py-5">
@@ -277,9 +328,9 @@ export default async function AppPage({ params }: Params) {
                             <span className="mt-1 block text-sm font-normal text-muted">{row.examples}</span>
                           </th>
                           <td className="md:px-6 md:py-5">
-                            <span className={`chip whitespace-nowrap ${chip.className}`}>{chip.label}</span>
+                            <span className={`status ${chip.className}`}>{chip.label}</span>
                           </td>
-                          <td className="text-sm leading-relaxed text-[#33334a] md:px-6 md:py-5">{row.path ?? "—"}</td>
+                          <td className="text-sm leading-relaxed text-ink-soft md:px-6 md:py-5">{row.path ?? "—"}</td>
                           <td className="text-sm leading-relaxed text-muted md:px-6 md:py-5">
                             {row.note}
                             {guide ? (
@@ -304,9 +355,9 @@ export default async function AppPage({ params }: Params) {
             <Container className="grid gap-10 lg:grid-cols-[minmax(0,0.75fr)_minmax(0,1.25fr)] lg:gap-16">
               <div>
                 <p className="eyebrow eyebrow-dark">From the developer</p>
-                <h2 id="explainer" className="mt-3 text-3xl font-bold leading-[1.12] tracking-[-0.025em] md:text-[2.5rem]">{app.explainer.heading}</h2>
+                <h2 id="explainer" className="mt-3 text-3xl font-semibold leading-[1.12] tracking-[-0.025em] md:text-[2.5rem]">{app.explainer.heading}</h2>
                 <div className="mt-8">
-                  <AuthorByline>{app.shortName} developer</AuthorByline>
+                  <AuthorByline dark>{app.shortName} developer</AuthorByline>
                 </div>
               </div>
               <div className="space-y-5 text-lg leading-relaxed text-white/75">
@@ -321,7 +372,7 @@ export default async function AppPage({ params }: Params) {
           <section aria-labelledby="comparison" className="py-16 md:py-24">
             <Container>
               <SectionHeading id="comparison" eyebrow="Compare" title={`${app.shortName} and the other ways to type on a TV`} />
-              <div className="mt-10 overflow-x-auto rounded-2xl border border-line">
+              <div className="mt-10 overflow-x-auto rounded-xl border border-line">
                 <table className="w-full min-w-[720px] border-collapse text-left text-[0.9375rem]">
                   <thead className="bg-canvas">
                     <tr>
@@ -356,12 +407,12 @@ export default async function AppPage({ params }: Params) {
               <SectionHeading id="features" eyebrow="Features" title={`Everything ${app.shortName} can do`} />
               <div className="mt-10 grid gap-5 md:grid-cols-2">
                 {app.featureGroups.map((group) => (
-                  <div key={group.title} className={`card p-6 md:p-8 ${group.pro ? "border-brand/25 bg-brand-soft/40" : ""}`}>
-                    <h3 className="flex items-center gap-3 text-lg font-bold tracking-[-0.01em]">
+                  <div key={group.title} className={`card p-6 md:p-8 ${group.pro ? "bg-canvas" : ""}`}>
+                    <h3 className="flex items-center gap-3 text-lg font-semibold tracking-[-0.01em]">
                       {group.title}
-                      {group.pro ? <span className="chip bg-brand text-white">Pro</span> : null}
+                      {group.pro ? <span className="chip chip-pro">Pro</span> : null}
                     </h3>
-                    <ul className="mt-5 space-y-2.5 text-[0.9375rem] text-[#33334a]">
+                    <ul className="mt-5 space-y-2.5 text-[0.9375rem] text-ink-soft">
                       {group.items.map((item) => <Check key={item}>{item}</Check>)}
                     </ul>
                   </div>
@@ -378,10 +429,10 @@ export default async function AppPage({ params }: Params) {
               <SectionHeading id="plans" eyebrow="Pricing" title={`${app.shortName} Free and Pro`} lede={app.pricing} />
               <div className="mt-10 grid gap-5 md:grid-cols-2">
                 {app.plans.map((plan) => (
-                  <div key={plan.name} className={`card flex flex-col p-6 md:p-8 ${plan.highlight ? "border-brand/30 ring-1 ring-brand/20" : ""}`}>
-                    <h3 className="text-xl font-bold tracking-[-0.015em]">{plan.name}</h3>
+                  <div key={plan.name} className={`card flex flex-col p-6 md:p-8 ${plan.highlight ? "border-ink" : ""}`}>
+                    <h3 className="text-xl font-semibold tracking-[-0.015em]">{plan.name}</h3>
                     <p className="mt-1 text-sm text-muted">{plan.price}</p>
-                    <ul className="mt-6 space-y-2.5 text-[0.9375rem] text-[#33334a]">
+                    <ul className="mt-6 space-y-2.5 text-[0.9375rem] text-ink-soft">
                       {plan.items.map((item) => <Check key={item}>{item}</Check>)}
                     </ul>
                     <div className="mt-auto pt-8">
@@ -411,7 +462,7 @@ export default async function AppPage({ params }: Params) {
                 .map(([term, value]) => (
                   <div key={term} className="card p-6 md:p-7">
                     <dt className="text-xs font-semibold uppercase tracking-[0.12em] text-subtle">{term}</dt>
-                    <dd className="mt-3 leading-relaxed text-[#2b2b3a]">{value}</dd>
+                    <dd className="mt-3 leading-relaxed text-ink-soft">{value}</dd>
                   </div>
                 ))}
             </dl>
@@ -426,15 +477,20 @@ export default async function AppPage({ params }: Params) {
                 <SectionHeading id="app-guides" eyebrow="Guides" title={`${app.shortName} guides`} lede="Step-by-step answers for the jobs people use it for." />
                 <Link href="/guides" className="btn btn-light shrink-0">All guides</Link>
               </div>
-              <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-                {relatedGuides.map((guide) => (
-                  <Link key={guide.slug} href={`/guides/${guide.slug}`} className="card card-hover group flex flex-col p-6">
-                    <p className="text-xs font-semibold uppercase tracking-[0.12em] text-brand">{readingMinutes(guide)} min read</p>
-                    <h3 className="mt-3 text-lg font-bold leading-snug tracking-[-0.01em] group-hover:text-brand-strong">{guide.title}</h3>
-                    <p className="mt-3 line-clamp-3 text-sm leading-relaxed text-muted">{guide.excerpt}</p>
-                  </Link>
+              <ol className="mt-10 border-b border-line">
+                {relatedGuides.map((guide, index) => (
+                  <li key={guide.slug}>
+                    <Link href={`/guides/${guide.slug}`} className="row-link group grid gap-2 py-5 md:grid-cols-[3rem_minmax(0,1fr)_7rem] md:gap-6">
+                      <span className="meta pt-1">{String(index + 1).padStart(2, "0")}</span>
+                      <span>
+                        <span className="block text-[1.0625rem] font-semibold leading-snug tracking-[-0.01em] group-hover:underline group-hover:decoration-accent/50 group-hover:underline-offset-4">{guide.title}</span>
+                        <span className="mt-1.5 line-clamp-1 block max-w-[72ch] text-sm leading-relaxed text-muted">{guide.excerpt}</span>
+                      </span>
+                      <span className="meta pt-1 md:text-right">{readingMinutes(guide)} min read</span>
+                    </Link>
+                  </li>
                 ))}
-              </div>
+              </ol>
             </Container>
           </section>
         ) : null}
@@ -444,14 +500,14 @@ export default async function AppPage({ params }: Params) {
           <section aria-labelledby="faq" className="border-t border-line py-16 md:py-24">
             <Container className="grid gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16">
               <SectionHeading id="faq" eyebrow="FAQ" title={`Questions about ${app.shortName}`} lede={<>Something else? Email <a className="text-brand-strong underline underline-offset-4" href={`mailto:${site.email}`}>{site.email}</a>.</>} />
-              <div className="divide-y divide-line rounded-2xl border border-line">
+              <div className="divide-y divide-line rounded-xl border border-line">
                 {app.faqs.map((faq) => (
                   <details key={faq.question} className="group px-5 py-5 md:px-6" open>
                     <summary className="flex cursor-pointer list-none items-start justify-between gap-6">
                       <h3 className="font-semibold leading-snug">{faq.question}</h3>
                       <span aria-hidden="true" className="text-lg leading-none text-subtle transition-transform group-open:rotate-45">+</span>
                     </summary>
-                    <p className="mt-3 leading-relaxed text-[#33334a]">{faq.answer}</p>
+                    <p className="mt-3 leading-relaxed text-ink-soft">{faq.answer}</p>
                   </details>
                 ))}
               </div>
@@ -493,7 +549,7 @@ export default async function AppPage({ params }: Params) {
                   <div className="flex items-center gap-4">
                     <AppIcon app={other} size={52} />
                     <div>
-                      <h3 className="font-bold leading-snug group-hover:text-brand-strong">{other.name}</h3>
+                      <h3 className="font-semibold leading-snug group-hover:text-brand-strong">{other.name}</h3>
                       <p className="text-sm text-muted">{other.category}</p>
                     </div>
                   </div>

@@ -40,6 +40,8 @@ export type Guide = {
   testedOn?: { device: string; software?: string; date: string; result: "Works" | "Partly" | "Fails"; notes?: string }[];
   sections: GuideSection[];
   references?: { label: string; url: string }[];
+  /** Guides to show first under "Related guides" (slugs). */
+  related?: string[];
 };
 
 /** Stable anchor for a section heading. */
@@ -71,7 +73,7 @@ export const guides: Guide[] = [
             "after": 1,
             "src": "/images/guides/type-wifi-password-from-phone-steps.webp",
             "width": 1600,
-            "height": 687,
+            "height": 685,
             "alt": "Three steps to type a Wi-Fi password on a smart TV from a phone: pair once with the TV remote, highlight the password field, type or send a saved snippet",
             "caption": "The whole method in three steps. The TV remote is needed only for the first pairing step."
       },
@@ -80,7 +82,7 @@ export const guides: Guide[] = [
             "src": "/images/apps/beampad/beampad-snippets.webp",
             "width": 720,
             "height": 1280,
-            "alt": "BeamPad snippets list with a saved home Wi-Fi password, a streaming login, links and an address, each with a Send button",
+            "alt": "BeamPad snippets list with a saved home Wi-Fi password, Netflix email, streaming login, photo link and address, each with a Send button",
             "caption": "Snippets keep a Wi-Fi password or login on the phone, encrypted, and send it to the TV in one tap."
       }
     ],
@@ -151,7 +153,7 @@ export const guides: Guide[] = [
         "after": 0,
         "src": "/images/guides/how-beampad-connects-phone-to-tv.webp",
         "width": 1600,
-        "height": 934,
+        "height": 932,
         "alt": "Diagram: an Android phone running BeamPad sends keystrokes, pointer movement and media keys over Bluetooth HID to a TV, box or computer, with no Wi-Fi, TV app or account",
         "caption": "How BeamPad works: the phone presents itself as a Bluetooth keyboard and mouse, so the TV needs no app and no Wi-Fi."
       },
@@ -159,7 +161,7 @@ export const guides: Guide[] = [
         "after": 1,
         "src": "/images/guides/bluetooth-audio-vs-keyboard-profiles.webp",
         "width": 1600,
-        "height": 853,
+        "height": 851,
         "alt": "Diagram comparing Bluetooth audio profiles for headphones and speakers with the HID profile used by keyboards, mice, gamepads and BeamPad",
         "caption": "A TV that pairs with headphones has audio support. Keyboards need the separate HID (input) profile."
       },
@@ -168,7 +170,7 @@ export const guides: Guide[] = [
         "src": "/images/apps/beampad/beampad-keyboard.webp",
         "width": 720,
         "height": 1280,
-        "alt": "BeamPad keyboard screen on Android with a text box and Ctrl, Alt, Esc, Tab and arrow keys",
+        "alt": "BeamPad keyboard screen with “cooking shows” typed in the text box, Live, Search, Paste and PC keys shortcuts, a pointer pad, and Ctrl, Alt, Esc, Tab, arrow, Enter and Space keys",
         "caption": "BeamPad's keyboard screen: type in the box with your usual phone keyboard, with Ctrl, Alt, Esc, Tab and arrows below."
       }
     ],
@@ -281,7 +283,7 @@ export const guides: Guide[] = [
         src: "/images/apps/beampad/beampad-keyboard.webp",
         width: 720,
         height: 1280,
-        alt: "BeamPad keyboard screen on Android with a text box and Ctrl, Alt, Esc, Tab and arrow keys",
+        alt: "BeamPad keyboard screen with “cooking shows” typed in the text box, Live, Search, Paste and PC keys shortcuts, a pointer pad, and Ctrl, Alt, Esc, Tab, arrow, Enter and Space keys",
         caption: "Over Bluetooth, BeamPad's text box uses your phone's own keyboard and the TV receives ordinary keystrokes."
       }
     ],
@@ -355,7 +357,7 @@ export const guides: Guide[] = [
             "after": 2,
             "src": "/images/guides/fire-tv-bluetooth-keyboard-pairing-path.webp",
             "width": 1600,
-            "height": 614,
+            "height": 612,
             "alt": "Fire TV menu path for pairing a Bluetooth keyboard: Settings, Controllers & Bluetooth Devices, Other Bluetooth Devices, Add Bluetooth Devices",
             "caption": "On Fire TV, keyboards are added under Other Bluetooth Devices — not the Alexa remote or game-controller menus."
       },
@@ -364,7 +366,7 @@ export const guides: Guide[] = [
             "src": "/images/apps/beampad/beampad-keyboard.webp",
             "width": 720,
             "height": 1280,
-            "alt": "BeamPad keyboard screen on Android with a text box and Ctrl, Alt, Esc, Tab and arrow keys",
+            "alt": "BeamPad keyboard screen with “cooking shows” typed in the text box, Live, Search, Paste and PC keys shortcuts, a pointer pad, and Ctrl, Alt, Esc, Tab, arrow, Enter and Space keys",
             "caption": "Once paired, type in BeamPad's text box with your phone's own keyboard; the Fire TV receives ordinary keystrokes."
       }
     ],
@@ -442,7 +444,7 @@ export const guides: Guide[] = [
         "after": 4,
         "src": "/images/guides/morpho-offline-vs-online-tools.webp",
         "width": 1600,
-        "height": 807,
+        "height": 805,
         "alt": "Diagram of Morpho's 118 offline tools, which run on the device, and 15 online tools, which send the file to Morpho's converter",
         "caption": "PDF compression is one of the 118 tools that never leave your phone."
       }
@@ -902,7 +904,7 @@ export const guides: Guide[] = [
             "after": 1,
             "src": "/images/guides/google-tv-bluetooth-pairing-path.webp",
             "width": 1600,
-            "height": 641,
+            "height": 639,
             "alt": "Menu paths for pairing a Bluetooth keyboard: on Google TV, Profile picture, Settings, Remote & Accessories, Pair remote or accessory; on older Android TV, Settings, Remotes & Accessories, Add accessory",
             "caption": "Where the pairing menu lives on Google TV and on older Android TV devices."
       },
@@ -911,7 +913,7 @@ export const guides: Guide[] = [
             "src": "/images/apps/beampad/beampad-trackpad.webp",
             "width": 720,
             "height": 1280,
-            "alt": "BeamPad trackpad screen with left-click and right-click buttons",
+            "alt": "BeamPad trackpad screen: a dotted touch area with a Precision switch, and Left click and Right click buttons",
             "caption": "BeamPad's trackpad: drag to move the pointer, tap to click, two fingers to scroll."
       }
     ],
@@ -987,7 +989,7 @@ export const guides: Guide[] = [
             "after": 1,
             "src": "/images/guides/samsung-tv-input-device-manager-path.webp",
             "width": 1600,
-            "height": 614,
+            "height": 612,
             "alt": "Samsung Smart TV menu path for Bluetooth keyboards: Settings, General or Connection, External Device Manager, Input Device Manager, Bluetooth Device List",
             "caption": "The Samsung path. The second step is General on some model years and Connection on others."
       },
@@ -996,7 +998,7 @@ export const guides: Guide[] = [
             "src": "/images/apps/beampad/beampad-keyboard.webp",
             "width": 720,
             "height": 1280,
-            "alt": "BeamPad keyboard screen on Android with a text box and Ctrl, Alt, Esc, Tab and arrow keys",
+            "alt": "BeamPad keyboard screen with “cooking shows” typed in the text box, Live, Search, Paste and PC keys shortcuts, a pointer pad, and Ctrl, Alt, Esc, Tab, arrow, Enter and Space keys",
             "caption": "After pairing, type in BeamPad's box; autocorrect, swipe and voice typing from your phone keyboard all work."
       }
     ],
@@ -1066,7 +1068,7 @@ export const guides: Guide[] = [
             "after": 0,
             "src": "/images/guides/lg-tv-keyboard-bluetooth-or-usb.webp",
             "width": 1600,
-            "height": 786,
+            "height": 784,
             "alt": "Decision diagram for LG webOS TVs: if the e-Manual lists Bluetooth keyboards, pair BeamPad over Bluetooth; if it lists USB keyboards only, Bluetooth keyboards will not pair",
             "caption": "The one check that decides whether BeamPad can work with your LG TV."
       }
@@ -1139,7 +1141,7 @@ export const guides: Guide[] = [
             "after": 0,
             "src": "/images/guides/lost-tv-remote-options.webp",
             "width": 1600,
-            "height": 679,
+            "height": 677,
             "alt": "Options when a TV remote is lost: use the TV maker's phone app if the TV is on Wi-Fi, use BeamPad if it was paired before, otherwise use the TV's buttons or a USB keyboard, and check the remote batteries",
             "caption": "Which option you have depends on what still works: Wi-Fi, an existing Bluetooth pairing, or neither."
       },
@@ -1230,7 +1232,7 @@ export const guides: Guide[] = [
             "after": 0,
             "src": "/images/guides/tv-not-detecting-keyboard-checklist.webp",
             "width": 1600,
-            "height": 927,
+            "height": 925,
             "alt": "Six-step troubleshooting checklist for a TV that cannot find a Bluetooth keyboard: keyboard support, input-device menu, pairing mode, clearing old pairings, testing another text field, updating the TV",
             "caption": "Work through the checks in this order; most failures stop at step 1 or 2."
       },
@@ -1238,7 +1240,7 @@ export const guides: Guide[] = [
             "after": 1,
             "src": "/images/guides/bluetooth-audio-vs-keyboard-profiles.webp",
             "width": 1600,
-            "height": 853,
+            "height": 851,
             "alt": "Diagram comparing Bluetooth audio profiles for headphones and speakers with the HID profile used by keyboards, mice, gamepads and BeamPad",
             "caption": "A TV that pairs with headphones has audio support. Keyboards need the separate HID (input) profile."
       }
@@ -1319,7 +1321,7 @@ export const guides: Guide[] = [
             "after": 2,
             "src": "/images/guides/present-slides-pair-phone-with-laptop.webp",
             "width": 1600,
-            "height": 641,
+            "height": 639,
             "alt": "Pairing paths for presentations: on Windows 11, Settings, Bluetooth & devices, Add device, Bluetooth; on Mac, System Settings, Bluetooth",
             "caption": "Pair with the computer that runs the presentation; the projector only shows its picture."
       },
@@ -1402,7 +1404,7 @@ export const guides: Guide[] = [
             "after": 0,
             "src": "/images/guides/how-beampad-connects-phone-to-tv.webp",
             "width": 1600,
-            "height": 934,
+            "height": 932,
             "alt": "Diagram: an Android phone running BeamPad sends keystrokes, pointer movement and media keys over Bluetooth HID to a TV, box or computer, with no Wi-Fi, TV app or account",
             "caption": "How BeamPad works: the phone presents itself as a Bluetooth keyboard and mouse, so the TV needs no app and no Wi-Fi."
       },
@@ -1411,7 +1413,7 @@ export const guides: Guide[] = [
             "src": "/images/apps/beampad/beampad-keyboard.webp",
             "width": 720,
             "height": 1280,
-            "alt": "BeamPad keyboard screen on Android with a text box and Ctrl, Alt, Esc, Tab and arrow keys",
+            "alt": "BeamPad keyboard screen with “cooking shows” typed in the text box, Live, Search, Paste and PC keys shortcuts, a pointer pad, and Ctrl, Alt, Esc, Tab, arrow, Enter and Space keys",
             "caption": "Typing from BeamPad needs only the Bluetooth link to the TV — no Wi-Fi or mobile data."
       }
     ],
@@ -1469,6 +1471,212 @@ export const guides: Guide[] = [
         "Can I enter my Wi-Fi password before connecting the TV to Wi-Fi? Yes, provided the TV supports Bluetooth keyboard input and you can open its network password field. The initial Bluetooth pairing menu may still require the TV remote.",
         "Will this work on every Samsung, LG, Android TV or Fire TV? No. Support varies by exact model and software version. Check the manufacturer's documentation for the specific TV.",
         "Does BeamPad make the TV's streaming apps work offline? No. It provides keyboard and trackpad input; it does not provide internet access or offline content."
+      ]}
+    ]
+  },
+  {
+    slug: "connect-bluetooth-keyboard-to-tv",
+    title: "How to Connect a Bluetooth Keyboard to a TV, Brand by Brand",
+    seoTitle: "How to Connect a Bluetooth Keyboard to a TV (By Brand)",
+    description: "Where the keyboard pairing menu is on Google TV, Android TV, Fire TV, Samsung, LG, Sony, TCL, Hisense, Philips, Apple TV and Roku, how to pair, and what to do if your TV has no keyboard option.",
+    excerpt: "Most smart TVs pair a Bluetooth keyboard once, from their accessories or input-device menu, using the remote. Find the system your TV runs, follow its path, and test in a search box. If the TV only lists audio devices, it may not accept keyboards at all.",
+    publishedAt: "2026-12-07",
+    updatedAt: "2026-12-07",
+    readingMinutes: 7,
+    app: "beampad",
+    related: ["pair-bluetooth-keyboard-samsung-smart-tv", "pair-bluetooth-keyboard-lg-webos-tv", "fix-tv-not-detecting-bluetooth-keyboard"],
+    keyPoints: [
+      "Put the keyboard in pairing mode, open the TV's accessories or input-device menu with the remote, select the keyboard, then type a test in a search box.",
+      "Google TV: Settings › Remote & Accessories › Pair remote or accessory. Android TV: Settings › Remotes & Accessories › Add accessory. Fire TV: Settings › Controllers & Bluetooth Devices › Other Bluetooth Devices.",
+      "Samsung and LG support depends on the model and year, and some LG TVs accept keyboards only over USB. Roku does not accept Bluetooth keyboards.",
+      "Sony, TCL, Hisense and Philips follow the steps for the system the TV runs: Google TV, Android TV, Fire TV, Roku or the maker's own.",
+      "No keyboard to hand? An Android phone running BeamPad pairs the same way and types with the phone's own keyboard."
+    ],
+    figures: [
+      {
+        after: 0,
+        src: "/images/guides/bluetooth-audio-vs-keyboard-profiles.webp",
+        width: 1600,
+        height: 851,
+        alt: "Diagram comparing Bluetooth audio profiles for headphones and speakers with the HID profile used by keyboards, mice, gamepads and BeamPad",
+        caption: "Pairing headphones proves the TV has Bluetooth audio. A keyboard needs the separate input (HID) profile."
+      }
+    ],
+    references: [
+      { label: "Google TV Help: Connect Bluetooth devices to Google TV", url: "https://support.google.com/googletv/answer/10049908?hl=en" },
+      { label: "Amazon: Which Fire TV Device Do I Have? (Bluetooth compatibility by model)", url: "https://www.amazon.com/gp/help/customer/display.html?nodeId=201640900" },
+      { label: "Samsung Support: model-specific manuals", url: "https://www.samsung.com/us/support/" },
+      { label: "LG Support: model-specific manuals", url: "https://www.lg.com/support/" }
+    ],
+    sections: [
+      { heading: "First, check what your TV runs", paragraphs: [
+        "The pairing menu depends on the TV's operating system, not the name on the front. A Sony, TCL, Hisense or Philips TV can run Google TV or Android TV; TCL and Hisense also sell Roku TV and Fire TV models; Samsung uses Tizen and LG uses webOS. The system's name usually appears on the home screen, in Settings › About, or on the box.",
+        "Then check that the TV accepts keyboards at all. Bluetooth headphones and speakers use audio profiles; keyboards, mice and gamepads use the input (HID) profile. A TV can support one and not the other, which is why some TVs pair happily with headphones and never list a keyboard."
+      ]},
+      { heading: "The pairing steps that work everywhere", steps: [
+        "Turn the keyboard on and put it in pairing mode. On most keyboards this means holding a Bluetooth or Connect key until a light flashes; check the keyboard's manual.",
+        "Open the TV's accessories, Bluetooth or input-device menu with the remote. The exact path for each system is below.",
+        "Choose the option to add or pair an accessory. Do not use a screen meant only for headphones or speakers.",
+        "Select the keyboard when it appears. If the TV shows a number, type it on the keyboard and press Enter.",
+        "Open a search box on the TV and type a word. Working text is the real confirmation, not just the keyboard's name in a list."
+      ]},
+      { heading: "Google TV (Chromecast, Sony, TCL, Hisense, Philips)", steps: [
+        "From the Google TV home screen, select your profile picture or initial in the top right, then Settings.",
+        "Select Remote & Accessories, then Pair remote or accessory.",
+        "Put the keyboard in pairing mode and select it from the list.",
+        "On the Bluetooth pairing request screen, select Pair."
+      ], note: "Paired accessories then appear under Remote & Accessories, where you can rename, reconnect or forget them. Keyboards and mice both work on Google TV, though a few streaming apps are built for the remote's D-pad only and ignore a pointer." },
+      { heading: "Android TV (NVIDIA Shield, older Sony and Philips, TV boxes)", paragraphs: [
+        "Open Settings, then Remotes & Accessories (on some models it sits under Device Preferences), then Add accessory. The TV scans for nearby devices; select the keyboard when it appears. Manufacturers rename these menus, so look for the words Remote, Accessories or Bluetooth if yours differ."
+      ]},
+      { heading: "Amazon Fire TV and Fire TV Stick", paragraphs: [
+        "Open Settings › Controllers & Bluetooth Devices › Other Bluetooth Devices › Add Bluetooth Devices, then select the keyboard. Keyboard support depends on the Fire TV generation, and Amazon publishes a table of what each model accepts. Check yours before buying a keyboard for it."
+      ]},
+      { heading: "Samsung (Tizen)", paragraphs: [
+        "On models that support Bluetooth keyboards, the list is usually under Settings › General (or Connection) › External Device Manager › Input Device Manager › Bluetooth Device List. Samsung has moved this menu between model years, and some models show no keyboard list at all. Many Samsung TVs also accept a wired USB keyboard. The Samsung guide linked at the end of this page covers the details."
+      ]},
+      { heading: "LG (webOS)", paragraphs: [
+        "LG's support varies the most. Some webOS models pair Bluetooth keyboards, and others accept keyboards only through a USB port. Search your exact model code in LG's support site and open its manual's section on keyboards or USB devices before buying anything. The LG guide linked at the end of this page walks through it."
+      ]},
+      { heading: "Apple TV and Roku", bullets: [
+        "Apple TV: Settings › Remotes and Devices › Bluetooth, then select the keyboard. Typing and arrow-key navigation work.",
+        "Roku players and Roku TVs, including TCL and Hisense Roku TV models: Roku does not support Bluetooth keyboards. Use the Roku mobile app's keyboard over Wi-Fi instead."
+      ]},
+      { heading: "No keyboard? Use your phone", paragraphs: [
+        "An Android phone can stand in for the keyboard. BeamPad registers the phone as a standard Bluetooth keyboard and trackpad, so it pairs through exactly the menus above and works on the same TVs a real keyboard does. You type with the phone's own keyboard, so autocorrect, swipe and voice typing all work, and saved snippets send a Wi-Fi password or login in one tap.",
+        "Because it is Bluetooth, the phone and TV do not need the same Wi-Fi network, and nothing is installed on the TV. The same limits apply as for any keyboard: if the TV does not accept Bluetooth keyboards, no phone app can change that."
+      ]},
+      { heading: "If the keyboard does not appear", bullets: [
+        "Make sure the keyboard is in pairing mode right now; many leave it after a minute.",
+        "If the keyboard is already paired to a phone or computer, turn Bluetooth off on that device or remove the pairing there.",
+        "Check that you are in the accessories or input-device menu, not an audio-only Bluetooth screen.",
+        "Remove an old entry for the same keyboard from the TV's list, restart the TV, and pair again.",
+        "Try a USB keyboard if the TV has a USB port. It tells you whether the TV accepts keyboard input at all."
+      ]},
+      { heading: "Frequently asked questions", bullets: [
+        "Can I connect any Bluetooth keyboard to a smart TV? Only to a TV that accepts Bluetooth keyboards. Google TV, Android TV and most Fire TV devices do; Samsung and LG depend on the model; Roku does not.",
+        "Do I need the TV remote to pair a keyboard? Usually once, to open the pairing menu. After that the keyboard, or BeamPad's remote screen, can take over.",
+        "Will a keyboard and mouse combo work? Typing usually does. Pointer support is separate, and some TVs and apps ignore a mouse even when the keyboard works.",
+        "Why does my TV see my headphones but not my keyboard? Headphones use Bluetooth audio profiles; keyboards use the input (HID) profile. The TV may support only audio.",
+        "Can I use my phone instead of buying a keyboard? Yes, on TVs that accept Bluetooth keyboards. BeamPad makes an Android phone a Bluetooth keyboard and trackpad, with no Wi-Fi needed."
+      ]}
+    ]
+  },
+  {
+    slug: "share-wifi-password-from-phone-to-tv",
+    title: "How to Share a Wi-Fi Password From Your Phone to a TV",
+    seoTitle: "Share a Wi-Fi Password From Your Phone to Your TV",
+    description: "The ways to get your Wi-Fi password from a phone onto a smart TV: Google TV and Android TV setup with your phone, Fire TV saved passwords, finding the password on your phone, and typing it from the phone over Bluetooth.",
+    excerpt: "A TV cannot scan a Wi-Fi QR code, so there is no one-tap share. But Google TV, Android TV and Fire TV can take the network from your phone or account during setup, and on any TV that accepts a Bluetooth keyboard you can type the password from your phone instead of the remote.",
+    publishedAt: "2026-12-07",
+    updatedAt: "2026-12-07",
+    readingMinutes: 6,
+    app: "beampad",
+    related: ["type-wifi-password-on-smart-tv", "type-on-smart-tv-without-wifi", "connect-bluetooth-keyboard-to-tv"],
+    keyPoints: [
+      "During first-time setup, Android TV and Google TV can connect to Wi-Fi through your phone. On Android TV, Google says the TV joins the same Wi-Fi as your phone.",
+      "Fire TV can reuse Wi-Fi passwords saved to your Amazon account, so a new Fire TV on the same account may connect without you typing it.",
+      "For a TV that is already set up, or a new password, you have to enter it on the TV. Find it on your phone under Settings › Network & internet › Internet › your network › Share.",
+      "To skip the on-screen letter grid, type it from your phone: BeamPad pairs as a Bluetooth keyboard, so it works before the TV is online."
+    ],
+    figures: [
+      {
+        after: 3,
+        src: "/images/apps/beampad/beampad-snippets.webp",
+        width: 720,
+        height: 1280,
+        alt: "BeamPad snippets list with a saved home Wi-Fi password, Netflix email, streaming login, photo link and address, each with a Send button",
+        caption: "Save the Wi-Fi password once as an encrypted snippet, then send it to any TV you pair in one tap."
+      }
+    ],
+    references: [
+      { label: "Android TV Help: Set up your Android TV and remote (Quick Start with an Android phone)", url: "https://support.google.com/androidtv/answer/6121424?hl=en&co=GENIE.Platform%3DAndroid" },
+      { label: "Google TV Help: Set up your Google TV device and remote", url: "https://support.google.com/googletv/answer/10050221?hl=en" },
+      { label: "Amazon: Saving Your Wi-Fi Settings to Amazon FAQs", url: "https://www.amazon.com/gp/help/customer/display.html?nodeId=201730860" },
+      { label: "Android Help: Connect to Wi-Fi networks on your Android device (share Wi-Fi info)", url: "https://support.google.com/android/answer/9075847?hl=en" }
+    ],
+    sections: [
+      { heading: "Why you cannot just share it like you would to a phone", paragraphs: [
+        "Phones share Wi-Fi with a QR code or a nearby-share prompt, and the other phone scans or accepts it. A TV has no camera to scan a code, and most TVs do not accept a Wi-Fi share from a phone once they are set up. So the options depend on whether the TV is being set up for the first time, and on what it runs."
+      ]},
+      { heading: "Android TV and Google TV: let your phone do it during setup", paragraphs: [
+        "On Android TV, when the TV asks “Quickly set up your TV with your Android phone?”, choose Yes and follow the prompts in the Google app on your phone. Google's help says the TV then signs in to your Google Account and connects to the same Wi-Fi as your phone, so you never type the password on the TV.",
+        "Google TV devices are set up with your phone too: newer models offer a faster setup that starts when you scan the QR code on the TV, and others use the Google Home app. The phone guides the network step, so the password goes in on the phone rather than through the remote. Your phone needs Wi-Fi and Bluetooth on.",
+        "Both only work during setup. To change the network later, or after the router's password changes, you enter it on the TV yourself, which is what the rest of this guide covers."
+      ]},
+      { heading: "Fire TV: passwords saved to your Amazon account", paragraphs: [
+        "Fire TV can save Wi-Fi passwords to your Amazon account, and other compatible Amazon devices on that account can use them to connect. Amazon says the passwords are sent over a secure connection and stored encrypted, and you can turn this off or delete them under Settings › Network › Save Wi-Fi Passwords to Amazon.",
+        "If your router's password changes, the saved one is out of date until a device on your account connects with the new password. Amazon notes that re-running Wi-Fi setup on any compatible device saves the updated password."
+      ]},
+      { heading: "Find the password on your phone", steps: [
+        "On an Android phone, open Settings › Network & internet › Internet. Menu names vary by phone maker.",
+        "Tap the network you are connected to, then Share. Confirm with your fingerprint, face or PIN if asked.",
+        "The phone shows a QR code. Many Android phones also print the password in text under it; if yours does not, the password is usually on a sticker on the router.",
+        "On an iPhone with iOS 16 or later, open Settings › Wi-Fi, tap the info button next to the network, then tap Password."
+      ]},
+      { heading: "Type it on the TV from your phone, not the remote", paragraphs: [
+        "Wi-Fi passwords are long and case-sensitive, and the on-screen letter grid makes each character several button presses. If the TV accepts Bluetooth keyboards, an Android phone running BeamPad can type it instead. BeamPad pairs as a Bluetooth keyboard, so it works on the TV's Wi-Fi screen before the TV is online, and nothing is installed on the TV.",
+        "Pair BeamPad once from the TV's accessories menu, highlight the Wi-Fi password box, and type it with your phone's keyboard (BeamPad Pro can also paste it from your clipboard). Save it as a snippet and it is encrypted on your phone, ready to send to the next TV in one tap. The step-by-step version is in the Wi-Fi password guide linked at the end of this page."
+      ], note: "Google TV, Android TV and most Fire TV devices accept Bluetooth keyboards. Samsung and LG depend on the model, and Roku does not accept them at all. Pairing usually needs the TV remote once, to open the accessories menu." },
+      { heading: "Frequently asked questions", bullets: [
+        "Can a TV scan a Wi-Fi QR code? Not with a camera, because TVs do not have one. A Google TV shows its own QR code during setup for your phone to scan, which is the reverse direction.",
+        "Can I share Wi-Fi from my phone to a Samsung or LG TV? Not with a one-tap share that we can document across models. Enter it with the remote, a USB or Bluetooth keyboard where supported, or BeamPad on models that accept Bluetooth keyboards.",
+        "Does sharing work after setup is finished? The phone-based setup only runs during first-time setup or after a reset. After that, enter the password in the TV's network settings.",
+        "Is it safe to save my Wi-Fi password in an app? BeamPad keeps snippets on your phone, encrypted with a key in the phone's secure hardware and excluded from cloud backups; it does not upload them. Fire TV's saved passwords are stored by Amazon, which says they are encrypted.",
+        "My phone shows a QR code but no password. Where else can I find it? On the router's sticker, in the router's admin page, or from whoever set up the network."
+      ]}
+    ]
+  },
+  {
+    slug: "use-phone-as-game-controller-android-tv-pc",
+    title: "How to Use Your Android Phone as a Game Controller for Android TV and PC",
+    seoTitle: "Use Your Phone as a Game Controller for Android TV or PC",
+    description: "Turn an Android phone into a Bluetooth gamepad with two sticks, a D-pad, face buttons and triggers for Android TV and Windows games and emulators: how to pair, how to test it, and the limits.",
+    excerpt: "A phone can pair with an Android TV or a computer as a Bluetooth gamepad, the same way a controller from a shop does. It suits casual games, emulators and couch multiplayer when you are a controller short. Here is how to set it up and where it falls short.",
+    publishedAt: "2026-12-07",
+    updatedAt: "2026-12-07",
+    readingMinutes: 6,
+    app: "beampad",
+    related: ["use-phone-as-keyboard-mouse-android-tv", "use-phone-as-presentation-clicker-and-mouse", "connect-bluetooth-keyboard-to-tv"],
+    keyPoints: [
+      "BeamPad Pro registers your Android phone as a Bluetooth gamepad: two analog sticks, a D-pad, A, B, X and Y, bumpers, analog triggers and stick clicks.",
+      "Pair it like any controller: on Google TV, Settings › Remote & Accessories › Pair remote or accessory; on Windows 11, Settings › Bluetooth & devices › Add device › Bluetooth.",
+      "It works with games and emulators that accept a standard Bluetooth controller. Some PC games only accept Xbox controllers; Steam Input can usually bridge that.",
+      "Apple TV does not support BeamPad's gamepad. Touch buttons have no physical feedback, so fast competitive games are better with a real controller."
+    ],
+    references: [
+      { label: "Google TV Help: Connect Bluetooth devices to Google TV", url: "https://support.google.com/googletv/answer/10049908?hl=en" },
+      { label: "Microsoft Support: Pair a Bluetooth device in Windows", url: "https://support.microsoft.com/en-us/windows/pair-a-bluetooth-device-in-windows-2be7b51f-6ae9-b757-a3b9-95ee40c3e242" }
+    ],
+    sections: [
+      { heading: "How a phone becomes a controller", paragraphs: [
+        "Game controllers, keyboards and mice all use Bluetooth's input (HID) profile. Android lets an app present the phone as one of those devices, so the TV or computer sees an ordinary gamepad rather than a phone. Nothing is installed on the TV or PC, and the phone and the device do not need to share a Wi-Fi network.",
+        "BeamPad's gamepad is part of BeamPad Pro. It has two analog sticks, a D-pad, A, B, X and Y, two bumpers, analog triggers and clickable sticks, plus a full-screen layout, tilt control, and button labels as letters or shapes. The free version covers the keyboard, trackpad and TV remote; you can watch an ad for 24 hours of Pro to try the gamepad first."
+      ]},
+      { heading: "Pair the phone with Android TV or Google TV", steps: [
+        "Open BeamPad on your phone, turn on Bluetooth and choose the gamepad.",
+        "On Google TV, open your profile picture › Settings › Remote & Accessories › Pair remote or accessory. On Android TV, open Settings › Remotes & Accessories › Add accessory.",
+        "Select your phone when it appears and confirm the pairing on both screens.",
+        "Open a game that supports controllers and press a button to check it responds."
+      ]},
+      { heading: "Pair the phone with a Windows PC", steps: [
+        "On Windows 11, open Settings › Bluetooth & devices › Add device › Bluetooth.",
+        "Select your phone from the list and confirm the pairing.",
+        "To check every button and stick, search the Start menu for “Set up USB game controllers” (joy.cpl), select the controller and open Properties.",
+        "In Steam, open Settings › Controller to see the gamepad and remap it if a game needs it."
+      ], note: "Many PC games are built for Xbox controllers and ignore other gamepads. If a game does not respond, launch it from Steam with Steam Input turned on for that game, which translates a standard controller into one the game understands." },
+      { heading: "What it is good for, and what it is not", bullets: [
+        "Good: casual and party games, retro emulators, couch co-op when you are a controller short, and menus in games that need a gamepad.",
+        "Good: Android TV games that are awkward with the TV remote's D-pad.",
+        "Less good: fast competitive shooters and fighting games. A touchscreen has no physical buttons to feel, so precise timing is harder than on a real controller.",
+        "Not supported: Apple TV accepts BeamPad's keyboard but not its gamepad. Roku does not accept Bluetooth input devices at all."
+      ]},
+      { heading: "Frequently asked questions", bullets: [
+        "Is the gamepad free? It is part of BeamPad Pro, on a monthly, yearly or lifetime plan through Google Play. Watching an ad unlocks 24 hours of Pro to try it.",
+        "Does it need Wi-Fi? No. The phone connects to the TV or PC over Bluetooth.",
+        "Can two phones be two controllers? Each phone pairs as its own Bluetooth device, so a game that supports two Bluetooth controllers can see two phones. Whether a particular game allows it depends on the game.",
+        "Does it work on Fire TV? Fire TV accepts Bluetooth game controllers on most models. BeamPad's listing names Android TV and PC for the gamepad, so test it on your Fire TV before relying on it.",
+        "Is there input lag? Bluetooth adds a little delay, as it does for any wireless controller. It is fine for most games and noticeable mainly in fast competitive ones."
       ]}
     ]
   }

@@ -62,7 +62,7 @@ export function LegalShell({
         lede={lede}
       >
         {live && app ? (
-          <Link href={`/apps/${app.slug}`} className="inline-flex items-center gap-3 text-sm font-semibold text-white/80 hover:text-paper">
+          <Link href={`/apps/${app.slug}`} className="inline-flex items-center gap-3 text-sm font-semibold text-ink underline decoration-accent/40 underline-offset-4 hover:decoration-ink">
             <AppIcon app={app} size={36} />
             About {app.shortName}
           </Link>
@@ -73,7 +73,7 @@ export function LegalShell({
         <Container className="grid gap-12 py-14 md:py-20 lg:grid-cols-[minmax(0,1fr)_280px] lg:gap-16">
           <article className="min-w-0 max-w-[72ch]">
             <LegalBody sections={sections} />
-            <div className="mt-16 rounded-2xl border border-line bg-canvas p-6 text-[0.9375rem] leading-relaxed text-muted">
+            <div className="mt-16 rounded-xl border border-line bg-canvas p-6 text-[0.9375rem] leading-relaxed text-muted">
               <p>
                 {site.legalName}, {site.location}. Questions about this document:{" "}
                 <a className="font-semibold text-brand-strong underline underline-offset-4" href={`mailto:${site.email}`}>

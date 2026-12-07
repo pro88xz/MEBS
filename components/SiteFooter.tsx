@@ -10,6 +10,7 @@ const popularGuides = [
   "use-phone-as-keyboard-mouse-android-tv",
   "control-smart-tv-from-phone-without-remote",
   "fix-tv-not-detecting-bluetooth-keyboard",
+  "connect-bluetooth-keyboard-to-tv",
 ];
 
 export function SiteFooter() {
@@ -18,12 +19,12 @@ export function SiteFooter() {
     .filter((guide): guide is NonNullable<typeof guide> => Boolean(guide));
 
   return (
-    <footer className="bg-ink text-paper">
+    <footer className="border-t border-white/10 bg-ink text-paper">
       <div className="mx-auto grid w-full max-w-6xl gap-12 px-5 pb-12 pt-16 sm:px-8 md:grid-cols-12 md:pt-20">
         <div className="md:col-span-4">
           <Link href="/" className="inline-flex items-center gap-2.5" aria-label={`${site.name} home`}>
-            <MebsMark size={32} className="h-8 w-8" />
-            <span className="text-[1.0625rem] font-bold tracking-[0.28em]">MEBS</span>
+            <MebsMark size={28} className="h-7 w-7" />
+            <span className="text-[0.9375rem] font-semibold tracking-[0.24em]">MEBS</span>
           </Link>
           <p className="mt-5 max-w-[36ch] text-sm leading-relaxed text-white/60">
             {site.legalName}. An independent Android software studio in {site.location}, founded by{" "}
@@ -41,7 +42,7 @@ export function SiteFooter() {
         </div>
 
         <nav aria-label="Apps" className="md:col-span-2">
-          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-white/45">Apps</p>
+          <p className="meta uppercase !text-white/45">Apps</p>
           <ul className="mt-4 space-y-3 text-sm">
             {liveApps.map((app) => (
               <li key={app.slug}>
@@ -54,7 +55,7 @@ export function SiteFooter() {
         </nav>
 
         <nav aria-label="Popular guides" className="md:col-span-4">
-          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-white/45">Popular guides</p>
+          <p className="meta uppercase !text-white/45">Popular guides</p>
           <ul className="mt-4 space-y-3 text-sm">
             {featured.map((guide) => (
               <li key={guide.slug}>
@@ -72,7 +73,7 @@ export function SiteFooter() {
         </nav>
 
         <nav aria-label="Company" className="md:col-span-2">
-          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-white/45">Company</p>
+          <p className="meta uppercase !text-white/45">Company</p>
           <ul className="mt-4 space-y-3 text-sm">
             <li><Link href="/about" className="text-white/75 hover:text-paper">About</Link></li>
             <li><a href={`mailto:${site.email}`} className="text-white/75 hover:text-paper">Contact</a></li>

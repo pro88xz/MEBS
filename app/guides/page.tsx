@@ -73,8 +73,8 @@ export default function GuidesIndex() {
             {groups.map((group) => {
               const count = guides.filter((guide) => guide.app === group.app).length;
               return count ? (
-                <a key={group.app} href={`#${group.app}`} className="chip border border-line bg-paper px-4 py-2 text-sm text-ink hover:border-brand/40 hover:text-brand-strong">
-                  {group.heading} <span className="text-subtle">{count}</span>
+                <a key={group.app} href={`#${group.app}`} className="inline-flex items-center gap-2 rounded-[9px] border border-line bg-paper px-3.5 py-2 text-sm text-ink hover:border-ink">
+                  {group.heading} <span className="meta">{count}</span>
                 </a>
               ) : null;
             })}
@@ -90,26 +90,33 @@ export default function GuidesIndex() {
                   <div className="flex items-start gap-4">
                     <AppIcon app={app} size={48} />
                     <div>
-                      <h2 id={`${group.app}-heading`} className="text-2xl font-bold tracking-[-0.02em] md:text-3xl">{group.heading}</h2>
+                      <h2 id={`${group.app}-heading`} className="text-2xl font-semibold tracking-[-0.02em] md:text-3xl">{group.heading}</h2>
                       <p className="mt-1 max-w-[60ch] text-muted">{group.lede}</p>
                     </div>
                   </div>
-                  <Link href={`/apps/${app.slug}`} className="shrink-0 text-sm font-semibold text-brand-strong underline decoration-brand/30 underline-offset-4">
+                  <Link href={`/apps/${app.slug}`} className="shrink-0 text-sm font-semibold text-ink underline decoration-accent/40 underline-offset-4 hover:decoration-ink">
                     About {app.shortName}
                   </Link>
                 </div>
-                <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-                  {items.map((guide) => (
-                    <Link key={guide.slug} href={`/guides/${guide.slug}`} className="card card-hover group flex flex-col p-6">
-                      <p className="text-xs font-semibold uppercase tracking-[0.12em] text-brand">
-                        {app.shortName} · {readingMinutes(guide)} min read
-                      </p>
-                      <h3 className="mt-3 text-lg font-bold leading-snug tracking-[-0.01em] group-hover:text-brand-strong">{guide.title}</h3>
-                      <p className="mt-3 line-clamp-3 text-sm leading-relaxed text-muted">{guide.excerpt}</p>
-                      <span className="mt-auto pt-5 text-sm font-semibold text-ink">Read the guide →</span>
-                    </Link>
+                <ol className="mt-2">
+                  {items.map((guide, index) => (
+                    <li key={guide.slug}>
+                      <Link
+                        href={`/guides/${guide.slug}`}
+                        className="row-link group grid gap-2 py-6 first:border-t-0 md:grid-cols-[3rem_minmax(0,1fr)_7rem] md:gap-6"
+                      >
+                        <span className="meta pt-1">{String(index + 1).padStart(2, "0")}</span>
+                        <span>
+                          <span className="block text-lg font-semibold leading-snug tracking-[-0.012em] group-hover:underline group-hover:decoration-accent/50 group-hover:underline-offset-4">
+                            {guide.title}
+                          </span>
+                          <span className="mt-2 line-clamp-2 block max-w-[72ch] text-[0.9375rem] leading-relaxed text-muted">{guide.excerpt}</span>
+                        </span>
+                        <span className="meta pt-1 md:text-right">{readingMinutes(guide)} min read</span>
+                      </Link>
+                    </li>
                   ))}
-                </div>
+                </ol>
               </section>
             );
           })}

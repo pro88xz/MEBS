@@ -28,7 +28,7 @@ export function Shot({
         loading={priority ? "eager" : "lazy"}
         fetchPriority={priority ? "high" : undefined}
         decoding="async"
-        className={`h-auto w-full rounded-2xl ${dark ? "ring-1 ring-white/10" : "ring-1 ring-black/5"}`}
+        className={`h-auto w-full rounded-xl ${dark ? "ring-1 ring-white/10" : "ring-1 ring-black/[0.06]"}`}
       />
       {caption ? (
         <figcaption className={`mt-3 text-sm leading-relaxed ${dark ? "text-white/55" : "text-muted"}`}>
@@ -39,8 +39,8 @@ export function Shot({
   );
 }
 
-/** A horizontal, swipeable rail of portrait screenshots. */
-export function ShotRail({ shots, dark = false }: { shots: ShotData[]; dark?: boolean }) {
+/** A horizontal, swipeable rail of screenshots: portrait by default, or landscape. */
+export function ShotRail({ shots, dark = false, wide = false }: { shots: ShotData[]; dark?: boolean; wide?: boolean }) {
   return (
     <div className="rail -mx-5 flex gap-4 overflow-x-auto px-5 pb-2 sm:-mx-8 sm:px-8 md:gap-5">
       {shots.map((shot) => (
@@ -48,7 +48,8 @@ export function ShotRail({ shots, dark = false }: { shots: ShotData[]; dark?: bo
           key={shot.src}
           shot={shot}
           dark={dark}
-          className="w-[62%] shrink-0 sm:w-[38%] md:w-[27%] lg:w-[22%]"
+          sizes={wide ? "(min-width: 1024px) 560px, 86vw" : undefined}
+          className={wide ? "w-[86%] shrink-0 sm:w-[62%] lg:w-[46%]" : "w-[62%] shrink-0 sm:w-[38%] md:w-[27%] lg:w-[22%]"}
         />
       ))}
     </div>

@@ -11,7 +11,7 @@ const url = (configuredSiteUrl || "https://mebs.app").replace(/\/$/, "");
  * Full ISO 8601 date-time with a time zone: Google rejects a bare date in
  * ProfilePage dateModified ("Invalid datetime value"). Bump it when those pages change.
  */
-export const SITE_UPDATED = "2026-12-02T00:00:00+00:00";
+export const SITE_UPDATED = "2026-12-07T00:00:00+00:00";
 
 export const site = {
   name: "MEBS",

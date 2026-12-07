@@ -41,7 +41,7 @@ export function SectionHeading({
       {eyebrow ? <p className={`eyebrow ${dark ? "eyebrow-dark" : ""}`}>{eyebrow}</p> : null}
       <Tag
         id={id}
-        className={`mt-3 text-3xl font-bold leading-[1.12] tracking-[-0.025em] md:text-[2.5rem] ${dark ? "text-paper" : "text-ink"}`}
+        className={`mt-4 text-[1.9rem] font-semibold leading-[1.1] tracking-[-0.03em] md:text-[2.4rem] ${dark ? "text-paper" : "text-ink"}`}
       >
         {title}
       </Tag>
@@ -69,10 +69,9 @@ export function Check({ children, dark = false }: { children: ReactNode; dark?: 
       <svg
         viewBox="0 0 20 20"
         aria-hidden="true"
-        className={`mt-[3px] h-5 w-5 shrink-0 ${dark ? "text-mint" : "text-brand"}`}
+        className={`mt-[3px] h-5 w-5 shrink-0 ${dark ? "text-mint" : "text-accent"}`}
       >
-        <circle cx="10" cy="10" r="10" fill="currentColor" opacity="0.14" />
-        <path d="M6 10.4l2.6 2.6L14 7.6" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+        <path d="M5 10.4l3.2 3.2L15 6.8" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
       </svg>
       <span>{children}</span>
     </li>

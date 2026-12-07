@@ -181,6 +181,7 @@ export const apps: App[] = [
         "A tour of BeamPad's current interface: typing on the TV from the phone keyboard, the remote, the trackpad, the jog dial for scrubbing through a film, and the Pro presentation remote, full keyboard and finishes.",
       poster: "/images/apps/beampad/beampad-video-poster.webp",
       duration: "PT1M18S",
+      uploadDate: "2026-12-02",
     },
     body: [
       "Typing on a TV with a remote means steering a cursor across an on-screen letter grid, one character at a time. A sixteen-character Wi-Fi password can take minutes and several attempts. BeamPad fixes that by turning your Android phone into a Bluetooth keyboard and trackpad, so the TV receives ordinary keystrokes and pointer movement the same way it would from a wireless keyboard.",

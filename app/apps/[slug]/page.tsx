@@ -117,7 +117,6 @@ function videoSchema(video: Video, pageUrl: string) {
     uploadDate: video.uploadDate,
     duration: video.duration,
     embedUrl: `https://www.youtube-nocookie.com/embed/${video.youtubeId}`,
-    contentUrl: `https://www.youtube.com/watch?v=${video.youtubeId}`,
     publisher: { "@id": `${site.url}/#organization` },
     mainEntityOfPage: pageUrl,
   };

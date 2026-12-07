@@ -13,7 +13,7 @@ const out = resolve(root, "public/images/og");
 mkdirSync(out, { recursive: true });
 
 const apps = [
-  { slug: "beampad", name: "BeamPad", title: "Use your phone as a TV keyboard and mouse", sub: "Bluetooth keyboard, trackpad and remote · No Wi-Fi needed", shot: "public/images/apps/beampad/beampad-type-on-tv-from-phone.webp", wide: true },
+  { slug: "beampad", name: "BeamPad", title: "Use your phone as a TV keyboard and mouse", sub: "Bluetooth keyboard, trackpad and remote · No Wi-Fi needed", shot: "public/images/apps/beampad/beampad-tablet-keyboard-trackpad.webp", wide: true },
   { slug: "morpho", name: "Morpho", title: "PDF, image, audio and video tools that work offline", sub: "133 tools · 118 run on your phone · No account", shot: "public/images/apps/morpho/morpho-all-tools.webp" },
   { slug: "search", name: "Search", title: "A private Android browser with a built-in ad blocker", sub: "Lockable private tabs · Offline pages · No account", shot: "public/images/apps/search/search-ad-blocker.webp" },
   { slug: "via", name: "Via", title: "Play the music and video already on your phone", sub: "10-band EQ · Resume points · Sleep timer · Offline", shot: "public/images/apps/via/via-now-playing.webp" },
@@ -26,12 +26,12 @@ const base = `
 @font-face { font-family: Inter; src: url(${file("app/fonts/inter-latin-wght-normal.woff2")}) format("woff2"); font-weight: 100 900; }
 * { box-sizing: border-box; margin: 0; }
 body { width: 1200px; height: 630px; overflow: hidden; font-family: Inter, sans-serif; color: #fff; -webkit-font-smoothing: antialiased;
-  background: #0b0b12; background-image: radial-gradient(900px 480px at 88% -12%, rgba(91,77,255,.42), transparent 62%), radial-gradient(640px 380px at -5% 115%, rgba(47,216,168,.10), transparent 60%); }
-.brand { display: flex; align-items: center; gap: 14px; font-weight: 700; letter-spacing: .28em; font-size: 22px; }
+  background: #0a0e1a; background-image: repeating-linear-gradient(118deg, rgba(255,255,255,.022) 0 1px, transparent 1px 8px), radial-gradient(1100px 560px at 50% -20%, rgba(70,92,150,.30), transparent 70%); }
+.brand { display: flex; align-items: center; gap: 14px; font-weight: 600; letter-spacing: .24em; font-size: 22px; }
 .brand img { width: 40px; height: 40px; }
 .foot { position: absolute; left: 72px; bottom: 56px; font-size: 20px; color: rgba(255,255,255,.55); }
 .icon { width: 96px; height: 96px; border-radius: 22%; box-shadow: 0 16px 40px -16px rgba(0,0,0,.6); }
-h1 { font-weight: 700; letter-spacing: -0.03em; line-height: 1.06; }
+h1 { font-weight: 600; letter-spacing: -0.035em; line-height: 1.05; }
 .sub { margin-top: 22px; font-size: 25px; line-height: 1.4; color: rgba(255,255,255,.72); }
 `;
 
@@ -62,7 +62,7 @@ h1 { margin-top: 64px; font-size: 68px; max-width: 900px; }
 
 const guideHtml = (g) => `<html><head><style>${base}
 .wrap { position: absolute; left: 72px; top: 64px; width: 1000px; }
-.kicker { display:flex; align-items:center; gap:16px; font-size: 22px; font-weight: 600; color: #b8b0ff; letter-spacing: .12em; text-transform: uppercase; }
+.kicker { display:flex; align-items:center; gap:16px; font-size: 21px; font-weight: 500; color: #d8c09b; letter-spacing: .1em; text-transform: uppercase; font-family: ui-monospace, "DejaVu Sans Mono", monospace; }
 .kicker img { width: 56px; height: 56px; border-radius: 22%; }
 h1 { margin-top: 40px; font-size: ${g.title.length > 70 ? 56 : 64}px; }
 .author { position: absolute; left: 72px; bottom: 52px; display: flex; align-items: center; gap: 18px; font-size: 22px; }

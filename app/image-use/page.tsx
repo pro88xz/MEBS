@@ -99,7 +99,7 @@ export default function ImageUsePage() {
       <main className="bg-paper">
         <Container className="grid gap-12 py-14 md:py-20 lg:grid-cols-[minmax(0,1fr)_280px] lg:gap-16">
           <article id="permission" className="min-w-0 max-w-[72ch] scroll-mt-24">
-            <div role="note" className="mb-12 rounded-2xl border border-rose-200 bg-rose-50 p-6">
+            <div role="note" className="mb-12 rounded-xl border border-rose-200 bg-rose-50 p-6">
               <p className="text-xs font-semibold uppercase tracking-[0.14em] text-rose-700">Brand assets notice</p>
               <p className="mt-2 text-[1.0625rem] font-semibold leading-relaxed text-ink">
                 The MEBS logo and the BeamPad, Morpho, Search and Via app icons are protected brand assets. Any use,

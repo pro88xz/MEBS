@@ -22,7 +22,7 @@ export function AppIcon({
       height={size}
       loading={priority ? "eager" : "lazy"}
       decoding="async"
-      className={`shrink-0 rounded-[22%] shadow-[0_6px_18px_-8px_rgb(30_20_90_/_0.45)] ring-1 ring-black/5 ${className}`}
+      className={`shrink-0 rounded-[22%] shadow-[0_4px_14px_-8px_rgb(12_15_23_/_0.4)] ring-1 ring-black/[0.06] ${className}`}
       style={{ width: size, height: size }}
     />
   );

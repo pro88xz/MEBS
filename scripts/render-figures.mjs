@@ -16,15 +16,15 @@ mkdirSync(out, { recursive: true });
 const css = `
 @font-face { font-family: Inter; src: url(${file("app/fonts/inter-latin-wght-normal.woff2")}) format("woff2"); font-weight: 100 900; }
 * { box-sizing: border-box; margin: 0; }
-body { width: 1600px; height: var(--h); overflow: hidden; font-family: Inter, sans-serif; color: #0b0b12; background: #f6f6fa; -webkit-font-smoothing: antialiased; padding: 80px 96px; position: relative; }
-.eyebrow { font-size: 22px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #5b4dff; }
-h1 { margin-top: 14px; font-size: 56px; font-weight: 700; letter-spacing: -0.03em; line-height: 1.08; max-width: 1300px; }
-.lede { margin-top: 16px; font-size: 26px; color: #5a5a6e; max-width: 1250px; line-height: 1.4; }
-.foot { position: absolute; left: 96px; bottom: 56px; right: 96px; display: flex; justify-content: space-between; font-size: 20px; color: #8a8a9c; }
-.card { background: #fff; border: 2px solid #e6e6ee; border-radius: 28px; }
-.chip { display: inline-flex; align-items: center; padding: 18px 26px; border-radius: 999px; background: #fff; border: 2px solid #e6e6ee; font-size: 27px; font-weight: 600; white-space: nowrap; }
-.chip.last { background: #5b4dff; border-color: #5b4dff; color: #fff; }
-.sep { font-size: 34px; color: #b0aacd; padding: 0 6px; }
+body { width: 1600px; height: var(--h); overflow: hidden; font-family: Inter, sans-serif; color: #0c0f17; background: #f5f4f0; -webkit-font-smoothing: antialiased; padding: 80px 96px; position: relative; }
+.eyebrow { font-size: 21px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; color: #a4552c; font-family: ui-monospace, "DejaVu Sans Mono", monospace; }
+h1 { margin-top: 14px; font-size: 56px; font-weight: 600; letter-spacing: -0.03em; line-height: 1.08; max-width: 1300px; }
+.lede { margin-top: 16px; font-size: 26px; color: #5c606b; max-width: 1250px; line-height: 1.4; }
+.foot { position: absolute; left: 96px; bottom: 56px; right: 96px; display: flex; justify-content: space-between; font-size: 20px; color: #8a8d96; }
+.card { background: #fff; border: 2px solid #e4e2db; border-radius: 28px; }
+.chip { display: inline-flex; align-items: center; padding: 18px 26px; border-radius: 999px; background: #fff; border: 2px solid #e4e2db; font-size: 27px; font-weight: 600; white-space: nowrap; }
+.chip.last { background: #0c0f17; border-color: #0c0f17; color: #fff; }
+.sep { font-size: 34px; color: #b9b5aa; padding: 0 6px; }
 .path { margin-top: 64px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px 10px; }
 .ok { color: #0f8a5f; } .warn { color: #9a6200; } .no { color: #c0264a; }
 `;
@@ -34,7 +34,7 @@ const footer = (note = "") => `<div class="foot"><span>${note}</span><span>mebs.
 const path = ({ eyebrow, title, lede, steps, note, rows }) => `
 <div class="eyebrow">${eyebrow}</div><h1>${title}</h1>${lede ? `<p class="lede">${lede}</p>` : ""}
 ${(rows ?? [{ steps }]).map((row) => `
-  ${row.label ? `<div style="margin-top:48px;font-size:26px;font-weight:700;color:#5a5a6e">${row.label}</div>` : ""}
+  ${row.label ? `<div style="margin-top:48px;font-size:26px;font-weight:600;color:#5c606b">${row.label}</div>` : ""}
   <div class="path" style="${row.label ? "margin-top:18px" : ""}">${row.steps.map((s, i) => `<span class="chip ${i === row.steps.length - 1 ? "last" : ""}">${s}</span>${i < row.steps.length - 1 ? '<span class="sep">›</span>' : ""}`).join("")}</div>`).join("")}
 ${footer(note)}`;
 
@@ -42,18 +42,18 @@ const steps = ({ eyebrow, title, lede, items, note }) => `
 <div class="eyebrow">${eyebrow}</div><h1>${title}</h1>${lede ? `<p class="lede">${lede}</p>` : ""}
 <div style="margin-top:56px;display:grid;grid-template-columns:repeat(${items.length},1fr);gap:28px">
 ${items.map((it, i) => `<div class="card" style="padding:36px 34px;min-height:330px">
-  <div style="width:64px;height:64px;border-radius:999px;background:#efedff;color:#4535ee;font-size:30px;font-weight:800;display:flex;align-items:center;justify-content:center">${i + 1}</div>
-  <div style="margin-top:28px;font-size:32px;font-weight:700;letter-spacing:-0.015em;line-height:1.2">${it.t}</div>
-  <div style="margin-top:14px;font-size:23px;line-height:1.45;color:#5a5a6e">${it.d}</div></div>`).join("")}
+  <div style="width:64px;height:64px;border-radius:999px;background:#f1f0eb;color:#0c0f17;font-size:30px;font-weight:600;display:flex;align-items:center;justify-content:center">${i + 1}</div>
+  <div style="margin-top:28px;font-size:32px;font-weight:600;letter-spacing:-0.015em;line-height:1.2">${it.t}</div>
+  <div style="margin-top:14px;font-size:23px;line-height:1.45;color:#5c606b">${it.d}</div></div>`).join("")}
 </div>${footer(note)}`;
 
 const compare = ({ eyebrow, title, cols, note }) => `
 <div class="eyebrow">${eyebrow}</div><h1>${title}</h1>
 <div style="margin-top:52px;display:grid;grid-template-columns:repeat(${cols.length},1fr);gap:32px">
-${cols.map((c) => `<div class="card" style="padding:40px 42px;${c.accent ? "border-color:#5b4dff;box-shadow:0 0 0 4px #efedff" : ""}">
-  <div style="font-size:24px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:${c.accent ? "#5b4dff" : "#8a8a9c"}">${c.kicker}</div>
-  <div style="margin-top:12px;font-size:38px;font-weight:700;letter-spacing:-0.02em">${c.title}</div>
-  <ul style="margin-top:26px;padding:0;list-style:none;font-size:26px;line-height:1.5;color:#33334a">${c.items.map((x) => `<li style="margin-top:12px">• ${x}</li>`).join("")}</ul>
+${cols.map((c) => `<div class="card" style="padding:40px 42px;${c.accent ? "border-color:#0c0f17;box-shadow:0 0 0 4px #f1f0eb" : ""}">
+  <div style="font-size:24px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:${c.accent ? "#0c0f17" : "#8a8d96"}">${c.kicker}</div>
+  <div style="margin-top:12px;font-size:38px;font-weight:600;letter-spacing:-0.02em">${c.title}</div>
+  <ul style="margin-top:26px;padding:0;list-style:none;font-size:26px;line-height:1.5;color:#30343f">${c.items.map((x) => `<li style="margin-top:12px">• ${x}</li>`).join("")}</ul>
   <div style="margin-top:26px;font-size:25px;font-weight:600" class="${c.verdictClass}">${c.verdict}</div></div>`).join("")}
 </div>${footer(note)}`;
 
@@ -61,9 +61,9 @@ const checklist = ({ eyebrow, title, items, note }) => `
 <div class="eyebrow">${eyebrow}</div><h1>${title}</h1>
 <div style="margin-top:40px;display:grid;grid-template-columns:1fr 1fr;gap:20px 26px">
 ${items.map((it, i) => `<div class="card" style="padding:24px 30px;display:flex;gap:22px;align-items:flex-start">
-  <div style="flex:none;width:54px;height:54px;border-radius:999px;background:#5b4dff;color:#fff;font-size:26px;font-weight:800;display:flex;align-items:center;justify-content:center">${i + 1}</div>
-  <div><div style="font-size:28px;font-weight:700;letter-spacing:-0.01em;line-height:1.25">${it.q}</div>
-  <div style="margin-top:8px;font-size:22px;line-height:1.45;color:#5a5a6e">${it.a}</div></div></div>`).join("")}
+  <div style="flex:none;width:54px;height:54px;border-radius:999px;background:#0c0f17;color:#fff;font-size:26px;font-weight:600;display:flex;align-items:center;justify-content:center">${i + 1}</div>
+  <div><div style="font-size:28px;font-weight:600;letter-spacing:-0.01em;line-height:1.25">${it.q}</div>
+  <div style="margin-top:8px;font-size:22px;line-height:1.45;color:#5c606b">${it.a}</div></div></div>`).join("")}
 </div>${footer(note)}`;
 
 const connect = () => `
@@ -72,17 +72,17 @@ const connect = () => `
 <div style="margin-top:48px;display:flex;align-items:center;gap:40px">
   <div class="card" style="width:330px;padding:34px;text-align:center">
     <img src="${file("public/images/apps/beampad/beampad-app-icon.png")}" style="width:110px;height:110px;border-radius:22%">
-    <div style="margin-top:20px;font-size:32px;font-weight:700">Android phone</div>
-    <div style="margin-top:8px;font-size:23px;color:#5a5a6e">BeamPad: keyboard, trackpad, remote</div></div>
+    <div style="margin-top:20px;font-size:32px;font-weight:600">Android phone</div>
+    <div style="margin-top:8px;font-size:23px;color:#5c606b">BeamPad: keyboard, trackpad, remote</div></div>
   <div style="flex:1;text-align:center">
-    <div style="font-size:26px;font-weight:700;color:#4535ee">Bluetooth HID</div>
-    <div style="margin:16px 0;height:6px;border-radius:6px;background:linear-gradient(90deg,#5b4dff,#2fd8a8)"></div>
-    <div style="font-size:23px;color:#5a5a6e">keystrokes · pointer · media keys</div></div>
+    <div style="font-size:26px;font-weight:600;color:#0c0f17">Bluetooth HID</div>
+    <div style="margin:16px 0;height:6px;border-radius:6px;background:linear-gradient(90deg,#0c0f17,#a4552c)"></div>
+    <div style="font-size:23px;color:#5c606b">keystrokes · pointer · media keys</div></div>
   <div class="card" style="width:400px;padding:34px;text-align:center">
-    <div style="margin:0 auto;width:200px;height:118px;border-radius:14px;background:#0b0b12;border:8px solid #1d1d2a"></div>
-    <div style="margin:0 auto;width:70px;height:10px;border-radius:6px;background:#c9c9d6;margin-top:8px"></div>
-    <div style="margin-top:18px;font-size:32px;font-weight:700">TV, box or computer</div>
-    <div style="margin-top:8px;font-size:23px;color:#5a5a6e">Must accept Bluetooth keyboards</div></div>
+    <div style="margin:0 auto;width:200px;height:118px;border-radius:14px;background:#0c0f17;border:8px solid #1b2132"></div>
+    <div style="margin:0 auto;width:70px;height:10px;border-radius:6px;background:#cdcac0;margin-top:8px"></div>
+    <div style="margin-top:18px;font-size:32px;font-weight:600">TV, box or computer</div>
+    <div style="margin-top:8px;font-size:23px;color:#5c606b">Must accept Bluetooth keyboards</div></div>
 </div>
 <div style="margin-top:34px;display:flex;gap:18px"><span class="chip">No Wi-Fi needed</span><span class="chip">No TV app</span><span class="chip">No account</span></div>
 ${footer("Roku and some Samsung and LG models do not accept Bluetooth keyboards.")}`;

@@ -78,9 +78,9 @@ export default function AboutPage() {
               width={640}
               height={640}
               fetchPriority="high"
-              className="h-auto w-full rounded-2xl ring-1 ring-white/10"
+              className="h-auto w-full rounded-xl"
             />
-            <figcaption className="mt-3 text-sm text-white/55">
+            <figcaption className="mt-3 text-sm text-muted">
               {founder.name}, founder and Android developer at {site.name}.
             </figcaption>
           </figure>
@@ -88,7 +88,7 @@ export default function AboutPage() {
       >
         <div className="flex flex-wrap gap-3">
           <a href={`mailto:${site.email}`} className="btn btn-primary">Contact Mohamed</a>
-          <a href={site.playDeveloperUrl} target="_blank" rel="noopener" className="btn btn-dark">MEBS Software on Google Play</a>
+          <a href={site.playDeveloperUrl} target="_blank" rel="noopener" className="btn btn-light">MEBS Software on Google Play</a>
         </div>
       </PageHero>
 

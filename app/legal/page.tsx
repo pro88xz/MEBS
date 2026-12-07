@@ -36,7 +36,7 @@ export default function LegalIndex() {
                 <section key={app.slug} aria-labelledby={`legal-${app.slug}`} className="card p-6">
                   <div className="flex items-center gap-4">
                     <AppIcon app={app} size={48} />
-                    <h2 id={`legal-${app.slug}`} className="text-lg font-bold tracking-[-0.01em]">{app.name}</h2>
+                    <h2 id={`legal-${app.slug}`} className="text-lg font-semibold tracking-[-0.01em]">{app.name}</h2>
                   </div>
                   <ul className="mt-5 divide-y divide-line border-t border-line">
                     {docs.map((kind) => (
@@ -54,7 +54,7 @@ export default function LegalIndex() {
           </div>
           <Link href="/image-use" className="card card-hover mt-5 flex items-center justify-between gap-6 p-6">
             <span>
-              <span className="block text-lg font-bold tracking-[-0.01em]">Copyright, brand assets and image use</span>
+              <span className="block text-lg font-semibold tracking-[-0.01em]">Copyright, brand assets and image use</span>
               <span className="mt-1 block text-sm text-muted">The MEBS logo and app icons may not be used without prior written permission. Ownership of screenshots, photos and guides.</span>
             </span>
             <span aria-hidden="true" className="text-subtle">→</span>

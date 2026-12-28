@@ -141,8 +141,14 @@ export function OrbitLegal({ doc }: { doc: OrbitDoc }) {
         <div className="orbit-banner-inner">
           <div className="orbit-banner-top">
             <p className="orbit-badge">
-              <span className="orbit-badge-mark" aria-hidden="true" />
-              Orbit
+              <img
+                src="/images/apps/orbit/orbit-logo.png"
+                alt="Orbit"
+                width={468}
+                height={248}
+                decoding="async"
+                className="orbit-logo"
+              />
             </p>
             <div className="orbit-switch orbit-print-hide" role="tablist" aria-label="Orbit legal documents">
               <Link href={orbit.privacyPath} className={doc.kind === "privacy" ? "is-current" : undefined} aria-current={doc.kind === "privacy" ? "page" : undefined}>

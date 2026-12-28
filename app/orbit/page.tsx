@@ -19,7 +19,19 @@ export default function OrbitLegalIndex() {
       <SiteHeader />
       <PageHero
         crumbs={[{ name: "Orbit", href: "/orbit" }]}
-        eyebrow={`Orbit · ${orbit.packageId}`}
+        eyebrow={
+          <span className="orbit-index-brand">
+            <img
+              src="/images/apps/orbit/orbit-logo.png"
+              alt="Orbit"
+              width={468}
+              height={248}
+              decoding="async"
+              className="orbit-index-logo"
+            />
+            {`Orbit · ${orbit.packageId}`}
+          </span>
+        }
         title="Orbit legal centre"
         lede="Privacy Policy, Terms of Service and account deletion for Orbit, operated by Mohameds Engineering and Build Studio."
       />

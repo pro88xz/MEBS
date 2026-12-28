@@ -394,12 +394,31 @@
   text-transform: lowercase;
 }
 
-.orbit-badge-mark {
-  width: 0.7rem;
-  height: 0.7rem;
-  border: 1.5px solid var(--orbit-bone);
-  border-radius: 999px;
-  box-shadow: 0.28rem -0.22rem 0 -0.18rem var(--orbit-signal);
+/* The real Orbit wordmark (black tile, bone lettering, signal dot). */
+.orbit-logo {
+  display: block;
+  height: 2.75rem;
+  width: auto;
+  border-radius: 0.5rem;
+}
+
+/* Stack the logo above the label, and drop the label's tick so it doesn't sit beside the logo. */
+.eyebrow:has(.orbit-index-brand)::before {
+  display: none;
+}
+
+.orbit-index-brand {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.9rem;
+}
+
+.orbit-index-logo {
+  display: block;
+  height: 4.5rem;
+  width: auto;
+  border-radius: 0.75rem;
 }
 
 .orbit-switch {

@@ -23,6 +23,8 @@ npm run build    # production build
 | Terms of service | `lib/app-terms.ts` |
 | OneDevs privacy, terms, refund and account deletion | `lib/onedevs-legal.ts` |
 | Orbit privacy policy and terms of service | `lib/orbit-legal.ts` (`/orbit/privacy`, `/orbit/terms`) |
+| Orbit community guidelines and child safety standards | `lib/orbit-guidelines.ts` (`/orbit/guidelines`) |
+| Orbit legal dates, version and addresses | `lib/orbit.ts` |
 | Colours, fonts, buttons, cards, article typography | `app/globals.css` |
 | Copyright and image use terms | `app/image-use/page.tsx` |
 

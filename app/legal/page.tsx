@@ -7,7 +7,17 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { Container } from "@/components/ui";
 import { liveApps } from "@/lib/apps";
 import { type LegalKind, legalDoc, legalLabels } from "@/lib/legal";
+import { orbit } from "@/lib/orbit";
 import { site } from "@/lib/site";
+
+const orbitLinks = [
+  { href: orbit.privacyPath, label: "Privacy policy" },
+  { href: orbit.termsPath, label: "Terms of service" },
+  { href: orbit.guidelinesPath, label: "Community guidelines" },
+  { href: orbit.childSafetyPath, label: "Child safety standards" },
+  { href: orbit.intimateImagesPath, label: "Intimate image removal" },
+  { href: orbit.deletionPath, label: "Delete your account" },
+];
 
 export const metadata: Metadata = {
   title: "Terms of service and legal documents",
@@ -55,27 +65,17 @@ export default function LegalIndex() {
           <section aria-labelledby="legal-orbit" className="card mt-5 p-6">
             <h2 id="legal-orbit" className="text-lg font-semibold tracking-[-0.01em]">Orbit</h2>
             <p className="mt-2 text-sm leading-relaxed text-muted">
-              Privacy Policy, Terms of Service and account deletion for the Orbit Android app.
+              Privacy, terms, community guidelines, child safety and account deletion for the Orbit Android app.
             </p>
             <ul className="mt-5 divide-y divide-line border-t border-line">
-              <li>
-                <Link href="/orbit/privacy" className="flex items-center justify-between py-3.5 text-[0.9375rem] hover:text-brand-strong">
-                  Privacy policy
-                  <span aria-hidden="true" className="text-subtle">→</span>
-                </Link>
-              </li>
-              <li>
-                <Link href="/orbit/terms" className="flex items-center justify-between py-3.5 text-[0.9375rem] hover:text-brand-strong">
-                  Terms of service
-                  <span aria-hidden="true" className="text-subtle">→</span>
-                </Link>
-              </li>
-              <li>
-                <Link href="/orbit/privacy#account-deletion" className="flex items-center justify-between py-3.5 text-[0.9375rem] hover:text-brand-strong">
-                  Delete your account
-                  <span aria-hidden="true" className="text-subtle">→</span>
-                </Link>
-              </li>
+              {orbitLinks.map((item) => (
+                <li key={item.href}>
+                  <Link href={item.href} className="flex items-center justify-between py-3.5 text-[0.9375rem] hover:text-brand-strong">
+                    {item.label}
+                    <span aria-hidden="true" className="text-subtle">→</span>
+                  </Link>
+                </li>
+              ))}
             </ul>
           </section>
           <Link href="/image-use" className="card card-hover mt-5 flex items-center justify-between gap-6 p-6">

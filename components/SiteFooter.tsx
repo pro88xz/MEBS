@@ -81,6 +81,7 @@ export function SiteFooter() {
             <li><Link href="/legal" className="text-white/75 hover:text-paper">Terms and legal</Link></li>
             <li><Link href="/orbit/privacy" className="text-white/75 hover:text-paper">Orbit privacy</Link></li>
             <li><Link href="/orbit/terms" className="text-white/75 hover:text-paper">Orbit terms</Link></li>
+            <li><Link href="/orbit/guidelines" className="text-white/75 hover:text-paper">Orbit guidelines</Link></li>
             <li><Link href="/image-use" className="text-white/75 hover:text-paper">Brand and image use</Link></li>
             <li>
               <a href={site.playDeveloperUrl} target="_blank" rel="noopener" className="text-white/75 hover:text-paper">

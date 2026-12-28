@@ -556,6 +556,7 @@
 .orbit-summary h2 {
   margin: 0;
   font-size: 0.98rem;
+  font-weight: 650;
   letter-spacing: -0.02em;
 }
 
@@ -614,6 +615,11 @@
   max-width: min(72ch, 100%);
 }
 
+/* Links such as #child-safety land on the section, so it has to clear the sticky header. */
+.orbit-article section {
+  scroll-margin-top: 4rem;
+}
+
 .orbit-article section + section {
   margin-top: 2.75rem;
   padding-top: 2.25rem;
@@ -625,8 +631,8 @@
   gap: 0.75rem;
   align-items: baseline;
   margin: 0;
-  scroll-margin-top: 6rem;
   font-size: 1.45rem;
+  font-weight: 650;
   line-height: 1.25;
   letter-spacing: -0.03em;
 }
@@ -641,6 +647,7 @@
 .orbit-article h3 {
   margin: 1.6rem 0 0;
   font-size: 1.05rem;
+  font-weight: 650;
   letter-spacing: -0.015em;
 }
 
@@ -760,6 +767,88 @@
   min-width: 9.5rem;
   font-weight: 650;
   color: var(--orbit-void);
+}
+
+/* On a phone each row becomes a small card, so nobody has to scroll a table sideways. */
+@media screen and (max-width: 699px) {
+  .orbit-switch {
+    width: 100%;
+    margin-left: 0;
+    border-radius: 18px;
+  }
+
+  .orbit-switch a {
+    display: flex;
+    flex: 1 1 0;
+    align-items: center;
+    justify-content: center;
+    padding: 0.5rem 0.4rem;
+    border-radius: 15px;
+    font-size: 0.8125rem;
+    line-height: 1.25;
+    text-align: center;
+  }
+
+  .orbit-table-wrap table {
+    display: block;
+    min-width: 0;
+  }
+
+  .orbit-table-wrap thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .orbit-table-wrap tbody,
+  .orbit-table-wrap tr,
+  .orbit-table-wrap tbody th,
+  .orbit-table-wrap td {
+    display: block;
+  }
+
+  .orbit-table-wrap tr {
+    padding: 0.85rem 1rem 0.95rem;
+    border-top: 1px solid rgb(11 11 12 / 0.08);
+  }
+
+  .orbit-table-wrap tbody th,
+  .orbit-table-wrap td {
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .orbit-table-wrap tbody th {
+    font-size: 0.98rem;
+  }
+
+  .orbit-table-wrap td {
+    margin-top: 0.35rem;
+    font-size: 0.94rem;
+  }
+
+  .orbit-table-wrap td[data-label]::before {
+    content: attr(data-label);
+    display: block;
+    margin-top: 0.55rem;
+    font-size: 0.72rem;
+    font-weight: 650;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: #5c6058;
+  }
+
+  .orbit-table-wrap {
+    position: relative;
+  }
+
+  .orbit-table-caption {
+    padding-bottom: 0.7rem;
+  }
 }
 
 .orbit-toc ol {

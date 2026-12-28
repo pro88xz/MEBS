@@ -26,6 +26,13 @@ function withLinks(text: string): ReactNode {
   );
 }
 
+/** The three documents, in the order they are always shown. */
+const documents = [
+  { kind: "privacy", href: orbit.privacyPath, label: "Privacy Policy" },
+  { kind: "terms", href: orbit.termsPath, label: "Terms of Service" },
+  { kind: "guidelines", href: orbit.guidelinesPath, label: "Community Guidelines" },
+] as const;
+
 function Block({ block }: { block: OrbitBlock }) {
   if (block.type === "p") return <p>{withLinks(block.text)}</p>;
   if (block.type === "h3") return <h3>{block.text}</h3>;
@@ -80,7 +87,9 @@ function Block({ block }: { block: OrbitBlock }) {
                     {withLinks(cell)}
                   </th>
                 ) : (
-                  <td key={`${cell}-${index}`}>{withLinks(cell)}</td>
+                  <td key={`${cell}-${index}`} data-label={block.headers.length > 2 ? block.headers[index] : undefined}>
+                    {withLinks(cell)}
+                  </td>
                 ),
               )}
             </tr>
@@ -129,7 +138,12 @@ export function OrbitLegal({ doc }: { doc: OrbitDoc }) {
     return () => observer.disconnect();
   }, [ids]);
 
-  const other = doc.kind === "privacy" ? { href: orbit.termsPath, label: "Terms of Service" } : { href: orbit.privacyPath, label: "Privacy Policy" };
+  const related = [
+    ...documents.filter((item) => item.kind !== doc.kind),
+    { href: orbit.childSafetyPath, label: "Child safety" },
+    { href: orbit.intimateImagesPath, label: "Intimate image removal" },
+    { href: orbit.deletionPath, label: "Account deletion" },
+  ];
 
   return (
     <div className="orbit-legal">
@@ -150,14 +164,13 @@ export function OrbitLegal({ doc }: { doc: OrbitDoc }) {
                 className="orbit-logo"
               />
             </p>
-            <div className="orbit-switch orbit-print-hide" role="tablist" aria-label="Orbit legal documents">
-              <Link href={orbit.privacyPath} className={doc.kind === "privacy" ? "is-current" : undefined} aria-current={doc.kind === "privacy" ? "page" : undefined}>
-                Privacy Policy
-              </Link>
-              <Link href={orbit.termsPath} className={doc.kind === "terms" ? "is-current" : undefined} aria-current={doc.kind === "terms" ? "page" : undefined}>
-                Terms of Service
-              </Link>
-            </div>
+            <nav className="orbit-switch orbit-print-hide" aria-label="Orbit legal documents">
+              {documents.map((item) => (
+                <Link key={item.kind} href={item.href} className={item.kind === doc.kind ? "is-current" : undefined} aria-current={item.kind === doc.kind ? "page" : undefined}>
+                  {item.label}
+                </Link>
+              ))}
+            </nav>
             <button type="button" className="orbit-print orbit-print-hide" onClick={() => window.print()}>
               Print / Save PDF
             </button>
@@ -229,18 +242,13 @@ export function OrbitLegal({ doc }: { doc: OrbitDoc }) {
               <a href={`mailto:${site.email}`}>{site.email}</a>.
             </p>
             <p>
-              Also for Orbit: <Link href={other.href}>{other.label}</Link>
-              {doc.kind === "privacy" ? (
-                <>
-                  {" "}
-                  · <a href="#account-deletion">Account deletion</a>
-                </>
-              ) : (
-                <>
-                  {" "}
-                  · <Link href={orbit.deletionPath}>Account deletion</Link>
-                </>
-              )}
+              Also for Orbit:{" "}
+              {related.map((item, index) => (
+                <span key={item.href}>
+                  {index > 0 ? " · " : null}
+                  <Link href={item.href}>{item.label}</Link>
+                </span>
+              ))}
             </p>
           </footer>
         </article>

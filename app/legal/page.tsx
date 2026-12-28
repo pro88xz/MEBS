@@ -11,7 +11,7 @@ import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Terms of service and legal documents",
-  description: "Terms of service and privacy policies for BeamPad, Morpho, Search and Via, published by Mohameds Engineering and Build Studio.",
+  description: "Terms of service and privacy policies for BeamPad, Morpho, Search, Via and Orbit, published by Mohameds Engineering and Build Studio.",
   alternates: { canonical: `${site.url}/legal` },
 };
 
@@ -52,6 +52,32 @@ export default function LegalIndex() {
               );
             })}
           </div>
+          <section aria-labelledby="legal-orbit" className="card mt-5 p-6">
+            <h2 id="legal-orbit" className="text-lg font-semibold tracking-[-0.01em]">Orbit</h2>
+            <p className="mt-2 text-sm leading-relaxed text-muted">
+              Privacy Policy, Terms of Service and account deletion for the Orbit Android app.
+            </p>
+            <ul className="mt-5 divide-y divide-line border-t border-line">
+              <li>
+                <Link href="/orbit/privacy" className="flex items-center justify-between py-3.5 text-[0.9375rem] hover:text-brand-strong">
+                  Privacy policy
+                  <span aria-hidden="true" className="text-subtle">→</span>
+                </Link>
+              </li>
+              <li>
+                <Link href="/orbit/terms" className="flex items-center justify-between py-3.5 text-[0.9375rem] hover:text-brand-strong">
+                  Terms of service
+                  <span aria-hidden="true" className="text-subtle">→</span>
+                </Link>
+              </li>
+              <li>
+                <Link href="/orbit/privacy#account-deletion" className="flex items-center justify-between py-3.5 text-[0.9375rem] hover:text-brand-strong">
+                  Delete your account
+                  <span aria-hidden="true" className="text-subtle">→</span>
+                </Link>
+              </li>
+            </ul>
+          </section>
           <Link href="/image-use" className="card card-hover mt-5 flex items-center justify-between gap-6 p-6">
             <span>
               <span className="block text-lg font-semibold tracking-[-0.01em]">Copyright, brand assets and image use</span>

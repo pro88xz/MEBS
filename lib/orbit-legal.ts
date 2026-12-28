@@ -1,5 +1,15 @@
 import { orbit } from "./orbit";
+import { orbitGuidelines } from "./orbit-guidelines";
 import { site } from "./site";
+
+/*
+ * Orbit's Privacy Policy and Terms of Service. The Community Guidelines are in orbit-guidelines.ts.
+ *
+ * Every statement about what Orbit collects, shows, keeps or deletes describes the Orbit app and its
+ * server as built. When the app changes, change the text here too, and raise the version and dates in
+ * lib/orbit.ts. Section ids are public addresses (Google Play links to #account-deletion and
+ * #child-safety), so don't rename them.
+ */
 
 export type OrbitTone = "neutral" | "signal" | "warn";
 
@@ -23,7 +33,7 @@ export type OrbitSummaryCard = {
 };
 
 export type OrbitDoc = {
-  kind: "privacy" | "terms";
+  kind: "privacy" | "terms" | "guidelines";
   title: string;
   lede: string;
   summary: OrbitSummaryCard[];
@@ -36,73 +46,49 @@ const location = site.location;
 const playName = site.playDeveloper;
 const privacyUrl = `${site.url}${orbit.privacyPath}`;
 const termsUrl = `${site.url}${orbit.termsPath}`;
+const guidelinesUrl = `${site.url}${orbit.guidelinesPath}`;
 const deletionUrl = `${site.url}${orbit.deletionPath}`;
+const childSafetyUrl = `${site.url}${orbit.childSafetyPath}`;
+const intimateImagesUrl = `${site.url}${orbit.intimateImagesPath}`;
 
 export const orbitPrivacy: OrbitDoc = {
   kind: "privacy",
   title: "Orbit Privacy Policy",
-  lede: `How ${orbit.name} for ${orbit.platform} collects, uses, shares and deletes personal data. Written for people who use the app, and for Google Play’s Data safety, Account deletion and Child safety requirements.`,
+  lede: `What ${orbit.name} for ${orbit.platform} collects, why, who else is involved, how long it is kept, and how to see it, change it or delete it.`,
   summary: [
     {
-      title: "What Orbit collects",
-      text: "An account if you create one, the videos and messages you choose to post, approximate location only if you turn Nearby on, and basic view and device information needed to run the service.",
-    },
-    {
-      title: "How it is protected",
-      text: "Traffic uses TLS. Database access is limited by row-level rules and signed-in sessions. Camera, microphone and location stay off until you allow them.",
-    },
-    {
       title: "We do not sell your data",
-      text: "Orbit does not sell personal data, does not run advertising, and does not use an analytics or crash-reporting SDK.",
+      text: "Orbit has no advertising, no advertising ID, and no analytics tool that follows you to other apps or websites.",
     },
     {
-      title: "You can delete your account",
-      text: "Delete it in the app, or email us. In-app deletion is immediate. Email requests are completed within 30 days. Full steps are in Account deletion.",
+      title: "You decide who sees what",
+      text: "Your date of birth and your area are never shown to other people. You choose who can watch each video.",
+    },
+    {
+      title: "Off until you say yes",
+      text: "Camera, microphone, approximate location and phone alerts stay off until you turn them on.",
+    },
+    {
+      title: "Deleting means deleting",
+      text: "You can delete a video or your whole account in the app. It starts at once. You can also ask by email.",
     },
   ],
   sections: [
     {
       id: "scope-controller-trader",
-      heading: "Scope, controller and trader information",
+      heading: "Who we are and what this policy covers",
       blocks: [
         {
           type: "p",
-          text: `This Privacy Policy applies to the ${orbit.name} mobile application for ${orbit.platform} (application ID ${orbit.packageId}), and to the related pages on ${site.url.replace("https://", "")} that describe ${orbit.name}. It does not apply to BeamPad, Morpho, Search, Via or any other MEBS app; each of those has its own policy.`,
+          text: `This Privacy Policy covers the ${orbit.name} app for ${orbit.platform} (application ID ${orbit.packageId}) and the Orbit pages on ${site.url.replace("https://", "")}. ${orbit.name} is a short-video and live-streaming app. You can watch public videos without an account. An account lets you post videos, follow people, comment, save videos, send messages and take part in lives.`,
         },
         {
           type: "p",
-          text: `${orbit.name} is a short-video and live entertainment app. You can watch videos without an account. Creating an account lets you publish original videos, follow people, comment, save videos, send direct messages and host or join a live broadcast.`,
+          text: `${orbit.name} is made and run by ${operator} (“MEBS”, “we”, “us”) in ${location}. On Google Play our developer name is ${playName}. We decide how your personal data is used and we answer for it, which makes us the data controller.`,
         },
         {
           type: "p",
-          text: `${operator} (“MEBS”, “we”, “us”) of ${location} is the data controller for ${orbit.name}. ${orbit.name} is operated through ${site.url.replace("https://", "")}. On Google Play the developer name is ${playName}.`,
-        },
-        {
-          type: "table",
-          caption: "Trader and controller details published for Orbit",
-          headers: ["Item", "Detail"],
-          rows: [
-            ["Product", `${orbit.name} for ${orbit.platform}`],
-            ["Application ID", orbit.packageId],
-            ["Controller and trader", `${operator} (MEBS)`],
-            ["Google Play developer name", playName],
-            ["Place of operation", location],
-            ["Website", site.url],
-            ["Legal and privacy email", email],
-            ["Privacy Policy URL", privacyUrl],
-            ["Terms of Service URL", termsUrl],
-            ["Account deletion URL", deletionUrl],
-          ],
-        },
-        {
-          type: "callout",
-          tone: "neutral",
-          title: "Contact details we publish today",
-          text: `The studio records a city and country (${location}) and the email address ${email}. A street address, telephone number and company registration number are not published on this site. Write to ${email} if you need a further trader particular for Google Play or for a legal notice.`,
-        },
-        {
-          type: "p",
-          text: `Questions about this policy, a privacy request, or a report about child safety: ${email}. We answer from Freetown (GMT).`,
+          text: `Other MEBS apps have their own policies. This one works together with the Terms of Service (${termsUrl}) and the Community Guidelines (${guidelinesUrl}).`,
         },
       ],
     },
@@ -111,105 +97,65 @@ export const orbitPrivacy: OrbitDoc = {
       heading: "Information we collect",
       blocks: [
         {
-          type: "p",
-          text: "We collect only what Orbit needs to run the features described below. If you watch without an account, we do not create a profile for you. The table matches the categories Google Play asks developers to declare.",
+          type: "h3",
+          text: "What you give us",
         },
         {
           type: "table",
-          caption: "Data categories, examples, and why Orbit uses them",
-          headers: ["Category", "Examples", "Why we use it", "Required?"],
+          caption: "Information you provide",
+          headers: ["Category", "What it includes", "Needed?"],
           rows: [
-            [
-              "Account and profile",
-              "Email address; username (handle); display name; bio; profile link; profile photo and cover; password or Google sign-in identifier; authentication tokens issued by Supabase Auth",
-              "Create and secure your account, show your profile, and keep you signed in",
-              "Only if you create an account",
-            ],
-            [
-              "User-generated content",
-              "Vertical videos and text posts you publish; captions and hashtags; comments; likes; saved videos; follows; direct messages; live video, audio, chat, polls, guest appearances and sparks",
-              "Host, display and moderate the service you asked for",
-              "Only if you post, interact or go live",
-            ],
-            [
-              "Approximate location",
-              "A coarse area of about 5 km, stored as a short geohash and an optional city or area name. Exact coordinates are not stored or shown on your videos",
-              "The Nearby feed, and only after you turn Nearby on",
-              "Optional and off by default",
-            ],
-            [
-              "Views and session telemetry",
-              "A view counted after a video has played for a short time; a random session key kept on the phone so the same watch is not counted twice; like, save and comment counts",
-              "Show real view counts and keep the feed honest",
-              "Needed to count views",
-            ],
-            [
-              "Device and app information",
-              "App version, Android version as presented by the platform, and technical records created when the app talks to our servers (including IP address in ordinary server logs)",
-              "Deliver the service, keep sessions secure, and diagnose faults",
-              "Needed to run the app online",
-            ],
-            [
-              "Safety and moderation",
-              "Reports you send; a snapshot of the reported words; blocks; moderation decisions, reasons and appeals",
-              "Review reports, enforce the Terms, and keep a record of safety decisions",
-              "Only if a report or enforcement action occurs",
-            ],
-            [
-              "On-device processing",
-              "Frames of a video you are about to upload, read on the phone by Google ML Kit text recognition; a local quality check for resolution and sharpness",
-              "Refuse videos that carry another app’s watermark, or that are below Orbit’s quality bar, before upload",
-              "Runs on your device when you publish",
-            ],
-            [
-              "Permissions",
-              "Camera, microphone, coarse location, internet, network state, and storage on older Android versions",
-              "Record and go live, hear a live, run Nearby, and save a copy of a video",
-              "Asked only when a feature needs them",
-            ],
+            ["Sign-in", "Your email address and password. Passwords are stored only in a scrambled (hashed) form. With Continue with Google: your email address, the name and photo on your Google account, and Google’s identifier for you", "To have an account"],
+            ["Date of birth", "Used to work out which age rules apply. Nobody else on Orbit can see it. If you ask us to correct it, a reviewer sees the two ages, not the dates", "To have an account"],
+            ["Profile", "Username, display name, photo, cover, bio and link", "Only the username"],
+            ["Videos and text posts", "The video itself, caption, typed captions, cover, topic, the label for AI-made videos and who can watch, together with its size, length, format and the time you posted it", "Only if you post"],
+            ["Activity with others", "Comments, likes, saves, follows, follow requests, blocks and the people you add to your orbit", "Only if you use them"],
+            ["Direct messages", "The text you send and receive, who it is with, and when it was sent and read", "Only if you message"],
+            ["Lives", "Live picture and sound, your screen if you share it, title, cover and rules, comments, questions, poll votes, requests to join the stage, and moderation such as mutes and removals", "Only if you take part"],
+            ["Settings and Discover choices", "Privacy, alert, Nearby and Gravity settings, and what you asked Discover to show more, less or never", "Optional"],
+            ["Reports, appeals and emails", "What you write when you report something, appeal a decision or contact us, and a copy of the words that were reported", "Only if you send them"],
           ],
         },
         {
           type: "h3",
-          text: "Account and profile data",
+          text: "What Orbit records when you use it",
         },
         {
-          type: "p",
-          text: "You can create an account with an email address and password, or with Continue with Google. Google Sign-In and Google Play services confirm who you are; Supabase Auth issues the session tokens the app uses afterwards. We store the email address on the account. Your username, display name, bio, link, photo and cover are shown on your profile. A private account still shows your name, photo and bio; it limits who can follow you and who can watch your videos.",
-        },
-        {
-          type: "h3",
-          text: "User-generated content",
-        },
-        {
-          type: "p",
-          text: "When you publish, Orbit stores the video file, caption, hashtags, duration, dimensions and audience (public, friends, or only you). Comments, likes, saves, follows and direct messages are stored so the other people involved can see them according to your privacy settings. A live broadcast sends camera and microphone audio and video through LiveKit for as long as the live is running, and stores live chat, polls and guest lists on our database. Orbit does not currently keep live replays.",
-        },
-        {
-          type: "h3",
-          text: "Location data",
-        },
-        {
-          type: "p",
-          text: "Nearby is off until you turn it on in Settings › Location, and until you allow Android’s approximate location permission. Orbit asks only for coarse location. The app turns that reading into an area of about 5 km and an optional city or area name. Exact location is never stored and is never shown on your videos. You can turn Nearby off at any time; Nearby then stops using location.",
+          type: "ul",
+          items: [
+            { term: "Viewing", text: "which videos you watched and when. This counts views and lets Discover show you new videos before ones you have seen. Without an account, it is linked to a random number made on your phone, not to your name." },
+            { term: "Gravity", text: "if you are signed in and Gravity is on, how long you watched each video and whether you shared it. Gravity is described under Recommendations and automated decisions." },
+            { term: "Pace of activity", text: "how often you comment, follow, like, save, message or start new chats, so we can stop spam and scripts." },
+            { term: "Alert address", text: "if you turn alerts on, a code from Google that lets alerts reach your phone. It is not your phone number." },
+            { term: "Technical records", text: "our hosting providers log details such as IP address, time and the request the app made, to deliver the service, keep it secure and find faults." },
+          ],
         },
         {
           type: "h3",
-          text: "Device, diagnostics and usage data",
+          text: "Approximate location",
         },
         {
           type: "p",
-          text: "Orbit does not include an advertising SDK, an analytics SDK or a crash-reporting SDK. View counts are recorded on our server. A random session key on the phone stops one watch being counted many times. Our hosting providers keep ordinary technical logs, which can include an IP address, for security and to operate the service.",
-        },
-        {
-          type: "h3",
-          text: "On-device watermark and quality checks",
+          text: "Nearby is off until you turn it on and allow Android’s approximate location permission. It is only available to people aged 18 and over. Orbit then keeps an area about 5 km wide and the name of the city or district. While Nearby is on, the videos you post are also linked to that area so people around you can find them. The area is not shown on your videos or your profile. Orbit never asks Android for your precise location.",
         },
         {
           type: "callout",
-          tone: "signal",
-          title: "Google ML Kit runs on your phone",
-          text: "Before a video is uploaded, Orbit reads text in frames of that video on the device, using Google ML Kit, to look for another app’s watermark. A separate on-device check looks at resolution and sharpness. Those checks are not sold to third parties. The publish service receives the video you chose to upload and a confirmation that the checks were run; it does not receive a running transcript of everything on your phone.",
+          tone: "neutral",
+          title: "Details inside your own files",
+          text: "A gallery video that you post without editing is uploaded as your camera made it. The file can contain details your camera wrote into it, such as the date, the phone model or a place. To avoid this, turn off location in your camera app before you film.",
+        },
+        {
+          type: "h3",
+          text: "What stays on your phone",
+        },
+        {
+          type: "ul",
+          items: [
+            { text: "Drafts, camera previews and your recent searches." },
+            { text: "Some videos, photos and lists, so Orbit works without a connection. Logging out removes what belongs to your account." },
+            { text: "The originality check. Before a video is uploaded, a Google tool (ML Kit) looks on your phone for another app’s watermark. The video is not sent to Google for this. The tool can send Google technical details, such as your phone model and how the check performed." },
+            { text: "If your phone makes backups, they can include Orbit’s settings, drafts and sign-in. Backups are controlled by you and your phone’s maker." },
+          ],
         },
         {
           type: "h3",
@@ -218,144 +164,204 @@ export const orbitPrivacy: OrbitDoc = {
         {
           type: "ul",
           items: [
-            { text: "We do not collect precise GPS location." },
-            { text: "We do not read your contacts, call logs, SMS messages or other apps." },
-            { text: "We do not ask for the whole photo gallery. You pick the video or photo you want to use." },
-            { text: "We do not collect payment card details. Orbit does not currently sell subscriptions or in-app purchases." },
-            { text: "We do not use your data for advertising." },
+            { text: "Your precise location from Android." },
+            { text: "Your contacts, call history, text messages or activity in other apps." },
+            { text: "Your whole gallery. You choose a video or photo and Orbit receives only that one." },
+            { text: "Payment details. Nothing is sold in Orbit at present." },
+            { text: "Your advertising ID, face prints or voice prints." },
           ],
+        },
+        {
+          type: "p",
+          text: "Orbit does not ask about your health, religion, politics, ethnicity or sexual life. If you mention these in a video, a profile or a comment, other people can see them, so please think before you post.",
         },
       ],
     },
     {
       id: "how-we-use-information",
-      heading: "How we use your information",
+      heading: "How and why we use information",
       blocks: [
         {
           type: "p",
-          text: "We use personal data only for the purposes below. We do not use it to build advertising profiles, and we do not sell it.",
+          text: "We use personal data only for the purposes below. Laws such as the UK and EU GDPR require a legal basis for each one, and the table names it.",
+        },
+        {
+          type: "table",
+          caption: "Purposes and legal bases",
+          headers: ["Purpose", "What it involves", "Legal basis"],
+          rows: [
+            ["Provide Orbit", "Sign you in, show your profile and videos, deliver comments, messages and lives, and remember your settings", "Our contract with you"],
+            ["Choose videos for you", "Rank Discover by topic, how new a video is, who you follow, what you have watched and what you asked for. With Gravity on, also by what you watch longest, comment on, share, save, like or hide", "Legitimate interest in showing you relevant videos. You can object by turning Gravity off. Under 18, Gravity runs only if you choose it"],
+            ["Keep people safe", "Apply age rules, review reports, enforce blocks and the Community Guidelines, and refuse copied videos", "Legitimate interest in a safe service, and legal obligation where a law requires it"],
+            ["Keep Orbit secure and working", "Count views honestly, limit spam, find faults and stop attacks", "Legitimate interest in a secure and reliable service"],
+            ["Optional features", "Nearby, phone alerts, camera and microphone", "Your consent, which you can withdraw at any time"],
+            ["Answer you", "Support, privacy requests, appeals and complaints", "Contract, legal obligation, or legitimate interest in helping you"],
+            ["Comply with the law", "Respond to valid legal requests and establish or defend legal claims", "Legal obligation, or legitimate interest in protecting rights"],
+          ],
+        },
+        {
+          type: "callout",
+          tone: "signal",
+          title: "What we do not do with your data",
+          text: "We do not sell it, use it for advertising or build advertising profiles. We do not use your videos, voice, photos or messages to train artificial intelligence.",
+        },
+      ],
+    },
+    {
+      id: "recommendations-and-automated-decisions",
+      heading: "Recommendations and automated decisions",
+      blocks: [
+        {
+          type: "p",
+          text: "Some things in Orbit happen automatically:",
         },
         {
           type: "ul",
           items: [
-            { term: "Provide Orbit", text: "sign you in, show Your Orbit, Nearby, Discover and Friends, play videos, deliver comments, saves, follows and direct messages, and run live broadcasts." },
-            { term: "Keep the quality bar", text: "check originality and quality before a video is published, and refuse re-uploads that carry another app’s watermark." },
-            { term: "Safety and moderation", text: "receive reports, hide or remove content, warn, suspend or close accounts, and handle appeals." },
-            { term: "Security and fraud prevention", text: "protect accounts and sessions, enforce blocks, and stop abuse of the service." },
-            { term: "Legal compliance", text: "respond to lawful requests, protect people from child sexual abuse and exploitation, and meet Google Play’s developer policies." },
-            { term: "Communicate with you", text: "answer support, privacy and deletion requests sent to our email address. Orbit does not yet send push alerts to your phone." },
+            { term: "Discover", text: "picks videos by topic, mixes in new creators, puts unwatched videos first and gives a lift to newer videos and people you follow. If a creator does not choose a topic, Orbit suggests one from the hashtags. A line under each video says why it is there. Tap it to see more or less of a topic, or to hide a creator, a video or AI-made videos." },
+            { term: "Gravity", text: "lets Discover learn which topics and creators you like from how long you watch, what you comment on, share, save and like, and what you hide. It also favours videos that other people comment on and save. It is on for adults, after a notice in the app, and off for anyone under 18 until they turn it on. What you choose yourself always comes first. In Your Discover you can see the topics it has learned, turn it off or make it forget." },
+            { term: "Upload checks", text: "refuse videos that carry another app’s watermark, are blurred throughout, or are too small, too long or too large. If your own original video is refused, write to us and a person will look at it." },
+            { term: "Activity limits", text: "ask you to wait if you comment, follow or message unusually fast." },
+            { term: "Age rules", text: "follow from your date of birth, as described under Children and teenagers." },
+            { term: "A host’s blocked words", text: "hold a live comment until the host or a moderator has read it." },
           ],
         },
         {
           type: "p",
-          text: "Where UK GDPR or EU GDPR applies, the legal bases are: performing the contract when we provide the account and the features you use; legitimate interests for security, moderation and view counts, balanced against your rights; consent for optional Nearby location and for camera or microphone access; and legal obligation where the law requires us to keep or disclose information.",
+          text: "Decisions on reports, such as removing content, giving a warning or suspending an account, are made by a person, not by software.",
+        },
+      ],
+    },
+    {
+      id: "what-others-can-see",
+      heading: "What other people can see",
+      blocks: [
+        {
+          type: "ul",
+          items: [
+            { term: "Everyone, including people without an account", text: "your username, display name, photo, cover, bio and link; who you follow and who follows you; your public videos and their counts; and your comments on public videos." },
+            { term: "Shared links and saved copies", text: "anyone can share a link to a public video or save a copy to their phone. We cannot recall those copies." },
+            { term: "Liked videos", text: "visible to others unless you hide them in Settings › Liked videos." },
+            { term: "Private accounts", text: "your name, photo and bio stay visible. Only followers you approve can watch your videos." },
+            { term: "Friends and Your Orbit", text: "a video for friends is for people you follow who also follow you. A video for Your Orbit is for you alone." },
+            { term: "Lives", text: "people in a live can see your name, photo, comments and questions. Do not treat a poll vote as secret. Orbit does not record lives, but someone watching could." },
+            { term: "Only you", text: "your email address, date of birth, area, saved videos, viewing history, block list, Discover choices and what Gravity learned. We do not tell people that you reported or blocked them." },
+          ],
+        },
+        {
+          type: "callout",
+          tone: "neutral",
+          title: "Direct messages are not end-to-end encrypted",
+          text: "They are encrypted while they travel and stored on our servers. We do not read them for advertising. A reviewer sees a message only when someone in the conversation reports it. We could be required by law to disclose messages.",
         },
       ],
     },
     {
       id: "sharing-and-subprocessors",
-      heading: "How we share information and subprocessors",
+      heading: "Who we share information with",
       blocks: [
         {
-          type: "callout",
-          tone: "signal",
-          title: "Orbit does not sell personal data",
-          text: "We do not sell, rent or trade personal data. We do not share it for cross-context behavioural advertising. Other people on Orbit see what you choose to make visible: a public profile, a public video, a comment, a message you send them, or a live you host or join.",
-        },
-        {
           type: "p",
-          text: "We use the processors below. Each receives only what it needs to provide its part of the service, and handles that data under its own terms and our instructions.",
+          text: "We use the companies below to run Orbit. Each receives only what it needs for its part of the service.",
         },
         {
           type: "table",
-          caption: "Subprocessors and infrastructure",
-          headers: ["Provider", "Role", "What it receives"],
+          caption: "Service providers",
+          headers: ["Provider", "What it does", "What it receives", "Its policy"],
           rows: [
-            [
-              "Supabase",
-              "Authentication, database and file storage",
-              "Account records, profiles, videos, comments, messages, privacy settings, reports and the other data described in this policy",
-            ],
-            [
-              "LiveKit",
-              "Real-time live streaming",
-              "Live audio and video, and the connection data needed to host or watch a live, for the duration of the broadcast",
-            ],
-            [
-              "Google LLC — Google Sign-In and Google Play services",
-              "Optional sign-in, and Android platform services",
-              "If you choose Continue with Google: your Google account identifier, email address and basic profile information Google returns to the app. Google Play services also support Credential Manager on the device",
-            ],
-            [
-              "Google LLC — Google ML Kit",
-              "On-device text recognition",
-              "Frames of a video you are about to upload, processed on the phone to look for another app’s watermark. This is not a sale of personal data",
-            ],
+            ["Supabase", "Accounts, database and file storage", "The account, content, message, activity and safety data described in this policy", "https://supabase.com/privacy"],
+            ["LiveKit", "Carries live broadcasts", "Live audio, video and comments while a live is on, an account identifier and connection details", "https://livekit.com/legal/privacy-policy"],
+            ["Google", "Google sign-in, delivery of phone alerts, and the on-device originality check", "Sign-in details if you choose Google. For an alert: that something happened and which account did it, never what was written. Technical details from the originality check", "https://policies.google.com/privacy"],
           ],
         },
         {
           type: "p",
-          text: "We may disclose information if the law requires it, if we reasonably believe disclosure is needed to protect someone’s safety, or to investigate child sexual abuse material. If MEBS is involved in a merger, financing or sale of the Orbit service, personal data may transfer to the successor, who must honour this policy or give notice of a change.",
+          text: "When Nearby is on, your phone’s own map service, which is often Google’s, turns your approximate position into the name of an area.",
+        },
+        {
+          type: "h3",
+          text: "Other times we may share information",
+        },
+        {
+          type: "ul",
+          items: [
+            { term: "Legal requests", text: "when a law, court or authority validly requires it. We check each request and give no more than it asks for." },
+            { term: "Danger to life or serious harm", text: "with the police or emergency services." },
+            { term: "Child sexual abuse and exploitation", text: "with the competent authorities, including the National Center for Missing & Exploited Children (NCMEC) where that is the right channel." },
+            { term: "Copyright and other rights", text: "if you send a claim, the person who posted the content may see your name and your claim." },
+            { term: "A change of ownership", text: "if Orbit is merged, sold or financed, your data may pass to the new owner, who must keep to this policy or give you notice first." },
+            { term: "With your agreement", text: "in any other case, only when you ask us to." },
+          ],
         },
         {
           type: "p",
-          text: "Privacy policies of the processors: Supabase at https://supabase.com/privacy, LiveKit at https://livekit.io/privacy, and Google at https://policies.google.com/privacy.",
+          text: "We do not give or sell personal data to advertisers or data brokers.",
+        },
+      ],
+    },
+    {
+      id: "retention",
+      heading: "How long we keep information",
+      blocks: [
+        {
+          type: "table",
+          caption: "Retention periods",
+          headers: ["Information", "How long"],
+          rows: [
+            ["Account, date of birth, profile and settings", "Until you delete the account"],
+            ["Videos and comments", "Until you delete them or the account. They leave Orbit at once and the video file is removed right after. Copies that speed up playback can last up to a day"],
+            ["A deleted video that was already reported", "Only reviewers can open it, until they have decided, and never longer than 30 days"],
+            ["Direct messages", "Until either person deletes their account. A single message cannot be withdrawn"],
+            ["Viewing records", "Until you delete the account or the video is deleted. Records made without an account stay with the video"],
+            ["What Gravity learned", "Deleted at once when you turn Gravity off, choose Forget what Gravity learned, or delete your account. Otherwise watch times older than 180 days are cleared as you keep using Orbit"],
+            ["Approximate area", "The last area stays with your account after you turn Nearby off, but new videos no longer receive one. Videos you posted while Nearby was on can still appear in Nearby until you delete them or limit who can watch. Write to us to have the area removed sooner"],
+            ["Lives", "Picture and sound are not kept. Comments, questions and the record of the live stay until the host, or the person who wrote them, deletes the account. Other people cannot open an ended live after one day"],
+            ["Alert address", "Until you turn alerts off, log out or delete the account"],
+            ["Reports and decisions about you", "Until you delete the account"],
+            ["Reports you sent", "Kept without your name after you delete the account, until no longer needed"],
+            ["Technical logs", "A short period set by our hosting providers"],
+            ["Emails to us", "As long as needed to handle your request and show that we did"],
+          ],
+        },
+        {
+          type: "p",
+          text: "If the law requires us to keep something for longer, we keep only that information and only for as long as required. Our storage provider’s backup copies are overwritten in its normal backup cycle.",
         },
       ],
     },
     {
       id: "account-deletion",
-      heading: "Data retention and account deletion",
+      heading: "Deleting your account and data",
       blocks: [
         {
           type: "p",
-          text: "We keep account data for as long as the account exists, so Orbit can provide the service. When you delete your account, we delete the account and the personal data associated with it, except the limited records described below.",
-        },
-        {
-          type: "table",
-          caption: "How long Orbit keeps each kind of data",
-          headers: ["Data", "Kept for"],
-          rows: [
-            ["Account, profile, privacy settings", "Until you delete the account"],
-            ["Videos, comments, likes, saves, follows", "Until you delete them, or until the account is deleted"],
-            ["Direct messages", "Until the account of a participant is deleted; deleting an account removes the conversation for the other person as well"],
-            ["Nearby area", "While Nearby is on; cleared from use when you turn Nearby off, and deleted with the account"],
-            ["Live chat and live records", "With the live and the host account; deleted when the account is deleted. Replays are not kept"],
-            ["View records tied to your account", "Deleted with the account"],
-            ["Reports and moderation records", "For as long as needed for safety, appeals and legal claims. A report keeps a snapshot of the reported words so deleting the original does not hide what happened"],
-            ["Server logs", "For a short operational period set by the hosting provider"],
-          ],
+          text: `You can delete your ${orbit.name} account, and the data linked to it, in the app or by email.`,
         },
         {
           type: "h3",
-          text: "Delete your account in the app",
-        },
-        {
-          type: "p",
-          text: "Google Play requires a way to delete an Orbit account and the data associated with it. You can do that in the app, without writing to us:",
+          text: "In the app",
         },
         {
           type: "ol",
           items: [
             "Open Orbit and sign in.",
-            "Tap You on the bottom bar to open your profile.",
-            "Tap Settings (the menu on your profile).",
+            "Tap You on the bottom bar, then open Settings.",
             "Tap Account, then Delete account.",
-            "Read what will be removed. Type your username to confirm.",
+            "Read what will be removed and type your username to confirm.",
             "Tap Delete my account.",
           ],
         },
         {
           type: "p",
-          text: "Deletion in the app starts at once. There is no waiting period, and the account cannot be restored afterwards. Logging out is not deletion: your videos and messages stay on Orbit until you delete the account.",
+          text: "Deletion starts at once. There is no waiting period and it cannot be undone. Logging out or uninstalling the app does not delete your account.",
         },
         {
           type: "h3",
-          text: "Delete your account by email",
+          text: "By email",
         },
         {
           type: "p",
-          text: `If you cannot use the app, email ${email} from the address on the Orbit account, with the subject “Delete my Orbit account” and your username. We verify the request and complete deletion within 30 days, then reply to confirm.`,
+          text: `If you cannot use the app, write to ${email} from the email address on your account, with the subject “Delete my Orbit account” and your username. We may ask a question to confirm that it is you. We complete the deletion within 30 days and reply when it is done.`,
         },
         {
           type: "h3",
@@ -364,146 +370,175 @@ export const orbitPrivacy: OrbitDoc = {
         {
           type: "ul",
           items: [
-            { text: "Your login, email address, profile, photo, cover, username, bio and link." },
-            { text: "Every video and text post you published, and the comments on those posts." },
-            { text: "Your comments, likes, saves, follows and follow requests." },
-            { text: "Your direct-message conversations, including for the other person." },
-            { text: "Your Nearby area, privacy settings, blocks and notifications." },
-            { text: "Lives you hosted, and your live chat messages, polls and guest records." },
-            { text: "Video and profile files in storage." },
+            { text: "Your sign-in, email address, date of birth, profile and settings." },
+            { text: "Your videos and their files, comments, likes, saves, follows and viewing records." },
+            { text: "Your direct messages. The conversations are removed for the other person too." },
+            { text: "Lives you hosted, and what you wrote in other people’s lives." },
+            { text: "Reports and decisions about you." },
           ],
         },
         {
           type: "h3",
-          text: "What may be kept",
+          text: "What may remain",
         },
         {
           type: "ul",
           items: [
-            { text: "Safety records: reports and moderation decisions may be kept, with your account identifier removed from the reporter field where the record must remain, for child safety, appeals and legal claims." },
-            { text: "Copies other people already saved to their own phones are outside Orbit’s servers." },
-            { text: "Backup copies held by our processors are overwritten in the ordinary backup cycle." },
-            { text: "Information we must keep to comply with the law, or to establish or defend legal claims." },
+            { text: "Reports you sent about others, without your name." },
+            { text: "Copies other people already saved to their own phones." },
+            { text: "Backup copies, until they are overwritten." },
+            { text: "Emails you sent us, for as long as they are needed." },
+            { text: "Information the law requires us to keep." },
           ],
+        },
+        {
+          type: "p",
+          text: "You do not have to delete everything. In the app you can delete a single video or comment, or limit a video to yourself, and keep your account.",
         },
         {
           type: "callout",
           tone: "warn",
-          title: "Account deletion URL for Google Play",
-          text: `This section is the public account-deletion page for ${orbit.name} (${orbit.packageId}): ${deletionUrl}`,
+          title: "Public account deletion address",
+          text: `This section is the account deletion page for ${orbit.name} (${orbit.packageId}), published by ${playName}: ${deletionUrl}`,
         },
       ],
     },
     {
       id: "child-safety",
-      heading: "Child safety, minimum age and CSAE policy",
+      heading: "Children and teenagers",
       blocks: [
         {
           type: "p",
-          text: `${orbit.name} is not directed to children. You must be at least 13 years old to create an account, or older if the digital consent age in your country is higher. If you are under the age of majority where you live, a parent or legal guardian must agree to these terms and to this policy.`,
+          text: "Orbit is not for children under 13. We ask for a date of birth before an account is opened. If the law where you live sets a higher minimum age, that age applies. In Australia, for example, it is 16.",
+        },
+        {
+          type: "table",
+          caption: "What age changes",
+          headers: ["Age", "What applies"],
+          rows: [
+            ["Under 13", "No account. If an account states that its owner is under 13, other people can no longer see it, and it is deleted after 14 days unless the owner asks us to correct the date"],
+            ["13 to 17", "Only friends can send messages. No hosting a live or appearing in one on camera. Nearby stays off. Gravity is off unless they turn it on. Lives for adults only are closed. Orbit does not tell other people that the account belongs to someone under 18"],
+            ["18 and over", "All features are available"],
+          ],
+        },
+        {
+          type: "p",
+          text: "From 18 January 2027, an account that has not given a date of birth is treated as under 18 until it does.",
+        },
+        {
+          type: "p",
+          text: `Parents and guardians: if you believe a child under the minimum age has an account, report the profile in the app or write to ${email}. We will close the account and delete its data. You may also ask us what information we hold about your child.`,
         },
         {
           type: "callout",
           tone: "warn",
           title: "Zero tolerance for child sexual abuse and exploitation",
-          text: "Orbit has zero tolerance for Child Sexual Abuse and Exploitation (CSAE) and for Child Sexual Abuse Material (CSAM). This includes grooming, sexualisation of minors, and any content that exploits or endangers a child. We remove such content, close the accounts involved, and report to the competent authorities, including the National Center for Missing & Exploited Children (NCMEC) where that is the appropriate channel.",
-        },
-        {
-          type: "ul",
-          items: [
-            { term: "Report in the app", text: "use Report on a person, video, comment or message, and choose the child-safety reason where it applies." },
-            { term: "Report by email", text: `write to ${email} with the username, a link or description of the content, and why you believe a child is at risk.` },
-            { term: "What we do", text: "we review child-safety reports as a priority, preserve the relevant records, remove the content, and cooperate with law enforcement." },
-            { term: "Do not download or share", text: "if you encounter CSAM, report it. Do not copy or forward it." },
-          ],
-        },
-        {
-          type: "p",
-          text: `If you believe a child under the minimum age has created an account, write to ${email} and we will delete the account and its personal data.`,
+          text: `Orbit prohibits child sexual abuse and exploitation (CSAE) and child sexual abuse material (CSAM) in any form. Our published child safety standards, and how to report a concern, are at ${childSafetyUrl}`,
         },
       ],
     },
     {
       id: "security",
-      heading: "Security measures",
+      heading: "How we protect information",
       blocks: [
-        {
-          type: "p",
-          text: "We use technical and organisational measures appropriate to a small studio operating a social app. No method of transmission or storage is completely secure, and we do not claim otherwise.",
-        },
         {
           type: "ul",
           items: [
-            { text: "Connections between the app and our servers use TLS encryption in transit." },
-            { text: "The database uses row-level security so a signed-in person can write only their own records, and publishing a video goes through a server function rather than a direct client insert." },
-            { text: "Sessions use signed authentication tokens (JWT) issued by Supabase Auth." },
-            { text: "Access to production systems follows the principle of least privilege. Service keys are not shipped in the app." },
-            { text: "Private videos are stored so that only people allowed to watch them can open the file." },
-            { text: "Blocks are enforced on the server: people who have blocked each other cannot follow, message or comment on each other." },
-            { text: "You can protect the account with a password, or with Google Sign-In. Keep your email account and phone secure." },
+            { text: "Connections between the app and our servers are encrypted." },
+            { text: "Videos that are not public are stored separately and open only for people allowed to watch them." },
+            { text: "The server checks every request, so an account can change only its own data, and a modified app cannot get around a block." },
+            { text: "Passwords are stored only in hashed form, and server keys are never included in the app." },
+            { text: "Access to our systems is limited to people who need it for their work. Reviewers see what was reported, not a whole account." },
           ],
+        },
+        {
+          type: "p",
+          text: "No service can guarantee complete security. If a breach puts you at risk, we will tell you and the authorities as the law requires. You can help by using a password you use nowhere else and keeping your phone and email account locked.",
         },
       ],
     },
     {
       id: "international-transfers-and-rights",
-      heading: "International transfers and regional privacy rights",
+      heading: "International transfers and your rights",
       blocks: [
         {
           type: "p",
-          text: `MEBS operates from ${location}. Supabase, LiveKit and Google are international services and may process data outside your country, including in the United States and the European Union. Each maintains transfer safeguards described in its own privacy policy.`,
+          text: `We work from ${location}. Our service providers may process data in other countries, including the United States and countries in the European Union, where the law may differ from yours. Each provider describes the safeguards it uses for international transfers in its own policy.`,
         },
         {
           type: "h3",
-          text: "UK and EU rights",
+          text: "Rights you can use wherever you live",
+        },
+        {
+          type: "ul",
+          items: [
+            { term: "Access and copy", text: "ask what we hold about you and receive a copy you can take elsewhere." },
+            { term: "Correct", text: "change your profile in the app, or ask us to correct something. Your date of birth can be corrected in Settings › Account." },
+            { term: "Delete", text: "delete a video, a comment or your account, or ask us to delete other data." },
+            { term: "Object or limit", text: "turn Gravity off in Your Discover, or ask us to stop or restrict another use that relies on legitimate interest." },
+            { term: "Withdraw consent", text: "turn off Nearby, alerts, camera or microphone in Orbit or in Android’s settings." },
+            { term: "Human review", text: "ask a person to look again at something Orbit decided automatically." },
+          ],
         },
         {
           type: "p",
-          text: "If you are in the United Kingdom, the European Economic Area or another place with equivalent law, you have the right to access the personal data we hold about you, to have it corrected, to have it erased, to restrict or object to processing, to receive a portable copy, and to withdraw consent where processing is based on consent. You may complain to your data protection authority. In the UK that is the Information Commissioner’s Office.",
+          text: `Write to ${email} from the email address on your account and say what you would like. It is free. We may need to confirm who you are. We reply within 30 days, or sooner where the law requires it. Someone else may ask on your behalf with your written permission. We will not treat you differently for using your rights.`,
         },
         {
           type: "h3",
-          text: "California and other US state rights",
+          text: "UK, European Economic Area and Switzerland",
         },
         {
           type: "p",
-          text: "If you live in California, the CCPA as amended by the CPRA gives you the right to know what personal information is collected and why, to have it deleted or corrected, to opt out of sale or sharing for cross-context behavioural advertising, and not to be discriminated against for exercising these rights. We do not sell personal information and we do not share it for cross-context behavioural advertising. Other US states with similar laws give comparable rights.",
+          text: "You have all the rights above under data protection law. You may complain to the data protection authority where you live, which in the UK is the Information Commissioner’s Office.",
         },
         {
           type: "h3",
-          text: "How to exercise your rights",
+          text: "California and other US states",
         },
         {
           type: "p",
-          text: `Email ${email} from the address on your Orbit account, and say which right you want to use. We may need to confirm that the request comes from you. We reply within the period the applicable law requires, and in any event within 30 days unless the law allows longer. You can also correct profile details in the app, and delete the account as described above.`,
+          text: "You have the right to know, access, correct and delete personal information, to receive a copy, to use an authorised agent, and to appeal if we refuse. In the last 12 months we collected identifiers, account and age information, content and messages, activity on Orbit, approximate location and technical data, for the purposes in this policy. We have not sold personal information or shared it for cross-context behavioural advertising, including that of anyone under 16. We use sensitive information, such as sign-in details and message contents, only to provide Orbit and keep it safe.",
+        },
+        {
+          type: "h3",
+          text: "Other countries",
+        },
+        {
+          type: "p",
+          text: "Countries including Brazil, Ghana, India, Kenya, Nigeria and South Africa have data protection laws that give similar rights. You may also complain to the regulator in your country.",
         },
       ],
     },
     {
       id: "changes-and-contact",
-      heading: "Changes to this policy and contact us",
+      heading: "Changes and contact",
       blocks: [
         {
           type: "p",
-          text: "If this policy changes in substance, the effective date and version at the top of this page change with it. Where a change matters, we will also say so in the app or on the Google Play listing. We will not quietly broaden what Orbit does with your data.",
+          text: "When this policy changes, we update the date and version at the top. If a change matters, we tell you in the app or by email before it takes effect, and ask for your consent where the law requires it.",
+        },
+        {
+          type: "p",
+          text: "Links on profiles and pages run by other companies follow their own policies, not this one.",
         },
         {
           type: "table",
-          caption: "Legal and privacy contact",
+          caption: "Privacy contact",
           headers: ["Item", "Detail"],
           rows: [
-            ["Controller", `${operator} (MEBS)`],
-            ["Product", `${orbit.name} · ${orbit.packageId}`],
-            ["Email", email],
+            ["Data controller", `${operator} (MEBS)`],
+            ["Google Play developer name", playName],
+            ["App", `${orbit.name} for ${orbit.platform} · ${orbit.packageId}`],
             ["Place of operation", location],
+            ["Privacy contact", email],
             ["Website", site.url],
             ["This policy", privacyUrl],
-            ["Terms of Service", termsUrl],
           ],
         },
         {
           type: "p",
-          text: `Write to ${email} for privacy requests, account deletion, child-safety reports and legal notices. We answer from Freetown, Sierra Leone (GMT).`,
+          text: "Data protection authorities may use the same address, in English.",
         },
       ],
     },
@@ -513,267 +548,365 @@ export const orbitPrivacy: OrbitDoc = {
 export const orbitTerms: OrbitDoc = {
   kind: "terms",
   title: "Orbit Terms of Service",
-  lede: `The agreement for using ${orbit.name} for ${orbit.platform}. These Terms sit alongside the Orbit Privacy Policy and the community rules in this document.`,
+  lede: `The agreement between you and us when you use ${orbit.name} for ${orbit.platform}: what you can expect from us, and what we ask of you.`,
   summary: [
     {
-      title: "Original videos only",
-      text: "You keep ownership of what you create. Orbit refuses re-uploads that carry another app’s watermark, and you may not post stolen or copied work.",
+      title: "Your videos stay yours",
+      text: "You give us permission to host and show them so Orbit can work. That permission ends when you delete them.",
     },
     {
-      title: "You are responsible for what you post",
-      text: "Videos, comments, messages and lives must follow these Terms. Child sexual abuse and exploitation is forbidden without exception.",
+      title: "Original work only",
+      text: "Post only what you made or have the right to use, including the music. Copies with another app’s watermark are refused.",
     },
     {
-      title: "We can remove content and close accounts",
-      text: "Reports are reviewed by a person. Decisions carry a reason and can be appealed. Serious or repeated breaches lead to suspension or termination.",
+      title: "Fair decisions",
+      text: "If we remove something or suspend an account, you see the rule and the reason, and you can ask a person to look again.",
     },
     {
-      title: "You can leave at any time",
-      text: "Stop using Orbit, log out, or delete your account. Deletion steps are in the Privacy Policy.",
+      title: "Leave whenever you like",
+      text: "You can stop using Orbit or delete your account at any time. Your legal rights as a consumer are not affected.",
     },
   ],
   sections: [
     {
       id: "acceptance-and-eligibility",
-      heading: "Acceptance of Terms and eligibility",
+      heading: "This agreement and who can use Orbit",
       blocks: [
         {
           type: "p",
-          text: `These Terms of Service (“Terms”) are an agreement between you and ${operator} (“MEBS”, “we”, “us”) of ${location}, which operates ${orbit.name} through ${site.url.replace("https://", "")} and publishes on Google Play as ${playName}.`,
+          text: `These Terms of Service (“Terms”) are an agreement between you and ${operator} (“MEBS”, “we”, “us”) of ${location}, which publishes on Google Play as ${playName}. They apply to the ${orbit.name} app (application ID ${orbit.packageId}).`,
         },
         {
           type: "p",
-          text: `By installing, opening or using ${orbit.name} (application ID ${orbit.packageId}) you agree to these Terms and to the Orbit Privacy Policy at ${privacyUrl}. If you do not agree, do not use Orbit.`,
+          text: `By creating an account or using Orbit you agree to these Terms and to the Community Guidelines (${guidelinesUrl}), which are part of them. The Privacy Policy (${privacyUrl}) explains how we handle personal data. If you do not agree, please do not use Orbit.`,
+        },
+        {
+          type: "p",
+          text: "To have an account:",
         },
         {
           type: "ul",
           items: [
-            { text: "You must be at least 13 years old, or older if the law where you live sets a higher digital consent age." },
-            { text: "If you are under the age of majority, a parent or legal guardian must agree to these Terms and supervise your use." },
-            { text: "You must be able to form a binding contract, or have that parent or guardian do so for you." },
-            { text: "You must not use Orbit if we have previously closed your account for a serious breach, unless we have agreed in writing that you may return." },
+            { text: "You must be at least 13, or older if the law where you live sets a higher minimum age for services like Orbit. In Australia, for example, it is 16." },
+            { text: "If you are under 18, or under the age of majority where you live, a parent or guardian must agree to these Terms with you." },
+            { text: "You must give your real date of birth. It decides which features are open to you." },
+            { text: "You must not have been convicted of a sexual offence against a child." },
+            { text: "You must not have had an account closed by us for a serious breach, unless we agreed in writing that you may return." },
+            { text: "The law must not prevent you from using Orbit, for example under sanctions that apply to you." },
           ],
+        },
+        {
+          type: "p",
+          text: "If you use Orbit for a business or other organisation, you confirm that you may accept these Terms on its behalf.",
         },
       ],
     },
     {
       id: "account-registration",
-      heading: "Account registration and security",
+      heading: "Your account",
       blocks: [
-        {
-          type: "p",
-          text: "You can watch videos without an account. An account is required to publish, comment, save, follow, message or go live. You may register with an email address and password, or with Continue with Google.",
-        },
         {
           type: "ul",
           items: [
-            { text: "Give accurate account information and keep it up to date." },
-            { text: "Keep your password, Google account and phone secure. You are responsible for activity under your account." },
-            { text: "Usernames must be unique. Do not impersonate another person or brand, and do not use a name that is offensive or misleading." },
-            { text: "One person is accountable for each account. Do not sell, rent or share an account." },
-            { text: "Tell us promptly at the contact email if you believe someone else has used your account." },
-            { text: "We may reclaim a username, or close an account that is inactive for a long period, or that is used for abuse, after reasonable notice where it is practical to give it." },
+            { text: "Give accurate information and keep it up to date." },
+            { text: "Keep your password, email account and phone secure. You are responsible for what happens on your account, unless someone used it without your permission and through no fault of yours." },
+            { text: `Tell us quickly at ${email} if you think someone else has used your account.` },
+            { text: "Do not sell, rent, lend or share your account or username." },
+            { text: "Do not pretend to be another person or organisation. We may change or reclaim a username that misleads people or infringes someone’s rights." },
+            { text: "Do not open a new account to get around a suspension, a block or an age rule." },
           ],
         },
       ],
     },
     {
       id: "user-generated-content",
-      heading: "User-generated content and originality",
+      heading: "Your content",
       blocks: [
         {
-          type: "p",
-          text: "You keep ownership of the videos, text, comments and other content you create and post on Orbit. These Terms do not transfer that ownership to MEBS.",
+          type: "h3",
+          text: "You keep your rights",
         },
         {
           type: "p",
-          text: "To operate Orbit you grant MEBS a limited, worldwide, non-exclusive, royalty-free licence to host, store, transcode, reproduce, stream and display your content on Orbit, and to show your username, profile photo and caption next to it, for as long as the content remains on the service. The licence ends when the content is deleted, except for copies kept for a short backup cycle, for safety records, or where the law requires us to keep them. You also allow other people to view and interact with content you make available to them, according to your audience settings.",
+          text: "You own what you create. These Terms do not transfer that ownership to us.",
+        },
+        {
+          type: "h3",
+          text: "The permission you give us",
+        },
+        {
+          type: "p",
+          text: "So that Orbit can work, you give us a worldwide, non-exclusive, royalty-free licence to host, store, copy, change the size and format of, transmit and display your content on Orbit, with your username, photo and caption, to the audience you chose. We may let the service providers named in the Privacy Policy do this for us. The licence does not allow us to sell your content or use it in advertising.",
+        },
+        {
+          type: "p",
+          text: "The licence ends when you delete the content or your account. It continues only for backup copies until they are overwritten, and for records we need for safety or that the law requires.",
+        },
+        {
+          type: "h3",
+          text: "The permission you give other people",
+        },
+        {
+          type: "p",
+          text: "People who can see your content may watch it and interact with it in Orbit. They may share a link to a public video and save a copy for personal use. Copies of your videos that other people save carry the Orbit mark and your username. We cannot recall copies that were saved before you deleted a video.",
+        },
+        {
+          type: "h3",
+          text: "What you promise when you post",
+        },
+        {
+          type: "ul",
+          items: [
+            { text: "You made the content, or you have permission to use everything in it, including music, clips and pictures." },
+            { text: "People who can be recognised in it agreed to appear where the law requires that, and a parent agreed for any child." },
+            { text: "It follows these Terms, the Community Guidelines and the law." },
+            { text: "If you were paid, or received something of value, to make it, you say so clearly in the caption." },
+            { text: "If AI made or changed it so that people could take it for real, you turn on the AI label." },
+          ],
         },
         {
           type: "callout",
           tone: "signal",
           title: "Original videos only",
-          text: "Orbit is for original videos. Do not upload a video you did not make, a re-upload of someone else’s work, or a video that carries another app’s watermark. Orbit checks for watermarks and for a minimum quality bar before publishing. Trying to crop, blur or hide a watermark is still a breach of these Terms.",
+          text: "Do not re-upload other people’s work or videos that carry another app’s watermark. Cropping, blurring or covering a watermark to get past the check is a breach of these Terms.",
         },
         {
-          type: "ul",
-          items: [
-            { text: "You must have the rights to every video, image, sound and piece of text you post, including any sound you add from your phone." },
-            { text: "Do not post content that infringes copyright, trade mark or privacy." },
-            { text: "Copies saved from Orbit may carry the Orbit mark and the creator’s name, so the maker is credited." },
-            { text: "If you send us feedback, we may use it to improve Orbit without obligation to you." },
-          ],
+          type: "p",
+          text: "Orbit is not a storage service. Keep your own copy of anything that matters to you. If you send us ideas or feedback, we may use them without owing you anything.",
         },
       ],
     },
     {
       id: "community-guidelines",
-      heading: "Community guidelines and prohibited conduct",
+      heading: "Using Orbit responsibly",
       blocks: [
         {
           type: "p",
-          text: "Orbit is a public entertainment service. The following are not allowed, in videos, profiles, comments, messages or lives.",
+          text: `The Community Guidelines (${guidelinesUrl}) say what is allowed in videos, profiles, comments, messages and lives. In addition, you must not:`,
         },
         {
           type: "ul",
           items: [
-            { term: "Child safety", text: "any Child Sexual Abuse Material (CSAM), grooming, sexualisation of a minor, or other Child Sexual Abuse and Exploitation (CSAE). Zero tolerance applies." },
-            { term: "Sexual content", text: "pornography, non-consensual intimate imagery, and sexual solicitation." },
-            { term: "Harassment and hate", text: "bullying, threats, stalking, and attacks on people for who they are, including race, ethnicity, religion, disability, sex, gender or sexual orientation." },
-            { term: "Violence and dangerous acts", text: "graphic violence, credible threats, and content that encourages suicide, self-harm or dangerous challenges." },
-            { term: "Illegal activity", text: "crime, fraud, sale of illegal goods, and instructions for serious harm." },
-            { term: "Impersonation and deception", text: "pretending to be someone else, fake engagement, and scams." },
-            { term: "Spam and platform abuse", text: "spam, bots, scraping, automated account creation, and attempts to overload or reverse engineer the service except where the law allows it." },
-            { term: "Privacy of others", text: "posting someone’s private information, or recording people without a lawful basis." },
-            { term: "Integrity of Orbit", text: "bypassing watermark, quality, privacy or moderation controls, or using a modified app to do so." },
+            { text: "break the law, or help or encourage someone else to do so;" },
+            { text: "collect data from Orbit with bots, scrapers or other automated tools, or use Orbit’s content to train AI, without our written permission and that of the people who made it;" },
+            { text: "use scripts to create accounts, follow, like, view, comment or message, or buy, sell or trade followers, likes or views;" },
+            { text: "copy, change, sell or reverse engineer Orbit, except where the law allows this and it cannot be excluded;" },
+            { text: "use a modified app, or get around the watermark, quality, age, privacy, block or moderation controls;" },
+            { text: "break into, overload, disrupt or test the security of Orbit, or spread malware;" },
+            { text: "collect or publish other people’s personal data;" },
+            { text: "use other people’s content outside Orbit in ways they or the law do not allow;" },
+            { text: "send reports, copyright notices or appeals that you know are false." },
           ],
+        },
+        {
+          type: "p",
+          text: "In return, we give you a personal, non-exclusive, revocable permission to use the Orbit app for as long as you follow these Terms.",
         },
       ],
     },
     {
       id: "live-streaming",
-      heading: "Orbit live streaming rules",
+      heading: "Lives",
       blocks: [
-        {
-          type: "p",
-          text: "Live is a real-time broadcast. If you host, you are responsible for what the camera, microphone, screen share and chat show while the live is running. If you join as a guest on stage, you are responsible for what you say and show.",
-        },
         {
           type: "ul",
           items: [
-            { text: "Camera and microphone are used only when you allow those permissions and start a feature that needs them." },
-            { text: "Hosts may limit a live to followers, slow chat, pin a message, invite guests, and ban a person from that live." },
-            { text: "The same community guidelines apply in live chat, polls, questions and sparks." },
-            { text: "Do not broadcast illegal activity, sexual content, child exploitation, graphic violence, or a dangerous act." },
-            { text: "Do not stream another person’s private life, or copyrighted television, film or sport, without the rights to do so." },
-            { text: "We may end a live immediately if it breaks these Terms or puts someone at risk." },
-            { text: "Orbit does not currently offer paid rankings, gifts or live replays." },
+            { term: "Age", text: "you must be 18 or over to host a live or appear in one on camera." },
+            { term: "Hosts", text: "you are responsible for what your camera, microphone and shared screen show, and for running your live fairly. You can choose moderators, block words, slow or close comments, mute people and remove them." },
+            { term: "Guests", text: "you are responsible for what you say and show on stage." },
+            { term: "Screen sharing", text: "everything on your screen can be seen, including notifications. Close anything private first." },
+            { term: "Adults-only lives", text: "limit who can watch. They do not allow nudity, sexual content or anything else the Community Guidelines forbid." },
+            { term: "Other people’s work", text: "do not stream films, television, sport, concerts or games unless you have the right to do so." },
+            { term: "Ending a live", text: "we may end a live at once if it breaks the rules or puts someone at risk." },
           ],
+        },
+        {
+          type: "p",
+          text: "Orbit does not record lives or offer replays, but people watching may record them.",
+        },
+      ],
+    },
+    {
+      id: "costs-and-recommendations",
+      heading: "Costs, advertising and how videos are chosen",
+      blocks: [
+        {
+          type: "p",
+          text: "Orbit is free. It has no advertising, subscriptions, gifts or purchases at present. If we add paid features, we will show the price and terms before you pay. Your mobile operator may charge you for data.",
+        },
+        {
+          type: "p",
+          text: "Discover chooses videos by topic, how new they are, whom you follow, what you have watched and what you asked for. With Gravity on, it also learns from how long you watch and what you comment on, share, save, like or hide. It gives new creators a turn. Nobody can pay to be placed there. A line under each video says why you see it, and you can change your choices at any time.",
         },
       ],
     },
     {
       id: "moderation-reporting-enforcement",
-      heading: "Content moderation, reporting and enforcement",
+      heading: "Reports, decisions and appeals",
       blocks: [
         {
           type: "p",
-          text: "We may review, refuse, hide or remove content, and we may warn, suspend or close an account, when we reasonably believe these Terms or the law have been broken, or when we need to protect people or the service.",
+          text: "We do not check every post before it appears. We act on reports and on what we find ourselves.",
         },
         {
           type: "ul",
           items: [
-            { term: "Report", text: "in the app, report a person, video, comment or message. Choose the reason that fits, including child safety." },
-            { term: "Review", text: "reports are reviewed by people on Orbit’s reviewers list. A decision records the rule and a reason." },
-            { term: "Account standing", text: "warnings, removals and suspensions appear in Settings › Account standing." },
-            { term: "Appeal", text: "you can appeal a decision in the app. A person reviews the appeal. Orbit aims to answer within 48 hours." },
-            { term: "Blocks", text: "you can block another account. Blocks are enforced on the server." },
+            { term: "Report in the app", text: "use Report on a person, video, comment, message or live. We do not tell the other person who reported them." },
+            { term: "Report by email", text: `anyone, with or without an account, can write to ${email}. Say what the content is and where to find it, why you think it is illegal or against the rules, and how to reach you.` },
+            { term: "Review", text: "a person decides. Risks to children and to life come first. In the app, we tell the person who reported what we decided." },
+            { term: "What we can do", text: "remove content, end a live, give a warning, suspend an account or, in serious or repeated cases, close it. We consider how serious the harm is, the context, and earlier breaches." },
+            { term: "What you are told", text: "Settings › Account standing shows the rule and the reason for each decision about you, unless the law prevents us from saying." },
+            { term: "Appeal", text: "you can ask a person to look again, in the app or by email. We aim to answer within 48 hours. If we were wrong, we undo the decision." },
           ],
         },
         {
           type: "p",
-          text: `You can also write to ${email}. Child-safety reports are treated as a priority.`,
+          text: "We may act first and explain later if someone is in danger, if the law requires it, or to stop an attack on Orbit. Using our appeal process does not take away your right to go to a court or another body that can hear your complaint.",
+        },
+      ],
+    },
+    {
+      id: "intimate-images",
+      heading: "Intimate images shared without consent",
+      blocks: [
+        {
+          type: "callout",
+          tone: "warn",
+          title: "We remove them within 48 hours of a valid request",
+          text: "This covers nude or sexual photos and videos of you that were posted without your consent, including fakes made or changed with AI. You do not need an account to ask.",
+        },
+        {
+          type: "p",
+          text: `Report the video, comment, message or live in the app, or write to ${email} with the subject “Intimate image removal”. Your request should include:`,
+        },
+        {
+          type: "ol",
+          items: [
+            "Where the image or video is: a link, or the username and a description. Please do not attach the image itself.",
+            "A short statement that you believe in good faith that it was posted without consent, with any detail that helps us confirm this.",
+            "Your name and signature. Typing your full name is enough. If you are writing for someone else, say that they authorised you.",
+            "How we can reach you.",
+          ],
+        },
+        {
+          type: "p",
+          text: "Within 48 hours of a valid request we remove the content, and we make reasonable efforts to find and remove identical copies on Orbit. We then tell you what we did. If the person shown is under 18, tell us, and we will treat it as a child safety emergency.",
+        },
+        {
+          type: "p",
+          text: "Free services can help stop images from spreading on other platforms: https://stopncii.org for adults, and https://takeitdown.ncmec.org for images taken before the person was 18.",
         },
       ],
     },
     {
       id: "intellectual-property",
-      heading: "Intellectual property and copyright takedown",
+      heading: "Copyright and other rights",
       blocks: [
         {
-          type: "p",
-          text: `Orbit, including its software, design, wordmark, icon and the ${orbit.name} name, is owned by or licensed to MEBS and protected by copyright and trade mark law. These Terms do not give you any right to use the Orbit or MEBS names or logos, except to refer to the app truthfully.`,
-        },
-        {
           type: "h3",
-          text: "Notice of copyright infringement",
+          text: "Reporting an infringement",
         },
         {
           type: "p",
-          text: `If you believe content on Orbit infringes your copyright, email ${email} with the subject “Copyright notice” and include:`,
+          text: `If something on Orbit uses your work without permission, write to ${email} with the subject “Copyright notice” and include:`,
         },
         {
           type: "ol",
           items: [
-            "Your name and contact email.",
-            "Identification of the copyrighted work.",
-            "The Orbit username, video or other location of the material you say is infringing.",
-            "A statement that you have a good-faith belief that the use is not authorised by the rights holder, its agent, or the law.",
-            "A statement that the information in the notice is accurate, and that you are the rights holder or authorised to act for them.",
+            "Your name, postal address, telephone number and email address.",
+            "What the original work is.",
+            "Where the copy is on Orbit: a link, or the username and a description.",
+            "A statement that you believe in good faith that the use is not authorised by the owner, its agent or the law.",
+            "A statement that the information is accurate and, under penalty of perjury, that you are the owner or may act for the owner.",
             "Your physical or electronic signature.",
           ],
         },
         {
-          type: "p",
-          text: "We may remove the material and notify the person who posted it. That person may send a counter-notice if they believe the removal was a mistake. We may restore the material where the law allows, unless the complainant starts proceedings.",
+          type: "h3",
+          text: "If your content was removed",
         },
         {
           type: "p",
-          text: "Repeat infringers: we close accounts that repeatedly post infringing content.",
+          text: "If you believe this was a mistake, you may send a counter-notice to the same address. Include your name and contact details, what was removed and where it was, a statement under penalty of perjury that you believe in good faith it was removed by mistake, your consent to the jurisdiction of the courts where you live, and your signature. We pass it to the person who complained. We may restore the content after 10 to 14 working days unless they tell us that they have started a court case.",
+        },
+        {
+          type: "p",
+          text: "We close the accounts of people who repeatedly infringe. Knowingly false notices can make you liable for damages. Trade mark and other rights complaints can be sent to the same address.",
+        },
+        {
+          type: "h3",
+          text: "Our own rights",
+        },
+        {
+          type: "p",
+          text: "Orbit’s software, design, name, wordmark and icon belong to MEBS or its licensors. You may refer to Orbit truthfully, but may not use the Orbit or MEBS names or logos in a way that suggests we endorse you. Some parts of the app use open-source software, which is covered by its own licences.",
         },
       ],
     },
     {
       id: "third-party-services",
-      heading: "Third-party services and app store terms",
+      heading: "Other companies’ services",
       blocks: [
         {
           type: "p",
-          text: "Orbit is distributed through Google Play, or as an Android package the developer provides. Your use of Google Play is also governed by Google’s terms. Google Play and the Google Play logo are trademarks of Google LLC.",
+          text: "Orbit relies on Supabase for accounts and storage, LiveKit for lives, and Google for optional sign-in, alerts and an on-device check. If you install Orbit from Google Play, Google’s terms apply to your use of the store. Google is not a party to these Terms and is not responsible for Orbit. Google Play is a trademark of Google LLC.",
         },
         {
           type: "p",
-          text: "Orbit relies on Supabase for accounts, database and storage, LiveKit for live streaming, and Google for optional sign-in, Play services and on-device ML Kit. Those providers have their own terms. MEBS does not control their services and is not responsible for them beyond the duties the law places on us as controller.",
-        },
-        {
-          type: "p",
-          text: "If you open a link on someone’s profile, that site is not Orbit. We do not control third-party websites.",
+          text: "Links on profiles lead to websites we do not control. Be careful with any site that asks for your password or money.",
         },
       ],
     },
     {
       id: "availability-and-termination",
-      heading: "Service availability, modifications and termination",
+      heading: "Changes to Orbit, suspension and ending",
       blocks: [
         {
-          type: "p",
-          text: "We may update, change or remove features, or discontinue Orbit, where reasonably necessary for security, legal, technical or product reasons. Some features depend on Android, your device, network access, Google Play or third-party services outside our control. We do not promise that every feature will work on every phone, or without interruption.",
+          type: "ul",
+          items: [
+            { term: "Changes to Orbit", text: "we may add, change or remove features, and release updates that you need to install to keep using Orbit. If we close Orbit, we will give reasonable notice where we can, so you can save your videos." },
+            { term: "Ending by you", text: `you can stop using Orbit at any time. To end this agreement, delete your account: ${deletionUrl}. Logging out or uninstalling leaves your account and content in place.` },
+            { term: "Ending by us", text: "we may suspend or close your account if you seriously or repeatedly break these Terms, if the law requires it, or if it is needed to protect people or Orbit. We tell you why and how to appeal, unless the law or someone’s safety prevents this." },
+            { term: "Accounts under 13", text: "if you state that you are under 13, your account is closed and is deleted after 14 days, unless you ask us to correct the date." },
+          ],
         },
         {
           type: "p",
-          text: "You may stop using Orbit at any time, log out, or delete your account as described in the Privacy Policy. Logging out leaves your content on Orbit. Deleting the account removes it.",
-        },
-        {
-          type: "p",
-          text: "We may suspend or end your access if you seriously or repeatedly break these Terms, or where needed for safety, security or the law. Sections that should continue — including content licences already relied on, intellectual property, disclaimers, limitation of liability and governing law — continue after use ends.",
+          text: "Parts of these Terms that by their nature should continue, such as those on intellectual property, liability and disputes, continue after the agreement ends.",
         },
       ],
     },
     {
       id: "disclaimers-and-liability",
-      heading: "Disclaimers, limitation of liability and indemnification",
+      heading: "Our responsibility to you",
       blocks: [
         {
-          type: "p",
-          text: "To the extent the law allows, Orbit is provided “as is” and “as available”. We do not warrant that it will meet every requirement, be compatible with every device, or be uninterrupted or error-free. User content is the responsibility of the person who posted it. We do not endorse user content.",
+          type: "callout",
+          tone: "neutral",
+          title: "Rights the law gives you",
+          text: "Nothing in these Terms limits liability that cannot be limited by law, such as liability for death or personal injury caused by negligence, or for fraud. If you are a consumer, you keep all the mandatory rights you have where you live.",
         },
         {
           type: "p",
-          text: "Nothing in these Terms excludes or limits liability that cannot be excluded or limited by law, including liability for death or personal injury caused by negligence, or for fraud or fraudulent misrepresentation. If you are a consumer in the United Kingdom or the European Union, you keep the mandatory protections of the law where you live, including rights relating to digital content and services.",
+          text: "We work to keep Orbit running and safe, with reasonable care. Beyond that, and as far as the law allows, Orbit is provided “as is” and “as available”. We do not promise that it will always work, be free of errors, suit every device or keep every file.",
         },
         {
           type: "p",
-          text: `Subject to that, MEBS is not liable for indirect or consequential loss, loss of profits, or loss of data arising from your use of Orbit, and our total liability to you in connection with Orbit is limited to fifty pounds sterling (£50) or the amount you paid us for Orbit in the twelve months before the claim, whichever is greater. Orbit does not currently charge a fee.`,
+          text: "People are responsible for what they post. We do not endorse user content or guarantee that it is accurate. Videos are not medical, legal, financial or safety advice. Do not rely on Orbit in an emergency; call your local emergency number.",
         },
         {
           type: "p",
-          text: "You will indemnify MEBS against claims, losses and reasonable costs arising from your content, your live broadcasts, or your breach of these Terms, except to the extent caused by our own breach or negligence. If you are a consumer, this indemnity applies only to the extent the law allows.",
+          text: "As far as the law allows, we are not liable for indirect or consequential loss, lost profits, lost data, what other users do, or events outside our reasonable control. Our total liability to you in connection with Orbit is limited to £50 or what you paid us for Orbit in the 12 months before the claim, whichever is greater.",
+        },
+        {
+          type: "p",
+          text: "If someone makes a claim against us because of your content, your lives or your breach of these Terms, you agree to cover the losses and reasonable costs this causes, except as far as we caused them. If you are a consumer, this applies only as far as the law allows.",
         },
       ],
     },
     {
       id: "disputes-and-law",
-      heading: "Dispute resolution, governing law and severability",
+      heading: "Law and disputes",
       blocks: [
         {
           type: "p",
@@ -781,17 +914,30 @@ export const orbitTerms: OrbitDoc = {
         },
         {
           type: "p",
-          text: "These Terms are governed by the laws of Sierra Leone. If you are a consumer, you also keep the protection of the mandatory laws of the country where you live, and you may bring proceedings in the courts that have jurisdiction under those laws, including in the United Kingdom and the EEA.",
+          text: "These Terms are governed by the laws of Sierra Leone, and its courts can hear disputes about them. If you are a consumer, you also keep the protection of the mandatory laws of the country where you live, and you may bring a case in the courts there. These Terms do not require arbitration and do not ask you to give up any right to join a group claim.",
         },
+      ],
+    },
+    {
+      id: "changes-to-terms",
+      heading: "Changes to these Terms and general points",
+      blocks: [
         {
-          type: "p",
-          text: "If any part of these Terms is found unenforceable, the rest remains in effect. Not enforcing a term straight away is not a waiver. You may not transfer your rights under these Terms. We may transfer ours to a successor of the Orbit service, without reducing your rights. These Terms and the Privacy Policy are the whole agreement between you and MEBS about Orbit.",
+          type: "ul",
+          items: [
+            { term: "Changes", text: "we may update these Terms when Orbit or the law changes. We update the date and version at the top. If a change matters, we tell you in the app or by email before it takes effect. If you do not agree, you can delete your account before then." },
+            { term: "Severability", text: "if a court finds part of these Terms invalid, the rest still applies." },
+            { term: "No waiver", text: "if we do not enforce a term straight away, we can still do so later." },
+            { term: "Transfer", text: "you may not transfer this agreement. We may transfer it to a successor that runs Orbit, without reducing your rights." },
+            { term: "Whole agreement", text: "these Terms and the Community Guidelines are the whole agreement between you and us about Orbit. Nobody else has rights under them." },
+            { term: "Language", text: "if we publish a translation and it differs, the English version applies unless the law where you live says otherwise." },
+          ],
         },
       ],
     },
     {
       id: "contact-and-trader",
-      heading: "Contact, legal notices and trader information",
+      heading: "Contact and legal notices",
       blocks: [
         {
           type: "table",
@@ -800,19 +946,16 @@ export const orbitTerms: OrbitDoc = {
           rows: [
             ["Trader", `${operator} (MEBS)`],
             ["Google Play developer name", playName],
-            ["Product", `${orbit.name} for ${orbit.platform}`],
-            ["Application ID", orbit.packageId],
+            ["App", `${orbit.name} for ${orbit.platform} · ${orbit.packageId}`],
             ["Place of operation", location],
-            ["Email for legal notices", email],
+            ["Email for users, legal notices and authorities", email],
+            ["Languages", "English"],
             ["Website", site.url],
-            ["Privacy Policy", privacyUrl],
-            ["These Terms", termsUrl],
+            ["Community Guidelines", guidelinesUrl],
+            ["Child safety standards", childSafetyUrl],
+            ["Intimate image removal", intimateImagesUrl],
             ["Account deletion", deletionUrl],
           ],
-        },
-        {
-          type: "p",
-          text: `Send legal notices, copyright notices, privacy requests and child-safety reports to ${email}. A street address, telephone number and registration number are not published on this site; write to that email if you need a further trader particular.`,
         },
         {
           type: "p",
@@ -826,4 +969,5 @@ export const orbitTerms: OrbitDoc = {
 export const orbitDocs = {
   privacy: orbitPrivacy,
   terms: orbitTerms,
+  guidelines: orbitGuidelines,
 } as const;

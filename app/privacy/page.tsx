@@ -55,8 +55,10 @@ export default function PrivacyIndex() {
             <Link href="/legal" className="font-semibold text-brand-strong underline underline-offset-4">legal page</Link>.
             Orbit has its own{" "}
             <Link href="/orbit/privacy" className="font-semibold text-brand-strong underline underline-offset-4">privacy policy</Link>
+            ,{" "}
+            <Link href="/orbit/terms" className="font-semibold text-brand-strong underline underline-offset-4">terms of service</Link>
             {" "}and{" "}
-            <Link href="/orbit/terms" className="font-semibold text-brand-strong underline underline-offset-4">terms of service</Link>.
+            <Link href="/orbit/guidelines" className="font-semibold text-brand-strong underline underline-offset-4">community guidelines</Link>.
           </p>
         </Container>
       </main>

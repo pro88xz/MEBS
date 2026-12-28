@@ -1,5 +1,5 @@
 /**
- * Orbit identity used by the legal centre at /orbit/privacy and /orbit/terms.
+ * Orbit identity used by the legal centre at /orbit/privacy, /orbit/terms and /orbit/guidelines.
  *
  * The application ID is the one in the Orbit Android project (com.devbangs.orbit).
  * Company name, email and location come from lib/site.ts — do not invent a street
@@ -13,8 +13,11 @@ export const orbit = {
   versionName: "0.1.0",
   effective: "28 December 2026",
   updated: "28 December 2026",
-  version: "v1.0",
+  version: "v2.0",
   privacyPath: "/orbit/privacy",
   termsPath: "/orbit/terms",
+  guidelinesPath: "/orbit/guidelines",
   deletionPath: "/orbit/privacy#account-deletion",
+  childSafetyPath: "/orbit/guidelines#child-safety",
+  intimateImagesPath: "/orbit/terms#intimate-images",
 } as const;

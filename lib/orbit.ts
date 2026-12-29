@@ -13,7 +13,7 @@ export const orbit = {
   versionName: "0.1.0",
   effective: "29 December 2026",
   updated: "29 December 2026",
-  version: "v2.2",
+  version: "v2.3",
   privacyPath: "/orbit/privacy",
   termsPath: "/orbit/terms",
   guidelinesPath: "/orbit/guidelines",

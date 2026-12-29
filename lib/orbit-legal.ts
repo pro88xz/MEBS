@@ -58,7 +58,7 @@ export const orbitPrivacy: OrbitDoc = {
   summary: [
     {
       title: "We do not sell your data",
-      text: "Orbit has no advertising, no advertising ID, and no analytics tool that follows you to other apps or websites.",
+      text: "Orbit has no paid advertising, no advertising ID, and no analytics tool that follows you to other apps or websites. People can promote their own videos free of charge, and those always say Promoted.",
     },
     {
       title: "You decide who sees what",
@@ -111,7 +111,7 @@ export const orbitPrivacy: OrbitDoc = {
             ["Videos and text posts", "The video itself, caption, typed captions, cover, topic, the label for AI-made videos and who can watch, together with its size, length, format and the time you posted it", "Only if you post"],
             ["Activity with others", "Comments, likes, saves, follows, follow requests, blocks and the people you add to your orbit", "Only if you use them"],
             ["Direct messages", "The text you send and receive, who it is with, and when it was sent and read", "Only if you message"],
-            ["Lives", "Live picture and sound, your screen if you share it, title, cover and rules, comments, questions, poll votes, requests to join the stage, and moderation such as mutes and removals", "Only if you take part"],
+            ["Lives", "Live picture and sound, your screen if you share it, title, cover and rules, comments, questions, poll votes, requests to join the stage with any note you add, and moderation such as mutes and removals", "Only if you take part"],
             ["Settings and Discover choices", "Privacy, alert, Nearby and Gravity settings, and what you asked Discover to show more, less or never", "Optional"],
             ["Reports, appeals and emails", "What you write when you report something, appeal a decision or contact us, and a copy of the words that were reported", "Only if you send them"],
           ],
@@ -125,6 +125,9 @@ export const orbitPrivacy: OrbitDoc = {
           items: [
             { term: "Viewing", text: "which videos you watched and when. This counts views and lets Discover show you new videos before ones you have seen. Without an account, it is linked to a random number made on your phone, not to your name." },
             { term: "Gravity", text: "if you are signed in and Gravity is on, how long you watched each video and whether you shared it. Gravity is described under Recommendations and automated decisions." },
+            { term: "Sharing", text: "which public videos you sent to someone, so each person counts once. Others see only the number, never who shared. Without an account, this uses the same random number as viewing." },
+            { term: "Promoted videos", text: "if you are signed in and 18 or over: the last day you opened Discover, which promoted videos you watched, and whether you then opened the creator’s profile. This lets Orbit show you each promotion once and tell its creator how many people it could reach and did reach, including how many followed them or liked the video. Creators see numbers, never names." },
+            { term: "Country", text: "worked out from your internet address when you open Discover or watch a promoted video. It is added to a daily total and to that promotion’s total, without noting which country you were in. A creator sees a country only when at least three people were reached there. If you promote a video in your own country only, that country is saved with your promotion." },
             { term: "Pace of activity", text: "how often you comment, follow, like, save, message or start new chats, so we can stop spam and scripts." },
             { term: "Alert address", text: "if you turn alerts on, a code from Google that lets alerts reach your phone. It is not your phone number." },
             { term: "Technical records", text: "our hosting providers log details such as IP address, time and the request the app made, to deliver the service, keep it secure and find faults." },
@@ -192,6 +195,7 @@ export const orbitPrivacy: OrbitDoc = {
           rows: [
             ["Provide Orbit", "Sign you in, show your profile and videos, deliver comments, messages and lives, and remember your settings", "Our contract with you"],
             ["Choose videos for you", "Rank Discover by topic, how new a video is, who you follow, what you have watched and what you asked for. With Gravity on, also by what you watch longest, comment on, share, save, like or hide", "Legitimate interest in showing you relevant videos. You can object by turning Gravity off. Under 18, Gravity runs only if you choose it"],
+            ["Run Promote", "Review promotions, show them to adults in Discover, and count how many people they reach", "Our contract with the person who promotes, and legitimate interest in helping creators find viewers"],
             ["Keep people safe", "Apply age rules, review reports, enforce blocks and the Community Guidelines, and refuse copied videos", "Legitimate interest in a safe service, and legal obligation where a law requires it"],
             ["Keep Orbit secure and working", "Count views honestly, limit spam, find faults and stop attacks", "Legitimate interest in a secure and reliable service"],
             ["Optional features", "Nearby, phone alerts, camera and microphone", "Your consent, which you can withdraw at any time"],
@@ -218,8 +222,9 @@ export const orbitPrivacy: OrbitDoc = {
         {
           type: "ul",
           items: [
-            { term: "Discover", text: "picks videos by topic, mixes in new creators, puts unwatched videos first and gives a lift to newer videos and people you follow. If a creator does not choose a topic, Orbit suggests one from the hashtags. A line under each video says why it is there. Tap it to see more or less of a topic, or to hide a creator, a video or AI-made videos." },
-            { term: "Gravity", text: "lets Discover learn which topics and creators you like from how long you watch, what you comment on, share, save and like, and what you hide. It also favours videos that other people comment on and save. It is on for adults, after a notice in the app, and off for anyone under 18 until they turn it on. What you choose yourself always comes first. In Your Discover you can see the topics it has learned, turn it off or make it forget." },
+            { term: "Discover", text: "picks videos by topic, mixes in new creators, puts unwatched videos first and gives a lift to newer videos and people you follow. If a creator does not choose a topic, Orbit suggests one from the hashtags. When the reason says something about you, such as a topic you asked for, a line on the video says so. Hold any video to see why it is there, to get more or less of a topic, or to hide the video or its creator. You can switch off AI-made videos in Your Discover." },
+            { term: "Gravity", text: "lets Discover learn which topics and creators you like from how long you watch, what you comment on, share, save and like, and what you hide. It also favours videos that other people comment on and save. It is on for adults, after a notice in the app, and off for anyone under 18 until they turn it on. What you choose yourself always comes first. In Your Discover you can see the topics it has learned, turn it off or make it forget. It is not used to choose who sees a promoted video." },
+            { term: "Promoted videos", text: "are videos that their creators send further, free of charge, after a reviewer has looked at them. They always say “Promoted by” and the creator’s name, are shown only to people aged 18 and over, and are no more than about one in ten of the videos you watch in Discover. Topics, creators and videos you turned off stay off here too." },
             { term: "Upload checks", text: "refuse videos that carry another app’s watermark, are blurred throughout, or are too small, too long or too large. If your own original video is refused, write to us and a person will look at it." },
             { term: "Activity limits", text: "ask you to wait if you comment, follow or message unusually fast." },
             { term: "Age rules", text: "follow from your date of birth, as described under Children and teenagers." },
@@ -241,7 +246,7 @@ export const orbitPrivacy: OrbitDoc = {
           items: [
             { term: "Everyone, including people without an account", text: "your username, display name, photo, cover, bio and link; who you follow and who follows you; your public videos and their counts; and your comments on public videos." },
             { term: "Shared links and saved copies", text: "anyone can share a link to a public video or save a copy to their phone. We cannot recall those copies." },
-            { term: "Liked videos", text: "visible to others unless you hide them in Settings › Liked videos." },
+            { term: "Liked videos", text: "visible to others unless you hide them in Settings › Privacy and safety." },
             { term: "Private accounts", text: "your name, photo and bio stay visible. Only followers you approve can watch your videos." },
             { term: "Friends and Your Orbit", text: "a video for friends is for people you follow who also follow you. A video for Your Orbit is for you alone." },
             { term: "Lives", text: "people in a live can see your name, photo, comments and questions. Do not treat a poll vote as secret. Orbit does not record lives, but someone watching could." },
@@ -313,6 +318,8 @@ export const orbitPrivacy: OrbitDoc = {
             ["A deleted video that was already reported", "Only reviewers can open it, until they have decided, and never longer than 30 days"],
             ["Direct messages", "Until either person deletes their account. A single message cannot be withdrawn"],
             ["Viewing records", "Until you delete the account or the video is deleted. Records made without an account stay with the video"],
+            ["Sharing records", "Until you delete the account or the video is deleted. Records made without an account stay with the video"],
+            ["Promoted videos", "Your promotions and their results stay until you delete the video or the account. Records of which promotions you watched, and the last day you opened Discover, stay until you delete the account; those for one promotion also go when its video is deleted. Daily country totals are cleared after 30 days"],
             ["What Gravity learned", "Deleted at once when you turn Gravity off, choose Forget what Gravity learned, or delete your account. Otherwise watch times older than 180 days are cleared as you keep using Orbit"],
             ["Approximate area", "The last area stays with your account after you turn Nearby off, but new videos no longer receive one. Videos you posted while Nearby was on can still appear in Nearby until you delete them or limit who can watch. Write to us to have the area removed sooner"],
             ["Lives", "Picture and sound are not kept. Comments, questions and the record of the live stay until the host, or the person who wrote them, deletes the account. Other people cannot open an ended live after one day"],
@@ -371,7 +378,7 @@ export const orbitPrivacy: OrbitDoc = {
           type: "ul",
           items: [
             { text: "Your sign-in, email address, date of birth, profile and settings." },
-            { text: "Your videos and their files, comments, likes, saves, follows and viewing records." },
+            { text: "Your videos and their files, comments, likes, saves, follows, promotions, and viewing and sharing records." },
             { text: "Your direct messages. The conversations are removed for the other person too." },
             { text: "Lives you hosted, and what you wrote in other people’s lives." },
             { text: "Reports and decisions about you." },
@@ -417,7 +424,7 @@ export const orbitPrivacy: OrbitDoc = {
           headers: ["Age", "What applies"],
           rows: [
             ["Under 13", "No account. If an account states that its owner is under 13, other people can no longer see it, and it is deleted after 14 days unless the owner asks us to correct the date"],
-            ["13 to 17", "Only friends can send messages. No hosting a live or appearing in one on camera. Nearby stays off. Gravity is off unless they turn it on. Lives for adults only are closed. Orbit does not tell other people that the account belongs to someone under 18"],
+            ["13 to 17", "Only friends can send messages. No hosting a live or appearing in one on camera. Nearby stays off. Gravity is off unless they turn it on. Promoted videos are not shown, and Promote is closed. Lives for adults only are closed. Orbit does not tell other people that the account belongs to someone under 18"],
             ["18 and over", "All features are available"],
           ],
         },
@@ -732,11 +739,15 @@ export const orbitTerms: OrbitDoc = {
       blocks: [
         {
           type: "p",
-          text: "Orbit is free. It has no advertising, subscriptions, gifts or purchases at present. If we add paid features, we will show the price and terms before you pay. Your mobile operator may charge you for data.",
+          text: "Orbit is free. It has no paid advertising, subscriptions, gifts or purchases at present. If we add paid features, we will show the price and terms before you pay. Your mobile operator may charge you for data.",
         },
         {
           type: "p",
-          text: "Discover chooses videos by topic, how new they are, whom you follow, what you have watched and what you asked for. With Gravity on, it also learns from how long you watch and what you comment on, share, save, like or hide. It gives new creators a turn. Nobody can pay to be placed there. A line under each video says why you see it, and you can change your choices at any time.",
+          text: "Discover chooses videos by topic, how new they are, whom you follow, what you have watched and what you asked for. With Gravity on, it also learns from how long you watch and what you comment on, share, save, like or hide. It gives new creators a turn. Nobody can pay to be placed there. Hold any video to see why it is there. You can change your choices at any time.",
+        },
+        {
+          type: "p",
+          text: "Promote shows one of your public videos to more people in Discover for 1 to 7 days. It is free, and for people aged 18 and over. A reviewer looks at each video first and may refuse it, with a reason. We do not promise how many people it will reach: the number you see beforehand is how many came to Discover, not how many will watch. A promoted video always says so. You can stop at any time, and it stops by itself if the video is hidden or removed, or your account becomes private or is suspended.",
         },
       ],
     },

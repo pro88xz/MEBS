@@ -247,6 +247,10 @@ export const orbitGuidelines: OrbitDoc = {
           type: "p",
           text: "If someone paid you, gave you something or has a business link with you, say so clearly in the caption, for example “Paid partnership with”. Paid political promotion is not allowed. You are responsible for following the advertising laws that apply to you.",
         },
+        {
+          type: "p",
+          text: "Promote, which sends your own video further in Discover, is free and for people aged 18 and over. Every rule here applies to a video you promote, and a reviewer looks at it first. If the answer is no, you are told why. That is not a penalty, and your video stays where it is.",
+        },
       ],
     },
     {

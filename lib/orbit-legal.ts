@@ -155,6 +155,7 @@ export const orbitPrivacy: OrbitDoc = {
           type: "ul",
           items: [
             { text: "Drafts, camera previews and your recent searches." },
+            { text: "The list of songs and recordings on your phone, if you let Orbit see it when you add a sound. We do not receive the list or what you search for in it. A sound you choose is copied into Orbit on your phone while you edit or keep a draft. Only the part you use is uploaded, as the sound of your video. On Android 12 and earlier, your phone asks about all your files because it has no separate question for music. Orbit looks only at sound files." },
             { text: "Some videos, photos and lists, so Orbit works without a connection. Logging out removes what belongs to your account." },
             { text: "The originality check. Before a video is uploaded, a Google tool (ML Kit) looks on your phone for another app’s watermark. The video is not sent to Google for this. The tool can send Google technical details, such as your phone model and how the check performed." },
             { text: "If your phone makes backups, they can include Orbit’s settings, drafts and sign-in. Backups are controlled by you and your phone’s maker." },

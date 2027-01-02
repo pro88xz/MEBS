@@ -967,3 +967,191 @@
     overflow: visible;
   }
 }
+
+/* The page behind a shared Nalipo live. Always Void, with Signal only for LIVE and the one main button. */
+.live-link {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  background: #0b0b0c;
+  color: #f2efe9;
+}
+
+.live-link-top {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 1.25rem 1.25rem 0;
+  font-size: 1.125rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.live-link-logo {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 22%;
+}
+
+.live-link-main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.75rem;
+  width: min(60rem, 100%);
+  margin-inline: auto;
+  padding: 1.5rem 1.25rem 2rem;
+}
+
+.live-link-cover,
+.live-link-photo {
+  position: relative;
+  display: grid;
+  flex: none;
+  place-items: center;
+  overflow: hidden;
+  background: rgb(242 239 233 / 0.1);
+  color: rgb(242 239 233 / 0.6);
+  font-size: 3rem;
+  font-weight: 700;
+}
+
+.live-link-cover {
+  width: min(17rem, 72vw);
+  aspect-ratio: 3 / 4;
+  border-radius: 18px;
+}
+
+.live-link-photo {
+  width: 9rem;
+  aspect-ratio: 1;
+  border-radius: 999px;
+}
+
+.live-link-cover img,
+.live-link-photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.live-link-words {
+  width: 100%;
+  max-width: 28rem;
+  text-align: center;
+}
+
+.live-link-words h1 {
+  margin: 0;
+  overflow-wrap: anywhere;
+  font-size: clamp(1.6rem, 6vw, 2.4rem);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.live-link-state {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  margin: 0 0 0.75rem;
+  color: rgb(242 239 233 / 0.72);
+  font-size: 0.9375rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.live-link-badge {
+  padding: 0.2rem 0.55rem;
+  border-radius: 8px;
+  background: #d9ff3d;
+  color: #0b0b0c;
+  font-size: 0.8125rem;
+  font-weight: 700;
+}
+
+.live-link-host {
+  margin: 0.75rem 0 0;
+  overflow-wrap: anywhere;
+  color: rgb(242 239 233 / 0.72);
+}
+
+.live-link-host strong {
+  color: #f2efe9;
+  font-weight: 600;
+}
+
+.live-link-when {
+  margin: 0.9rem 0 0;
+  text-wrap: balance;
+  color: rgb(242 239 233 / 0.86);
+  line-height: 1.5;
+}
+
+.live-link-open {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 3.25rem;
+  margin-top: 1.5rem;
+  border: 0;
+  border-radius: 999px;
+  background: #d9ff3d;
+  color: #0b0b0c;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.live-link-open:focus-visible,
+.live-link a:focus-visible {
+  outline: 2px solid #f2efe9;
+  outline-offset: 3px;
+}
+
+.live-link-note {
+  margin: 1.25rem 0 0;
+  color: rgb(242 239 233 / 0.72);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+.live-link-foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.25rem 1.5rem;
+  padding: 1rem 1.25rem 1.5rem;
+  font-size: 0.8125rem;
+}
+
+.live-link-foot a {
+  padding: 0.5rem 0;
+  color: rgb(242 239 233 / 0.72);
+}
+
+@media (min-width: 800px) {
+  .live-link-main {
+    flex-direction: row;
+    gap: 3.5rem;
+  }
+
+  .live-link-cover {
+    width: 20rem;
+  }
+
+  .live-link-words {
+    flex: 0 1 28rem;
+    text-align: left;
+  }
+
+  .live-link-state {
+    justify-content: flex-start;
+  }
+}

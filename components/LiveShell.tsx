@@ -14,7 +14,7 @@ export function LiveShell({ children }: { children: ReactNode }) {
       </header>
       <main className="live-link-main">{children}</main>
       <footer className="live-link-foot">
-        <Link href={nalipo.privacyPath}>Privacy</Link>
+        <Link href={nalipo.privacyPath}>Privacy policy</Link>
         <Link href={nalipo.termsPath}>Terms</Link>
         <Link href={nalipo.guidelinesPath}>Guidelines</Link>
         <Link href={`${nalipo.guidelinesPath}#enforcement`}>Report</Link>

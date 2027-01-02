@@ -11,7 +11,7 @@ import { EFFECTIVE_DATE } from "@/lib/privacy";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Privacy at MEBS",
+  title: "Privacy policies",
   description: `Privacy policies for BeamPad, Morpho, Search and Via — one per app, saying exactly what each app does with your data. No accounts and no analytics SDKs.`,
   alternates: { canonical: `${site.url}/privacy` },
 };
@@ -21,8 +21,8 @@ export default function PrivacyIndex() {
     <>
       <SiteHeader />
       <PageHero
-        crumbs={[{ name: "Privacy", href: "/privacy" }]}
-        eyebrow={`Privacy · Effective ${EFFECTIVE_DATE}`}
+        crumbs={[{ name: "Privacy policies", href: "/privacy" }]}
+        eyebrow={`Privacy policies · Effective ${EFFECTIVE_DATE}`}
         title="One privacy policy per app, saying exactly what it does."
         lede="None of the MEBS apps on Google Play has an account or an analytics SDK. Rather than one policy that hedges, each app has its own that lists precisely what leaves your phone, when, and to whom."
       />

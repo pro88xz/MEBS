@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.devbangs.orbit",
+      "sha256_cert_fingerprints": [
+        "43:B8:6C:6D:49:5B:94:4C:28:F7:8B:4B:8B:34:0A:3D:4A:37:F3:25:71:AC:81:9A:19:58:BF:7E:64:D6:1B:00"
+      ]
+    }
+  }
+]

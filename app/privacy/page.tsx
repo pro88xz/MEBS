@@ -53,12 +53,12 @@ export default function PrivacyIndex() {
           <p className="mt-12 max-w-[66ch] leading-relaxed text-muted">
             Privacy requests and questions: <a href={`mailto:${site.email}`} className="font-semibold text-brand-strong underline underline-offset-4">{site.email}</a>. Terms of service for each app are on the{" "}
             <Link href="/legal" className="font-semibold text-brand-strong underline underline-offset-4">legal page</Link>.
-            Orbit has its own{" "}
-            <Link href="/orbit/privacy" className="font-semibold text-brand-strong underline underline-offset-4">privacy policy</Link>
+            Nalipo has its own{" "}
+            <Link href="/nalipo/privacy" className="font-semibold text-brand-strong underline underline-offset-4">privacy policy</Link>
             ,{" "}
-            <Link href="/orbit/terms" className="font-semibold text-brand-strong underline underline-offset-4">terms of service</Link>
+            <Link href="/nalipo/terms" className="font-semibold text-brand-strong underline underline-offset-4">terms of service</Link>
             {" "}and{" "}
-            <Link href="/orbit/guidelines" className="font-semibold text-brand-strong underline underline-offset-4">community guidelines</Link>.
+            <Link href="/nalipo/guidelines" className="font-semibold text-brand-strong underline underline-offset-4">community guidelines</Link>.
           </p>
         </Container>
       </main>

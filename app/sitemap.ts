@@ -52,9 +52,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: abs("/legal"), lastModified: SITE_UPDATED, changeFrequency: "yearly", priority: 0.3 },
     { url: abs("/image-use"), lastModified: SITE_UPDATED, changeFrequency: "yearly", priority: 0.3 },
     { url: abs("/privacy"), lastModified: SITE_UPDATED, changeFrequency: "yearly", priority: 0.3 },
-    { url: abs("/orbit/privacy"), lastModified: SITE_UPDATED, changeFrequency: "yearly", priority: 0.4 },
-    { url: abs("/orbit/terms"), lastModified: SITE_UPDATED, changeFrequency: "yearly", priority: 0.4 },
-    { url: abs("/orbit/guidelines"), lastModified: SITE_UPDATED, changeFrequency: "yearly", priority: 0.4 },
+    { url: abs("/nalipo/privacy"), lastModified: SITE_UPDATED, changeFrequency: "yearly", priority: 0.4 },
+    { url: abs("/nalipo/terms"), lastModified: SITE_UPDATED, changeFrequency: "yearly", priority: 0.4 },
+    { url: abs("/nalipo/guidelines"), lastModified: SITE_UPDATED, changeFrequency: "yearly", priority: 0.4 },
     ...liveApps.map((app) => ({
       url: abs(`/privacy/${app.slug}`),
       lastModified: SITE_UPDATED,

@@ -22,9 +22,9 @@ npm run build    # production build
 | Privacy policy wording | `lib/privacy.ts` |
 | Terms of service | `lib/app-terms.ts` |
 | OneDevs privacy, terms, refund and account deletion | `lib/onedevs-legal.ts` |
-| Orbit privacy policy and terms of service | `lib/orbit-legal.ts` (`/orbit/privacy`, `/orbit/terms`) |
-| Orbit community guidelines and child safety standards | `lib/orbit-guidelines.ts` (`/orbit/guidelines`) |
-| Orbit legal dates, version and addresses | `lib/orbit.ts` |
+| Nalipo privacy policy and terms of service | `lib/nalipo-legal.ts` (`/nalipo/privacy`, `/nalipo/terms`) |
+| Nalipo community guidelines and child safety standards | `lib/nalipo-guidelines.ts` (`/nalipo/guidelines`) |
+| Nalipo legal dates, version and addresses | `lib/nalipo.ts` |
 | Colours, fonts, buttons, cards, article typography | `app/globals.css` |
 | Copyright and image use terms | `app/image-use/page.tsx` |
 
@@ -134,6 +134,6 @@ registered in `lib/legal.ts`. A registered document is served at
 `/delete/onedevs` — and replaces the generated privacy policy for that app.
 The app's own page links to each one that exists.
 
-Orbit is not listed as a live MEBS app on this site. Its Google Play documents
-are published at `/orbit/privacy` (including `#account-deletion`) and
-`/orbit/terms`. Company name, email and location come from `lib/site.ts`.
+Nalipo is not listed as a live MEBS app on this site. Its Google Play documents
+are published at `/nalipo/privacy` (including `#account-deletion`) and
+`/nalipo/terms`. Company name, email and location come from `lib/site.ts`.

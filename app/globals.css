@@ -349,79 +349,78 @@
   scroll-snap-align: start;
 }
 
-/* Orbit legal centre: Void / Bone / Signal, kept quiet enough to sit on mebs.app. */
-.orbit-legal {
-  --orbit-void: #0b0b0c;
-  --orbit-bone: #f2efe9;
-  --orbit-signal: #d9ff3d;
-  --orbit-signal-ink: #3d4f00;
-  background: var(--orbit-bone);
-  color: var(--orbit-void);
+/* Nalipo legal centre: Void / Bone / Signal, kept quiet enough to sit on mebs.app. */
+.nalipo-legal {
+  --nalipo-void: #0b0b0c;
+  --nalipo-bone: #f2efe9;
+  --nalipo-signal: #d9ff3d;
+  --nalipo-signal-ink: #3d4f00;
+  background: var(--nalipo-bone);
+  color: var(--nalipo-void);
   overflow-x: clip;
 }
 
-.orbit-banner {
-  background: var(--orbit-void);
-  color: var(--orbit-bone);
+.nalipo-banner {
+  background: var(--nalipo-void);
+  color: var(--nalipo-bone);
 }
 
-.orbit-banner-inner,
-.orbit-summary-inner,
-.orbit-body {
+.nalipo-banner-inner,
+.nalipo-summary-inner,
+.nalipo-body {
   width: min(1120px, calc(100% - 2.5rem));
   margin-inline: auto;
 }
 
-.orbit-banner-inner {
+.nalipo-banner-inner {
   padding: 2.25rem 0 2.75rem;
 }
 
-.orbit-banner-top {
+.nalipo-banner-top {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 0.75rem 1rem;
 }
 
-.orbit-badge {
+.nalipo-badge {
   display: inline-flex;
   align-items: center;
-  gap: 0.55rem;
+  gap: 0.7rem;
   margin: 0;
-  font-size: 0.95rem;
-  font-weight: 650;
-  letter-spacing: 0.18em;
-  text-transform: lowercase;
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
 }
 
-/* The real Orbit wordmark (black tile, bone lettering, signal dot). */
-.orbit-logo {
+/* The app icon, the same drawing as on Google Play. */
+.nalipo-logo {
   display: block;
   height: 2.75rem;
   width: auto;
-  border-radius: 0.5rem;
+  border-radius: 22%;
 }
 
 /* Stack the logo above the label, and drop the label's tick so it doesn't sit beside the logo. */
-.eyebrow:has(.orbit-index-brand)::before {
+.eyebrow:has(.nalipo-index-brand)::before {
   display: none;
 }
 
-.orbit-index-brand {
+.nalipo-index-brand {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   gap: 0.9rem;
 }
 
-.orbit-index-logo {
+.nalipo-index-logo {
   display: block;
   height: 4.5rem;
   width: auto;
-  border-radius: 0.75rem;
+  border-radius: 22%;
 }
 
-.orbit-switch {
+.nalipo-switch {
   display: inline-flex;
   margin-left: auto;
   padding: 0.2rem;
@@ -429,7 +428,7 @@
   border-radius: 999px;
 }
 
-.orbit-switch a {
+.nalipo-switch a {
   padding: 0.45rem 0.9rem;
   border-radius: 999px;
   color: rgb(242 239 233 / 0.72);
@@ -438,29 +437,29 @@
   text-decoration: none;
 }
 
-.orbit-switch a.is-current {
-  background: var(--orbit-bone);
-  color: var(--orbit-void);
+.nalipo-switch a.is-current {
+  background: var(--nalipo-bone);
+  color: var(--nalipo-void);
 }
 
-.orbit-print {
+.nalipo-print {
   height: 2.35rem;
   padding: 0 0.9rem;
   border: 1px solid rgb(242 239 233 / 0.22);
   border-radius: 10px;
   background: transparent;
-  color: var(--orbit-bone);
+  color: var(--nalipo-bone);
   font: inherit;
   font-size: 0.875rem;
   font-weight: 600;
   cursor: pointer;
 }
 
-.orbit-print:hover {
+.nalipo-print:hover {
   border-color: rgb(242 239 233 / 0.55);
 }
 
-.orbit-kicker {
+.nalipo-kicker {
   margin: 1.6rem 0 0;
   font-family: var(--font-mono);
   font-size: 0.72rem;
@@ -469,7 +468,7 @@
   color: rgb(242 239 233 / 0.55);
 }
 
-.orbit-banner h1 {
+.nalipo-banner h1 {
   margin: 0.85rem 0 0;
   max-width: 16ch;
   font-size: clamp(2.1rem, 5vw, 3.4rem);
@@ -478,7 +477,7 @@
   font-weight: 650;
 }
 
-.orbit-lede {
+.nalipo-lede {
   margin: 1rem 0 0;
   max-width: 62ch;
   color: rgb(242 239 233 / 0.72);
@@ -486,14 +485,14 @@
   line-height: 1.65;
 }
 
-.orbit-meta {
+.nalipo-meta {
   display: flex;
   flex-wrap: wrap;
   gap: 1rem 1.75rem;
   margin: 1.6rem 0 0;
 }
 
-.orbit-meta dt {
+.nalipo-meta dt {
   font-family: var(--font-mono);
   font-size: 0.68rem;
   letter-spacing: 0.08em;
@@ -501,23 +500,23 @@
   color: rgb(242 239 233 / 0.45);
 }
 
-.orbit-meta dd {
+.nalipo-meta dd {
   margin: 0.2rem 0 0;
   font-size: 0.95rem;
   font-weight: 600;
 }
 
-.orbit-summary {
+.nalipo-summary {
   border-bottom: 1px solid rgb(11 11 12 / 0.08);
   background: #fff;
 }
 
-.orbit-summary-inner {
+.nalipo-summary-inner {
   padding: 1.75rem 0 2rem;
 }
 
-.orbit-summary-label,
-.orbit-toc-label {
+.nalipo-summary-label,
+.nalipo-toc-label {
   margin: 0;
   font-family: var(--font-mono);
   font-size: 0.72rem;
@@ -526,7 +525,7 @@
   color: #6b6e66;
 }
 
-.orbit-summary ul {
+.nalipo-summary ul {
   display: grid;
   gap: 0.85rem;
   margin: 1rem 0 0;
@@ -535,98 +534,98 @@
 }
 
 @media (min-width: 800px) {
-  .orbit-summary ul {
+  .nalipo-summary ul {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
 @media (min-width: 1100px) {
-  .orbit-summary ul {
+  .nalipo-summary ul {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
 
-.orbit-summary li {
+.nalipo-summary li {
   padding: 1rem 1.05rem 1.1rem;
   border: 1px solid rgb(11 11 12 / 0.08);
   border-radius: 14px;
-  background: var(--orbit-bone);
+  background: var(--nalipo-bone);
 }
 
-.orbit-summary h2 {
+.nalipo-summary h2 {
   margin: 0;
   font-size: 0.98rem;
   font-weight: 650;
   letter-spacing: -0.02em;
 }
 
-.orbit-summary p {
+.nalipo-summary p {
   margin: 0.45rem 0 0;
   color: #3d4038;
   font-size: 0.9rem;
   line-height: 1.55;
 }
 
-.orbit-mobile-toc {
+.nalipo-mobile-toc {
   width: min(1120px, calc(100% - 2.5rem));
   margin: 1.25rem auto 0;
 }
 
-.orbit-mobile-toc details {
+.nalipo-mobile-toc details {
   border: 1px solid rgb(11 11 12 / 0.1);
   border-radius: 12px;
   background: #fff;
   padding: 0.85rem 1rem;
 }
 
-.orbit-mobile-toc summary {
+.nalipo-mobile-toc summary {
   cursor: pointer;
   font-weight: 650;
 }
 
-.orbit-body {
+.nalipo-body {
   display: grid;
   gap: 2.5rem;
   padding: 2rem 0 4rem;
 }
 
-.orbit-body > *,
-.orbit-article,
-.orbit-table-wrap,
-.orbit-banner-inner,
-.orbit-summary-inner {
+.nalipo-body > *,
+.nalipo-article,
+.nalipo-table-wrap,
+.nalipo-banner-inner,
+.nalipo-summary-inner {
   min-width: 0;
   max-width: 100%;
 }
 
 @media (min-width: 1024px) {
-  .orbit-body {
+  .nalipo-body {
     grid-template-columns: minmax(0, 1fr) 260px;
     gap: 3.5rem;
     padding-top: 2.75rem;
   }
 
-  .orbit-mobile-toc {
+  .nalipo-mobile-toc {
     display: none;
   }
 }
 
-.orbit-article {
+.nalipo-article {
   max-width: min(72ch, 100%);
 }
 
 /* Links such as #child-safety land on the section, so it has to clear the sticky header. */
-.orbit-article section {
+.nalipo-article section {
   scroll-margin-top: 4rem;
 }
 
-.orbit-article section + section {
+.nalipo-article section + section {
   margin-top: 2.75rem;
   padding-top: 2.25rem;
   border-top: 1px solid rgb(11 11 12 / 0.08);
 }
 
-.orbit-article h2 {
+.nalipo-article h2 {
   display: flex;
   gap: 0.75rem;
   align-items: baseline;
@@ -637,62 +636,62 @@
   letter-spacing: -0.03em;
 }
 
-.orbit-article h2 span {
+.nalipo-article h2 span {
   font-family: var(--font-mono);
   font-size: 0.78rem;
   letter-spacing: 0.08em;
   color: #7a7d74;
 }
 
-.orbit-article h3 {
+.nalipo-article h3 {
   margin: 1.6rem 0 0;
   font-size: 1.05rem;
   font-weight: 650;
   letter-spacing: -0.015em;
 }
 
-.orbit-article p,
-.orbit-article li {
+.nalipo-article p,
+.nalipo-article li {
   color: #2a2c28;
   font-size: 1.02rem;
   line-height: 1.7;
 }
 
-.orbit-article p {
+.nalipo-article p {
   margin: 1rem 0 0;
 }
 
-.orbit-article ul,
-.orbit-article ol {
+.nalipo-article ul,
+.nalipo-article ol {
   margin: 1rem 0 0;
   padding-left: 1.35rem;
 }
 
-.orbit-article ul {
+.nalipo-article ul {
   list-style: disc;
 }
 
-.orbit-article ol {
+.nalipo-article ol {
   list-style: decimal;
 }
 
-.orbit-article li::marker {
+.nalipo-article li::marker {
   color: #6b6e66;
   font-weight: 650;
 }
 
-.orbit-article li + li {
+.nalipo-article li + li {
   margin-top: 0.5rem;
 }
 
-.orbit-article a {
-  color: var(--orbit-void);
+.nalipo-article a {
+  color: var(--nalipo-void);
   text-decoration: underline;
   text-decoration-color: rgb(11 11 12 / 0.28);
   text-underline-offset: 3px;
 }
 
-.orbit-callout {
+.nalipo-callout {
   margin-top: 1.15rem;
   padding: 1rem 1.1rem;
   border-radius: 12px;
@@ -700,27 +699,27 @@
   background: #fff;
 }
 
-.orbit-callout-signal {
+.nalipo-callout-signal {
   border-color: rgb(122 154 0 / 0.35);
   background: #f7fbe3;
 }
 
-.orbit-callout-warn {
+.nalipo-callout-warn {
   border-color: rgb(228 87 46 / 0.28);
   background: #fff4ef;
 }
 
-.orbit-callout-title {
+.nalipo-callout-title {
   margin: 0 !important;
   font-weight: 700;
-  color: var(--orbit-void) !important;
+  color: var(--nalipo-void) !important;
 }
 
-.orbit-callout p + p {
+.nalipo-callout p + p {
   margin-top: 0.4rem;
 }
 
-.orbit-table-wrap {
+.nalipo-table-wrap {
   margin-top: 1.15rem;
   overflow-x: auto;
   border: 1px solid rgb(11 11 12 / 0.1);
@@ -728,7 +727,7 @@
   background: #fff;
 }
 
-.orbit-table-caption {
+.nalipo-table-caption {
   margin: 0 !important;
   padding: 0.8rem 1rem 0;
   font-size: 0.82rem !important;
@@ -736,15 +735,15 @@
   color: #5c6058 !important;
 }
 
-.orbit-table-wrap table {
+.nalipo-table-wrap table {
   width: 100%;
   min-width: 40rem;
   border-collapse: collapse;
   font-size: 0.9rem;
 }
 
-.orbit-table-wrap th,
-.orbit-table-wrap td {
+.nalipo-table-wrap th,
+.nalipo-table-wrap td {
   padding: 0.75rem 0.9rem;
   border-top: 1px solid rgb(11 11 12 / 0.08);
   text-align: left;
@@ -754,7 +753,7 @@
   hyphens: manual;
 }
 
-.orbit-table-wrap thead th {
+.nalipo-table-wrap thead th {
   border-top: 0;
   font-size: 0.75rem;
   letter-spacing: 0.04em;
@@ -763,21 +762,21 @@
   background: #f7f6f2;
 }
 
-.orbit-table-wrap tbody th {
+.nalipo-table-wrap tbody th {
   min-width: 9.5rem;
   font-weight: 650;
-  color: var(--orbit-void);
+  color: var(--nalipo-void);
 }
 
 /* On a phone each row becomes a small card, so nobody has to scroll a table sideways. */
 @media screen and (max-width: 699px) {
-  .orbit-switch {
+  .nalipo-switch {
     width: 100%;
     margin-left: 0;
     border-radius: 18px;
   }
 
-  .orbit-switch a {
+  .nalipo-switch a {
     display: flex;
     flex: 1 1 0;
     align-items: center;
@@ -789,12 +788,12 @@
     text-align: center;
   }
 
-  .orbit-table-wrap table {
+  .nalipo-table-wrap table {
     display: block;
     min-width: 0;
   }
 
-  .orbit-table-wrap thead {
+  .nalipo-table-wrap thead {
     position: absolute;
     width: 1px;
     height: 1px;
@@ -802,36 +801,36 @@
     clip-path: inset(50%);
   }
 
-  .orbit-table-wrap tbody,
-  .orbit-table-wrap tr,
-  .orbit-table-wrap tbody th,
-  .orbit-table-wrap td {
+  .nalipo-table-wrap tbody,
+  .nalipo-table-wrap tr,
+  .nalipo-table-wrap tbody th,
+  .nalipo-table-wrap td {
     display: block;
   }
 
-  .orbit-table-wrap tr {
+  .nalipo-table-wrap tr {
     padding: 0.85rem 1rem 0.95rem;
     border-top: 1px solid rgb(11 11 12 / 0.08);
   }
 
-  .orbit-table-wrap tbody th,
-  .orbit-table-wrap td {
+  .nalipo-table-wrap tbody th,
+  .nalipo-table-wrap td {
     min-width: 0;
     padding: 0;
     border: 0;
     overflow-wrap: anywhere;
   }
 
-  .orbit-table-wrap tbody th {
+  .nalipo-table-wrap tbody th {
     font-size: 0.98rem;
   }
 
-  .orbit-table-wrap td {
+  .nalipo-table-wrap td {
     margin-top: 0.35rem;
     font-size: 0.94rem;
   }
 
-  .orbit-table-wrap td[data-label]::before {
+  .nalipo-table-wrap td[data-label]::before {
     content: attr(data-label);
     display: block;
     margin-top: 0.55rem;
@@ -842,26 +841,26 @@
     color: #5c6058;
   }
 
-  .orbit-table-wrap {
+  .nalipo-table-wrap {
     position: relative;
   }
 
-  .orbit-table-caption {
+  .nalipo-table-caption {
     padding-bottom: 0.7rem;
   }
 }
 
-.orbit-toc ol {
+.nalipo-toc ol {
   margin: 0.8rem 0 0;
   padding: 0;
   list-style: none;
 }
 
-.orbit-toc li + li {
+.nalipo-toc li + li {
   margin-top: 0.35rem;
 }
 
-.orbit-toc a {
+.nalipo-toc a {
   display: grid;
   grid-template-columns: 1.6rem minmax(0, 1fr);
   gap: 0.4rem;
@@ -871,37 +870,37 @@
   text-decoration: none;
 }
 
-.orbit-toc a span {
+.nalipo-toc a span {
   font-family: var(--font-mono);
   font-size: 0.72rem;
   color: #8a8d84;
 }
 
-.orbit-toc a:hover,
-.orbit-toc a.is-active {
-  color: var(--orbit-void);
+.nalipo-toc a:hover,
+.nalipo-toc a.is-active {
+  color: var(--nalipo-void);
 }
 
-.orbit-toc a.is-active span {
-  color: var(--orbit-signal-ink);
+.nalipo-toc a.is-active span {
+  color: var(--nalipo-signal-ink);
 }
 
-.orbit-desktop-toc {
+.nalipo-desktop-toc {
   display: none;
 }
 
 @media (min-width: 1024px) {
-  .orbit-desktop-toc {
+  .nalipo-desktop-toc {
     display: block;
   }
 
-  .orbit-desktop-toc-stick {
+  .nalipo-desktop-toc-stick {
     position: sticky;
     top: 5.5rem;
   }
 }
 
-.orbit-doc-foot {
+.nalipo-doc-foot {
   margin-top: 3rem;
   padding: 1.15rem 1.2rem;
   border: 1px solid rgb(11 11 12 / 0.08);
@@ -909,61 +908,61 @@
   background: #fff;
 }
 
-.orbit-doc-foot p {
+.nalipo-doc-foot p {
   margin: 0;
   font-size: 0.95rem;
 }
 
-.orbit-doc-foot p + p {
+.nalipo-doc-foot p + p {
   margin-top: 0.55rem;
 }
 
 @media print {
-  .orbit-print-hide,
-  .orbit-desktop-toc,
-  .orbit-mobile-toc {
+  .nalipo-print-hide,
+  .nalipo-desktop-toc,
+  .nalipo-mobile-toc {
     display: none !important;
   }
 
-  .orbit-legal,
-  .orbit-banner,
-  .orbit-summary,
-  .orbit-summary li,
-  .orbit-callout,
-  .orbit-table-wrap,
-  .orbit-doc-foot {
+  .nalipo-legal,
+  .nalipo-banner,
+  .nalipo-summary,
+  .nalipo-summary li,
+  .nalipo-callout,
+  .nalipo-table-wrap,
+  .nalipo-doc-foot {
     background: #fff !important;
     color: #000 !important;
   }
 
-  .orbit-banner {
+  .nalipo-banner {
     border-bottom: 1px solid #ccc;
   }
 
-  .orbit-banner h1,
-  .orbit-lede,
-  .orbit-kicker,
-  .orbit-meta dt,
-  .orbit-meta dd,
-  .orbit-badge {
+  .nalipo-banner h1,
+  .nalipo-lede,
+  .nalipo-kicker,
+  .nalipo-meta dt,
+  .nalipo-meta dd,
+  .nalipo-badge {
     color: #000 !important;
   }
 
-  .orbit-body {
+  .nalipo-body {
     display: block;
     width: auto;
     padding: 1rem 0;
   }
 
-  .orbit-article {
+  .nalipo-article {
     max-width: none;
   }
 
-  .orbit-article a {
+  .nalipo-article a {
     text-decoration: none;
   }
 
-  .orbit-table-wrap {
+  .nalipo-table-wrap {
     overflow: visible;
   }
 }

@@ -7,21 +7,21 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { Container } from "@/components/ui";
 import { liveApps } from "@/lib/apps";
 import { type LegalKind, legalDoc, legalLabels } from "@/lib/legal";
-import { orbit } from "@/lib/orbit";
+import { nalipo } from "@/lib/nalipo";
 import { site } from "@/lib/site";
 
-const orbitLinks = [
-  { href: orbit.privacyPath, label: "Privacy policy" },
-  { href: orbit.termsPath, label: "Terms of service" },
-  { href: orbit.guidelinesPath, label: "Community guidelines" },
-  { href: orbit.childSafetyPath, label: "Child safety standards" },
-  { href: orbit.intimateImagesPath, label: "Intimate image removal" },
-  { href: orbit.deletionPath, label: "Delete your account" },
+const nalipoLinks = [
+  { href: nalipo.privacyPath, label: "Privacy policy" },
+  { href: nalipo.termsPath, label: "Terms of service" },
+  { href: nalipo.guidelinesPath, label: "Community guidelines" },
+  { href: nalipo.childSafetyPath, label: "Child safety standards" },
+  { href: nalipo.intimateImagesPath, label: "Intimate image removal" },
+  { href: nalipo.deletionPath, label: "Delete your account" },
 ];
 
 export const metadata: Metadata = {
   title: "Terms of service and legal documents",
-  description: "Terms of service and privacy policies for BeamPad, Morpho, Search, Via and Orbit, published by Mohameds Engineering and Build Studio.",
+  description: "Terms of service and privacy policies for BeamPad, Morpho, Search, Via and Nalipo, published by Mohameds Engineering and Build Studio.",
   alternates: { canonical: `${site.url}/legal` },
 };
 
@@ -62,13 +62,13 @@ export default function LegalIndex() {
               );
             })}
           </div>
-          <section aria-labelledby="legal-orbit" className="card mt-5 p-6">
-            <h2 id="legal-orbit" className="text-lg font-semibold tracking-[-0.01em]">Orbit</h2>
+          <section aria-labelledby="legal-nalipo" className="card mt-5 p-6">
+            <h2 id="legal-nalipo" className="text-lg font-semibold tracking-[-0.01em]">Nalipo (formerly Orbit)</h2>
             <p className="mt-2 text-sm leading-relaxed text-muted">
-              Privacy, terms, community guidelines, child safety and account deletion for the Orbit Android app.
+              Privacy, terms, community guidelines, child safety and account deletion for the Nalipo Android app.
             </p>
             <ul className="mt-5 divide-y divide-line border-t border-line">
-              {orbitLinks.map((item) => (
+              {nalipoLinks.map((item) => (
                 <li key={item.href}>
                   <Link href={item.href} className="flex items-center justify-between py-3.5 text-[0.9375rem] hover:text-brand-strong">
                     {item.label}

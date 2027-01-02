@@ -1,20 +1,20 @@
-import { orbit } from "./orbit";
-import type { OrbitDoc } from "./orbit-legal";
+import { nalipo } from "./nalipo";
+import type { NalipoDoc } from "./nalipo-legal";
 import { site } from "./site";
 
 /*
- * Orbit's Community Guidelines, including the published child safety standards that Google Play asks
+ * Nalipo's Community Guidelines, including the published child safety standards that Google Play asks
  * social apps for (#child-safety). The headings cover every reason in the app's Report sheet.
  */
 
 const email = site.email;
-const termsUrl = `${site.url}${orbit.termsPath}`;
-const intimateImagesUrl = `${site.url}${orbit.intimateImagesPath}`;
+const termsUrl = `${site.url}${nalipo.termsPath}`;
+const intimateImagesUrl = `${site.url}${nalipo.intimateImagesPath}`;
 
-export const orbitGuidelines: OrbitDoc = {
+export const nalipoGuidelines: NalipoDoc = {
   kind: "guidelines",
-  title: "Orbit Community Guidelines",
-  lede: `What is welcome on ${orbit.name} and what is not. These rules apply to videos, comments, messages, profiles and lives, and to everyone.`,
+  title: "Nalipo Community Guidelines",
+  lede: `What is welcome on ${nalipo.name}, formerly ${nalipo.formerName}, and what is not. These rules apply to videos, comments, messages, profiles and lives, and to everyone.`,
   summary: [
     {
       title: "Protect young people",
@@ -42,7 +42,7 @@ export const orbitGuidelines: OrbitDoc = {
           type: "callout",
           tone: "warn",
           title: "Zero tolerance",
-          text: `${orbit.name}, published on Google Play by ${site.playDeveloper}, prohibits child sexual abuse and exploitation (CSAE) and child sexual abuse material (CSAM) in every part of the app, including private messages and lives.`,
+          text: `${nalipo.name}, published on Google Play by ${site.playDeveloper}, prohibits child sexual abuse and exploitation (CSAE) and child sexual abuse material (CSAM) in every part of the app, including private messages and lives.`,
         },
         {
           type: "p",
@@ -220,7 +220,7 @@ export const orbitGuidelines: OrbitDoc = {
       blocks: [
         {
           type: "p",
-          text: "Orbit is for original videos. Do not upload someone else’s work, or a copy that carries another app’s watermark. If you use part of something with permission, credit the person who made it. Use only music that you made or are allowed to use.",
+          text: "Nalipo is for original videos. Do not upload someone else’s work, or a copy that carries another app’s watermark. If you use part of something with permission, credit the person who made it. Use only music that you made or are allowed to use.",
         },
       ],
     },

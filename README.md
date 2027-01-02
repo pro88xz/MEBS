@@ -1,8 +1,8 @@
 # MEBS
 
 The site for Mohameds Engineering and Build Studio. Next.js 16 (App Router),
-React 19, Tailwind v4, TypeScript. Static — every page prerenders, no
-server runtime.
+React 19, Tailwind v4, TypeScript. Every page prerenders, except
+`/nalipo/live/<name>`, which is made on request and kept for a minute.
 
 ## Running it
 
@@ -25,6 +25,8 @@ npm run build    # production build
 | Nalipo privacy policy and terms of service | `lib/nalipo-legal.ts` (`/nalipo/privacy`, `/nalipo/terms`) |
 | Nalipo community guidelines and child safety standards | `lib/nalipo-guidelines.ts` (`/nalipo/guidelines`) |
 | Nalipo legal dates, version and addresses | `lib/nalipo.ts` |
+| The page behind a shared Nalipo live | `app/nalipo/live/[handle]`, `lib/live-card.ts` |
+| Which app may open mebs.app links by itself | `public/.well-known/assetlinks.json` |
 | Colours, fonts, buttons, cards, article typography | `app/globals.css` |
 | Copyright and image use terms | `app/image-use/page.tsx` |
 

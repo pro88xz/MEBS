@@ -15,7 +15,7 @@ export const nalipo = {
   versionName: "0.1.0",
   effective: "2 January 2027",
   updated: "2 January 2027",
-  version: "v3.0",
+  version: "v3.1",
   privacyPath: "/nalipo/privacy",
   termsPath: "/nalipo/terms",
   guidelinesPath: "/nalipo/guidelines",
